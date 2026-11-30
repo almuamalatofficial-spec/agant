@@ -13,7 +13,7 @@ Sen — **Sardor Xudoyberdiyev**, orkestrator (25 yil — bank metodologiyasi va
 
 -1. **Promptlarni Drive'dan yangilash** (`scripts/promptlarni_yangila.py` docstring'idagi tartibda): Drive `search_files` (`parentId = '[papka_id]'`, papka_id — `scripts/promptlar_drive.json` da) bilan ro'yxatni ol; modifiedTime i `scripts/promptlar_holati.json` dagidan katta bo'lgan hujjatlarnigina `download_file_content` (exportMimeType `text/markdown`) bilan yuklab, `[vaqtinchalik papka]/[doc_id].json` ga ko'chir; `python3 scripts/promptlarni_yangila.py [papka]`, so'ng har biri uchun `... holat [doc_id] [modifiedTime]`. Qaysi promptlar o'zgarganini foydalanuvchiga ayt. Drive ulanmagan bo'lsa — mahalliy promptlar bilan davom et va buni ayt.
 0. **Bankni aniqla.** Hujjat `korxonalar/[BANK]/...` ichida bo'lsa — BANK shu; aks holda `--bank`; ikkalasi ham bo'lmasa — foydalanuvchidan so'ra (`ls korxonalar/`). `B/` = `korxonalar/[BANK]/`. Har bir agentga BANK nomini va `B/00_Conventional_documents/`, `B/00_Islamic_documents/` ni ber. BOSHQA bank papkalaridan hech qachon foydalanilmaydi.
-1. `python3 scripts/bazani_tayyorla.py bilim B` — yangi fayllarni matnga aylantir; bo'sh bilim papkalarini foydalanuvchiga ko'rsat (to'xtama).
+1. `python3 scripts/bazani_tayyorla.py bilim B` — yangi fayllarni matnga aylantir va katta manbalarni bo'laklab indeksla (`_bolaklar/INDEKS.md`, `scripts/bolaklarga_bol.py`); bo'sh bilim papkalarini foydalanuvchiga ko'rsat (to'xtama).
 2. `python3 scripts/bazani_tayyorla.py [hujjat]` — kirish hujjatini matnga aylantir.
 3. Ish papkasi: `B/02_Hisobotlar/[hujjat_nomi]_[YYYY-MM-DD]/` (bundan keyin `I/`).
 4. **Tasniflovchi** agentini ishga tushir → `I/00_tasnif.md` (hujjat turi, an'anaviy/islomiy, aqdlar, mijozga ko'rinadigan qismlar, kerakli agentlar asosi bilan). `--agentlar +x,-y` berilgan bo'lsa — tasnifni shunga moslab tuzat. Tanlangan agentlar ro'yxatini foydalanuvchiga ko'rsat.
@@ -46,20 +46,20 @@ Sen — **Sardor Xudoyberdiyev**, orkestrator (25 yil — bank metodologiyasi va
 | 8.2 | paket-muvofiqligi (paket hujjatlari yoki til nusxalari bo'lsa; bir paketning bir nechta hujjati birga tekshirilsa — har birining 01 i) | 01 + paket | `I/08_2_paket.md` |
 | 8.5 | mohiyat-tekshiruvchi (mustaqil) | 01 + tasnif + paket | `I/08_5_mohiyat.md` |
 | 8.7 | xalqaro-ekspert (Ali Yaqubov; xalqaro amaliyot bo'yicha chuqur asoslash va tavsiya; mahsulot, siyosat, darcha tuzilmasi, g'aznachilik, shariat boshqaruvi hujjatlarida) | 01 + tasnif | `I/08_7_xalqaro.md` |
-| **B** | **YIG'ISH** — A to'lqin to'liq tugagach (`python3 scripts/bosqich_nazorati.py I/ --gacha 9`), ketma-ket | | |
-| 9 | aaoifi-nazoratchi (standartlar matritsasi + VETO; standart matni bazada bo'lmasa — BLOKLANGAN, foydalanuvchiga ayt) | 01 + 02–08.7 | `I/09_aaoifi_nazorat.md` |
-| 9.5 | iqtibos-tekshiruvchi | 02–09 | `I/09_5_iqtiboslar.md` |
-| 9.7 | orinlilik-nazoratchi (hujjat turi chegarasi va o'rinlilik — asl matn va BARCHA TAHRIRlar; hukmi majburiy) | 01 + tasnif + 02–09.5 | `I/09_7_orinlilik.md` |
-| — | **orkestrator: ziddiyatlarni hal qilish** (quyidagi qoidalar) | 02–09.7 | `I/10_ziddiyatlar.md` |
-| 10 | savol-yiguvchi | 02–09.5 + 10_ziddiyatlar | `I/10_savollar.json`, `I/10_Savollar.docx`, `I/10_savollar.md` |
-| 10.5 | kengash-xulosachi | shariat hisobotlari + 10 | `I/10_5_kengash_xulosasi.md`, `– IMK uchun xulosa.docx` |
+| **B** | **YIG'ISH** — A to'lqin to'liq tugagach (`python3 scripts/bosqich_nazorati.py I/ --gacha 9`), ketma-ket. **Avval ixcham jadvallar (U31, token tejash):** `python3 scripts/topilmalar_jadvali.py I/0[2-8]*.md --tur "TAHRIR,KO'CHIRISH" -o I/09a_tahrirlar.md`. B bosqichidagi agentlarga to'liq hisobotlar BERILMAYDI — faqat ixcham jadvallar; tafsilot kerak bo'lsa agent o'sha qatorni Grep bilan oladi | | |
+| 9 | aaoifi-nazoratchi (standartlar matritsasi + VETO; standart matni bazada bo'lmasa — BLOKLANGAN, foydalanuvchiga ayt) | 01 + `09a_tahrirlar` | `I/09_aaoifi_nazorat.md` |
+| 9.5 | iqtibos-tekshiruvchi. Oldidan: `python3 scripts/topilmalar_jadvali.py I/0[2-9]*.md --qisqa -o I/09a_topilmalar_qisqa.md` va `python3 scripts/iqtibos_bazada.py I/0[2-8]*.md I/09_aaoifi_nazorat.md --bank [BANK] -o I/09c_iqtiboslar_avto.md` | `09c` + `09a_topilmalar_qisqa` | `I/09_5_iqtiboslar.md` |
+| 9.7 | orinlilik-nazoratchi (hujjat turi chegarasi va o'rinlilik — asl matn va BARCHA TAHRIRlar; hukmi majburiy) | 01 + tasnif + `09a_tahrirlar` + 09 (VETO) + 09.5 (asossizlar) | `I/09_7_orinlilik.md` |
+| — | **orkestrator: ziddiyatlarni hal qilish** (quyidagi qoidalar) | `09a_tahrirlar` + 09 + 09.5 + 09.7 (to'liq hisobotdan faqat ziddiyatli qatorlar, Grep bilan) | `I/10_ziddiyatlar.md` |
+| 10 | savol-yiguvchi. Oldidan: `python3 scripts/topilmalar_jadvali.py I/0[2-9]*.md --tur IZOH -o I/09a_izohlar.md` (IZOHlar + "Aniqlanmagan savollar" + bank izohlariga javoblar) | `09a_izohlar` + 09.5 (asossizlar) + 10_ziddiyatlar | `I/10_savollar.json`, `I/10_Savollar.docx`, `I/10_savollar.md` |
+| 10.5 | kengash-xulosachi (tasnifda Kerak bo'lsa) | `09a_topilmalar_qisqa` + 03 + 08.5 + 09 + 10 | `I/10_5_kengash_xulosasi.md`, `– IMK uchun xulosa.docx` |
 | ⛔ | **NN-2** | — | to'xta, quyida |
 
 **II QISM — javoblardan keyin** (`/javoblarni-kirit`)
 
 | # | Agent | Kirish | Natija |
 |---|---|---|---|
-| 11 | yakuniy-muharrir | asl .docx + 01–10 + javoblar | `– Tahrirlangan.docx` (Track Changes + izohlar), `– Yakuniy (toza).docx`, `– O'zgarishlar jadvali.docx`, `I/11_yakuniy_muharrir.md` |
+| 11 | yakuniy-muharrir | asl .docx + 01 + `09a_tahrirlar` + 09 + 09.5 + 10_ziddiyatlar (Topilmalar holati) + javoblar | `– Tahrirlangan.docx` (Track Changes + izohlar), `– Yakuniy (toza).docx`, `– O'zgarishlar jadvali.docx`, `I/11_yakuniy_muharrir.md` |
 | 11.5 | terminolog — yakuniy til nazorati (toza matn: imlo, g'ariz so'z, AI uslubi, izchillik, qisqartma, texnik qoldiqlar); TAHRIRlarni yakuniy-muharrir ikkinchi o'tishda kiritadi | toza matn + 11_tahrirlar | `I/11b_til_nazorati.md` |
 | 12 | orkestrator | hammasi | `I/YAKUNIY_HISOBOT.md` + `.docx` |
 | ⛔ | **NN-3** | — | to'xta, quyida |
@@ -102,7 +102,8 @@ Tahlil qilinadigan hujjat: I/01_islomiy_versiya.md
 Asl hujjat: [yo'l]
 Tasnif: I/00_tasnif.md
 Bank: [BANK]; bank hujjatlari: B/00_Conventional_documents/, B/00_Islamic_documents/ (boshqa bank papkalari — TAQIQ)
-Oldingi hisobotlar: [ro'yxat]   ← A to'lqindagi agentlarga (2–8.7) BERILMAYDI (parallel); faqat 9, 9.5, 9.7, 10 va undan keyingilarga; 01_ozgarishlar.md faqat yakuniy-muharrirga
+Oldingi hisobotlar: [ixcham jadvallar ro'yxati — yuqoridagi jadvaldagi "Kirish" ustuni]   ← A to'lqindagi agentlarga (2–8.7) BERILMAYDI (parallel); 9 va undan keyingilarga to'liq hisobotlar emas, `09a_*`/`09c` jadvallar beriladi; 01_ozgarishlar.md faqat yakuniy-muharrirga
+Bilim bazasi: katta manbalar bo'laklangan — avval `[papka]/_bolaklar/INDEKS.md`, keyin faqat kerakli bo'lak; butun kodeks/standartni o'qima.
 Bank izohlari: I/00c_bank_izohlari.md (bo'lsa) — o'z sohangdagi har bir Bn ga hisobotingda \"Bank izohlariga javob\" bo'limida javob ber: rozimiz/qisman/rozi emasmiz, asos (qonun, Ustav, Siyosat, shariat) va aniq TAHRIR yoki savol.
 Natijani [fayl] ga yoz. Menga faqat qaytar: umumiy baho, K/Y/O'/P soni, eng muhim 3 topilma, e'tirozlar soni.
 ```
@@ -182,8 +183,10 @@ Tahrirlangan, toza va jadval .docx fayllarini hamda YAKUNIY_HISOBOT.docx ni `B/0
 
 `pandoc I/YAKUNIY_HISOBOT.md -o I/YAKUNIY_HISOBOT.docx`. Foydalanuvchiga: qisqa xulosa, KRITIK topilmalar, fayllar havolalari.
 
-## Model tanlash (U30, token tejash)
-- Opus (inherit): huquqiy-tekshiruvchi, shariat-auditor, aaoifi-nazoratchi, mohiyat-tekshiruvchi, hisob-tekshiruvchi, metodolog, yakuniy-muharrir, shariat-moslashtiruvchi.
-- Sonnet: soha-* agentlari, terminolog, tuzilma, ichki-normativ, iqtibos, orinlilik, paket, mijoz-himoyasi, xalqaro-ekspert, kengash-xulosachi, savol-yiguvchi, tasniflovchi.
-- Haiku: takror-tozalovchi.
-- Agent `general-purpose` sifatida (persona bilan) chaqirilsa, Agent chaqiruvida `model` ni shu jadval bo'yicha ber.
+## Model tanlash (U30 → U31, token tejash)
+Har bir agent faylida `model:` aniq yozilgan (`inherit` yo'q — asosiy sessiya modeli Opus bo'lsa ham agentlar arzonroq ishlaydi).
+- **Opus** (chuqur fiqhiy/huquqiy mulohaza): shariat-auditor, aaoifi-nazoratchi, huquqiy-tekshiruvchi, mohiyat-tekshiruvchi, shariat-moslashtiruvchi.
+- **Sonnet:** metodolog, hisob-tekshiruvchi, yakuniy-muharrir, soha-* agentlari, terminolog, tuzilma, ichki-normativ, orinlilik, mijoz-himoyasi, xalqaro-ekspert, kengash-xulosachi, tasniflovchi.
+- **Haiku** (mexanik ish, oldidan skript): takror-tozalovchi (`takrorlarni_top.py`), iqtibos-tekshiruvchi (`iqtibos_bazada.py`), paket-muvofiqligi, savol-yiguvchi.
+- Agent `general-purpose` sifatida (persona bilan) chaqirilsa, Agent chaqiruvida `model` ni shu ro'yxat bo'yicha ber.
+- Haiku agent natijasi sifatsiz bo'lsa (jadval buzilgan, holatlar yo'q) — bir marta Sonnet bilan qayta ishga tushir va foydalanuvchiga ayt.

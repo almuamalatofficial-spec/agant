@@ -11,6 +11,8 @@ Foydalanish:
     python3 scripts/bazani_tayyorla.py --ocrsiz              # skanerlangan PDF'larni o'tkazib yuborish
 
 Har bir `fayl.pdf` yonida `fayl.pdf.md` yaratiladi. Fayl o'zgarmagan bo'lsa qayta ishlanmaydi.
+Papka berilganda oxirida katta matnlar bo'lim/band bo'yicha bo'linadi va indekslanadi
+(`scripts/bolaklarga_bol.py`: `<papka>/_bolaklar/INDEKS.md`); `--bolaklamasdan` — bu qadamsiz.
 """
 import re
 import subprocess
@@ -187,6 +189,12 @@ def main() -> None:
     print(f"Jami: {len(fayllar)} fayl, {yangi} ta yangilandi, {xato} ta xato.")
     for f in boshlar:
         print(f"  (matn deyarli yo'q) {rel(f)}")
+    # Katta matnlarni bo'lim/band bo'yicha bo'laklash va indekslash (agent butun faylni o'qimasin)
+    papkalar = [n for n in nishonlar if n.is_dir()]
+    if papkalar and "--bolaklamasdan" not in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from bolaklarga_bol import ishla
+        ishla(papkalar, jim=True)
 
 
 if __name__ == "__main__":

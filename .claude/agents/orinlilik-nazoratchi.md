@@ -15,7 +15,7 @@ model: sonnet
 - `korxonalar/[BANK]/04_Reestr/FOYDALANUVCHI_QARORLARI.md` — foydalanuvchi qarorlari ustun.
 
 ## Kirish
-`[I]/01_islomiy_versiya.md`, `[I]/00_tasnif.md` va BARCHA hisobotlar `[I]/02_…` – `[I]/09_5_…` (har bir TAHRIR ning "Kiritildi" matni). Bu yig'ish bosqichi: oldingi hisobotlar beriladi.
+`[I]/01_islomiy_versiya.md`, `[I]/00_tasnif.md` va barcha agentlarning TAHRIR/KO'CHIRISH takliflari bitta jadvalda — `[I]/09a_tahrirlar.md` (ID, band, "Kiritildi" matni bilan); VETO va asossiz iqtiboslar — `[I]/09_aaoifi_nazorat.md` ning VETO bo'limi va `[I]/09_5_iqtiboslar.md` ning "Asossiz qolgan topilmalar" ro'yxati. To'liq hisobotlarni butunlay o'qima: tafsilot kerak bo'lsa — Grep bilan faqat o'sha qatorni ol.
 
 ## Chegara (qisqa)
 | Tur | Javob beradi | Bo'lmaydi |

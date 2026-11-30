@@ -20,16 +20,23 @@ model: sonnet
 3. **Aqd/mahsulot turlari:** hujjatda uchragan islomiy aqdlar (murobaha, ijara/IMB, muzoraba, mushoraka, vakala, salam, istisno', qard, tavarruq, sarf, kafola, takaful, sukuk).
 4. **Mijozga ko'rinadigan qism bormi:** mijoz bilan shartnoma, oferta, mijoz grafigi, xabarnoma, mobil ilova/interfeys matni, marketing.
 5. **Soha belgilari:** risk, komplayens/AML, ichki audit, buxgalteriya/hisobot, g'aznachilik/likvidlik/valyuta/sukuk, soliq, operatsion jarayon/ABS/IT.
-6. **Agentlarni tanla** va har biri uchun bir jumla asos yoz:
-   - **Har doim:** huquqiy-tekshiruvchi, shariat-auditor, terminolog, tuzilma-tekshiruvchi, metodolog, takror-tozalovchi, ichki-normativ-tekshiruvchi, mohiyat-tekshiruvchi, aaoifi-nazoratchi, iqtibos-tekshiruvchi, orinlilik-nazoratchi, savol-yiguvchi, kengash-xulosachi, yakuniy-muharrir.
-   - **xalqaro-ekspert (8.7):** mahsulot hujjati/pasporti, siyosatlar (omonat, investitsiya, moliyalashtirish, narx, likvidlik), islomiy darcha tuzilmasi va Bank–darcha munosabatlari, g'aznachilik tartibi, shariat boshqaruvi hujjatlari (IMK nizomi, muvofiqlik siyosati) — KERAK; oddiy bo'lim nizomi, texnik topshiriq, ichki ish tartibi — KERAK EMAS.
+6. **Agentlarni tanla — tejamkor tanlov (U31).** Har bir agent pul (token) turadi. Asosiy qoida: **shubha bo'lsa — kerak emas**. Foydalanuvchi ro'yxatni ko'radi va kerak bo'lsa `--agentlar +x` bilan qo'shadi; keraksiz agentni ishga tushirish xato hisoblanadi.
+   - **Yadro (har doim):** huquqiy-tekshiruvchi, shariat-auditor, terminolog, metodolog, takror-tozalovchi, ichki-normativ-tekshiruvchi, iqtibos-tekshiruvchi, orinlilik-nazoratchi, savol-yiguvchi, yakuniy-muharrir.
+   - **aaoifi-nazoratchi:** islomiy aqd, mahsulot, shariat boshqaruvi (GS), islomiy hisob (FAS) yoki audit (AS) mavzusi bo'lsa — KERAK; islomiy mazmuni yo'q texnik hujjat (masalan, IT reglamenti, kadrlar tartibi) — KERAK EMAS.
+   - **tuzilma-tekshiruvchi:** bo'linmalar, organlar vakolati, tasdiqlash yoki hisobdorlik tartibi yozilgan bo'lsa — KERAK; mijoz bilan shartnoma, oferta, mijoz grafigi — KERAK EMAS (vakolat bandlari bo'lmasa).
+   - **mohiyat-tekshiruvchi:** hujjatda bitim mexanizmi (pul, tovar, egalik va tavakkal oqimi) yozilgan bo'lsa — mahsulot pasporti, shartnoma, moliyalashtirish/omonat siyosati, g'azna tartibi — KERAK; bo'lim nizomi, IMK nizomi, audit yoki komplayens tartibi — KERAK EMAS.
+   - **kengash-xulosachi:** aaoifi-nazoratchi KERAK bo'lsa — KERAK (IMKga boradigan shariat masalalari bor); aks holda KERAK EMAS.
+   - "Kerak/kerak emas" ustuniga faqat **Kerak** yoki **Kerak emas** deb yoz (`scripts/bosqich_nazorati.py` shu so'zlarni o'qiydi); izoh — "Asos" ustunida.
+   - **xalqaro-ekspert (8.7):** faqat mahsulot hujjati/pasporti, asosiy siyosatlar (omonat, investitsiya, moliyalashtirish, narx, likvidlik), islomiy darcha tuzilmasi yoki shariat boshqaruvi hujjatlari (IMK nizomi, muvofiqlik siyosati) — KERAK; boshqa hamma holatda (bo'lim nizomi, texnik topshiriq, ichki ish tartibi, buyruq, shartnoma shakli) — KERAK EMAS.
    - **Shartli:**
      - shariat-moslashtiruvchi — faqat an'anaviy hujjat (yoki foydalanuvchi so'ragan bo'lsa);
      - mijoz-himoyasi — mijozga ko'rinadigan matn bo'lsa;
-     - hisob-tekshiruvchi — formula, stavka, grafik, foyda taqsimoti, kechiktirish/ibra' hisobi bo'lsa;
+     - hisob-tekshiruvchi — formula, stavka, to'lov grafigi, foyda taqsimoti, kechiktirish/ibra' hisobi bo'lsa (faqat "foyda belgilanadi" degan umumiy gap uchun emas);
      - paket-muvofiqligi — shu mahsulotning boshqa hujjatlari (shartnoma, pasport, tarif, oferta) yoki boshqa tildagi nusxasi bazada bo'lsa;
-     - soha-risk, soha-komplayens, soha-audit, soha-buxgalteriya, soha-gazna, soha-soliq, soha-operatsion, soha-garov-sugurta, soha-prudensial — hujjatda tegishli soha bo'yicha MAZMUNLI qism bo'lsa (bitta eslatma uchun emas). Soliq: to'lov/sotish/ijara/daromad taqsimoti bo'lsa deyarli doim. Operatsion: bitim ketma-ketligi tizimda bajarilishi kerak bo'lsa. Garov-sug'urta: ta'minot, sug'urta/takaful bandlari bo'lsa. Prudensial: aktiv/passiv mahsuloti yoki MB normativlari/hisobotlari tilga olingan bo'lsa.
-   - Hujjat juda kichik yoki texnik bo'lsa — keraksiz agentlarni "kerak emas: sabab" deb chiqar.
+     - soha-risk, soha-komplayens, soha-audit, soha-buxgalteriya, soha-gazna, soha-soliq, soha-operatsion, soha-garov-sugurta, soha-prudensial — hujjatda shu sohaga bag'ishlangan **alohida bo'lim yoki kamida 3 ta mazmunli band** bo'lsa. Bitta eslatma, havola yoki "tegishli bo'linma nazorat qiladi" kabi gap — KERAK EMAS (bu masalani yadro agentlari ko'radi).
+   - **Dalil talabi:** har bir shartli agent uchun "Asos" ustuniga hujjatdagi **aniq band raqamlarini** yoz (masalan, "4.1–4.6, 7.3 — garov va takaful"). Band ko'rsata olmasang — agent KERAK EMAS.
+   - **Kichik hujjat** (taxminan 5 betgacha, buyruq, texnik topshiriq, bir mavzuli tartib): yadrodan tashqari ko'pi bilan 2 ta shartli agent; ko'proq kerak bo'lsa — sababini "Orkestrator uchun eslatma" ga yoz.
+   - Tanlov oxirida yoz: "Tanlangan: N ta agent (yadro X + shartli Y); kerak emas: Z ta."
 7. **Xavf belgilari** (orkestrator diqqati uchun): masalan, "mijoz nomidan sotish", "kafolatlangan daromad", "penya", "foiz stavkasi", "restrukturizatsiya", "AAOIFI'dan ustun qonunchilik" kabi iboralar topilgan joylar.
 
 ## Natija (`[I]/00_tasnif.md`)
