@@ -181,3 +181,9 @@ Tahrirlangan, toza va jadval .docx fayllarini hamda YAKUNIY_HISOBOT.docx ni `B/0
 11. **Eslatma:** AI xulosasi maslahat xarakterida; yakuniy fatvo — IMK, huquqiy xulosa — yurist.
 
 `pandoc I/YAKUNIY_HISOBOT.md -o I/YAKUNIY_HISOBOT.docx`. Foydalanuvchiga: qisqa xulosa, KRITIK topilmalar, fayllar havolalari.
+
+## Model tanlash (U30, token tejash)
+- Opus (inherit): huquqiy-tekshiruvchi, shariat-auditor, aaoifi-nazoratchi, mohiyat-tekshiruvchi, hisob-tekshiruvchi, metodolog, yakuniy-muharrir, shariat-moslashtiruvchi.
+- Sonnet: soha-* agentlari, terminolog, tuzilma, ichki-normativ, iqtibos, orinlilik, paket, mijoz-himoyasi, xalqaro-ekspert, kengash-xulosachi, savol-yiguvchi, tasniflovchi.
+- Haiku: takror-tozalovchi.
+- Agent `general-purpose` sifatida (persona bilan) chaqirilsa, Agent chaqiruvida `model` ni shu jadval bo'yicha ber.
