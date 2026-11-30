@@ -24,7 +24,6 @@ NATIJA = {
     "1": ["01_ozgarishlar.md"],
     "2": ["02_huquqiy.md"],
     "3": ["03_shariat_audit.md"],
-    "3.5": ["03_5_fatvo_xotirasi.md"],
     "4": ["04_terminologiya.md"],
     "5": ["05_tuzilma.md"],
     "5.5": ["05_5_mijoz_himoyasi.md"],
@@ -48,7 +47,7 @@ NATIJA = {
 
 AGENT_BOSQICH = {
     "tasniflovchi": "0", "shariat-moslashtiruvchi": "1", "huquqiy-tekshiruvchi": "2", "shariat-auditor": "3",
-    "fatvo-xotirasi": "3.5", "terminolog": "4", "tuzilma-tekshiruvchi": "5", "mijoz-himoyasi": "5.5",
+    "terminolog": "4", "tuzilma-tekshiruvchi": "5", "mijoz-himoyasi": "5.5",
     "soha-risk": "6.1", "soha-komplayens": "6.2", "soha-audit": "6.3", "soha-buxgalteriya": "6.4",
     "soha-gazna": "6.5", "soha-soliq": "6.6", "soha-operatsion": "6.7", "soha-garov-sugurta": "6.8",
     "soha-prudensial": "6.9", "metodolog": "7", "hisob-tekshiruvchi": "7.2", "takror-tozalovchi": "7.5",

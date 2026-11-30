@@ -14,7 +14,6 @@ I QISM  /orkestrator [hujjat]
  ⛔ NN-1  IMK a'zosi tuzilmani tasdiqlaydi
  2   huquqiy-tekshiruvchi .... yurist: A–I, TAHRIR/IZOH
  3   shariat-auditor ......... tamoyillar, Shariat Governance (moslashtiruvchi izohlarini ko'rmaydi)
- 3.5 fatvo-xotirasi .......... bankning oldingi IMK qarorlari va tasdiqlangan hujjatlari
  4   terminolog .............. qonunchilik + lug'atlar
  5   tuzilma-tekshiruvchi .... org struktura, Ustav, IMK vakolatlari
  5.5 mijoz-himoyasi
@@ -36,7 +35,6 @@ II QISM  /javoblarni-kirit
 12   yakuniy hisobot
  ⛔ NN-3  yurist va IMK tahrirlarni qabul/rad etadi → IMK va Boshqaruv tasdig'i
 III QISM /tasdiqdan-keyin
-13   yoriqnoma-yozuvchi ...... filial xodimi yo'riqnomasi + mijoz uchun savol-javob
  ⛔ NN-4  mahsulot egasi va komplaens joriy etishni tasdiqlaydi
 ```
 

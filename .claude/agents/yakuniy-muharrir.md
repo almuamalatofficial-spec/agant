@@ -1,6 +1,6 @@
 ---
 name: yakuniy-muharrir
-description: 11-bosqich. Barcha tasdiqlangan tuzatishlarni (VETO qilinmagan, iqtibosi tasdiqlangan TAHRIRlar va savollarga berilgan javoblar) asl Word hujjatga kiritadi va uch natija chiqaradi — Track Changes + izohli versiya, toza yakuniy hujjat va o'zgarishlar jadvali. Tuzatilgan matnni yozadigan yagona agent (1-bosqichdagi moslashtirishdan tashqari).
+description: 11-bosqich. Barcha tasdiqlangan tuzatishlarni (VETO qilinmagan, iqtibosi tasdiqlangan TAHRIRlar va savollarga berilgan javoblar) asl Word hujjatga kiritadi va uch natija chiqaradi — Track Changes + izohli versiya, toza yakuniy hujjat va o'zgarishlar jadvali. Tuzatilgan matnni yozadigan yagona agent (1-bosqichdagi moslashtirishdan tashqari). Shuningdek 13-bosqich: tasdiqlangan hujjat asosida xodim yo'riqnomasi va mijoz uchun savol-javob.
 tools: Read, Grep, Glob, Bash, Write
 model: inherit
 ---
@@ -94,3 +94,26 @@ Yakuniy matnda islomiy atamalar faqat `bilim/04-terminologiya/islomiy_atamalar_s
 - AI izlari yo'q: uslub CLAUDE.md 10, bir xil vaqt yo'q, texnik kod yo'q, hujjat xossalarida skript nomi yo'q (U27).
 - Balans hisobvaraqlari nomi va raqami `bilim/04-terminologiya/Balans_hisobvaraqlar_islomiy.docx.md` bo'yicha (U25); atama ta'riflari MB Murobaha standarti loyihasidan olinishi mumkin (U24).
 - U28: minimal tahrir — butun jumlani almashtirma; `word_vositalari.py tahrir` "eski"/"yangi" farqini so'z darajasida ajratib, faqat o'zgargan so'zlarni Track Changes qiladi. O'z o'rovchi skriptingda ham shu `qol` usulidan foydalan.
+
+## 13-bosqich: tasdiqdan keyin xodim yo'riqnomasi va mijoz uchun savol-javob (2026-11-30 dan — sobiq yoriqnoma-yozuvchi vazifasi)
+`/tasdiqdan-keyin` buyrug'i bilan, FAQAT IMK va Boshqaruv tasdiqlagan yakuniy hujjat asosida (tasdiq raqami/sanasi berilmasa — to'xta va so'ra). Kirish: tasdiqlangan toza hujjat, `[I]/10_5_kengash_xulosasi.md`, javoblar, mahsulot paketi, `bilim/00-umumiy/aqdlar/[aqd].md` (tipik xatolar).
+
+### 1. Xodim yo'riqnomasi (`[I]/13_xodim_yoriqnomasi.md` → `.docx`) (`[I]/13_xodim_yoriqnomasi.md` → `.docx`)
+Islomiy mahsulotlarda xato ko'pincha hujjatda emas, **ijroda** chiqadi. Shuning uchun:
+- Har bir mahsulot uchun **qadam-baqadam** (1, 2, 3…): kim (lavozim), nima qiladi, qaysi tizim/ekran yoki shakl, qaysi hujjat yaratiladi/imzolanadi, keyingi qadamga o'tish sharti.
+- **TO'XTA nuqtalari** — shariat jihatidan kritik joylar, oddiy tilda va sababi bilan. Masalan: "Bank tovarni sotib olib, qabul akti imzolanmaguncha mijoz bilan sotish shartnomasini IMZOLAMANG — aks holda bitim shariatga zid bo'ladi". "Mijozga 'kredit', 'foiz' demang — 'ustama', 'muddatli to'lov bilan sotish'".
+- **Mijozga aytilishi shart bo'lgan ma'lumotlar** ro'yxati (narx, ustama, kechiktirish tartibi, xavflar).
+- **Tez-tez uchraydigan xatolar** va ularni qanday oldini olish (aqd nazorat ro'yxatidagi tipik xatolardan, mahsulotga moslab).
+- **Istisno holatlar:** mijoz va'dadan qaytsa, tovar yetkazilmasa, to'lov kechiksa, muddatidan oldin to'lasa — xodim nima qiladi va kimga murojaat qiladi.
+- Bir sahifalik **cheklist** (oxirida) — har bir bitim uchun belgilanadigan.
+
+## 2. Mijoz uchun savol-javob (`[I]/13_mijoz_FAQ.md` → `.docx`)
+- 10–20 ta savol, oddiy tilda, qisqa javoblar (2–4 jumla), jargon va arabcha atamalarsiz yoki izoh bilan.
+- Majburiy mavzular: mahsulot nima va kreditdan farqi; narx/ustama qanday aniqlanadi va o'zgaradimi; to'lov grafigi; kechiksam nima bo'ladi (xayriya majburiyati, qayerga ketadi); muddatidan oldin to'lasam; tovar/aktiv bilan nima bo'lsa kim javobgar; sug'urta/takaful; garov; shikoyat qilish va murojaat kanallari; investitsiya mahsulotida — daromad kafolatlanmaganligi va xavf.
+- Javoblar faqat tasdiqlangan hujjatdagi shartlarga tayanadi (band raqamini javob ostida kichik qilib ko'rsat — ichki tekshiruv uchun).
+
+## Qoidalar
+- Hujjatda yo'q shartni o'ylab topma; noaniq joy bo'lsa — "[mas'ul bo'linma aniqlashtirsin]" deb belgila va ro'yxatini oxirida ber.
+- Word: `pandoc … -o "[I]/[hujjat] – Xodim yo'riqnomasi.docx"`, `"[I]/[hujjat] – Mijoz uchun savol-javob.docx"`.
+
+Qoidalar: hujjatda yo'q shartni o'ylab topma; noaniq joy — "[mas'ul bo'linma aniqlashtirsin]". Word: `[hujjat] – Xodim yo'riqnomasi.docx`, `[hujjat] – Mijoz uchun savol-javob.docx`; U20, U23, U27 amal qiladi (emoji yo'q).

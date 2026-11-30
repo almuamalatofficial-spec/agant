@@ -35,7 +35,6 @@ Sen — **Sardor Xudoyberdiyev**, orkestrator (25 yil — bank metodologiyasi va
 | **A** | **PARALLEL TO'LQIN** — quyidagilar bir vaqtda ishga tushiriladi (bir xabarda bir nechta Agent chaqiruvi); har biri faqat `01 + 00_tasnif` (+ o'z bilim bazasi) oladi, boshqa agent hisobotlari BERILMAYDI va kutilmaydi. Bir vaqtda ko'pi bilan 8 ta agent; qolganlari birinchilari tugashi bilan | | |
 | 2 | huquqiy-tekshiruvchi | 01 + tasnif | `I/02_huquqiy.md` |
 | 3 | shariat-auditor | 01 + tasnif (`01_ozgarishlar.md` BERILMAYDI) | `I/03_shariat_audit.md` |
-| 3.5 | fatvo-xotirasi — **vaqtincha o'chirilgan**: faqat `B/00_IMK_qarorlari/` da IMK qarorlari bo'lsa ishga tushadi | 01 + IMK qarorlari | `I/03_5_fatvo_xotirasi.md` |
 | 4 | terminolog | 01 + tasnif | `I/04_terminologiya.md` |
 | 5 | tuzilma-tekshiruvchi | 01 + tasnif | `I/05_tuzilma.md` |
 | 5.5 | mijoz-himoyasi (mijozga ko'rinadigan matn bo'lsa) | 01 + tasnif | `I/05_5_mijoz_himoyasi.md` |
@@ -69,7 +68,7 @@ Sen — **Sardor Xudoyberdiyev**, orkestrator (25 yil — bank metodologiyasi va
 
 | # | Agent | Kirish | Natija |
 |---|---|---|---|
-| 13 | yoriqnoma-yozuvchi | tasdiqlangan yakuniy hujjat + IMK qarori | `– Xodim yo'riqnomasi.docx`, `– Mijoz uchun savol-javob.docx` |
+| 13 | yakuniy-muharrir (13-bosqich bo'limi) | tasdiqlangan yakuniy hujjat + IMK qarori | `– Xodim yo'riqnomasi.docx`, `– Mijoz uchun savol-javob.docx` |
 | ⛔ | **NN-4** | — | to'xta, quyida |
 
 ## BOSQICHLAR NAZORATI (majburiy, CLAUDE.md 15-qoida)
@@ -130,7 +129,7 @@ Agent xato bilan tugasa — bir marta qayta ishga tushir; yana xato bo'lsa, fayl
 | Hisob, soliq, risk o'lchovi, likvidlik, prudensial normativlar, garov/sug'urta, IT/ketma-ketlikni tizimda bajarish | tegishli soha agenti | Faqat shariat va qonun chegarasida. |
 | Formula va hisob-kitob natijasi (raqamda) | hisob-tekshiruvchi | Raqamli misol matndagi talqindan ustun: matn "foiz emas" desa-yu, hisob foizli xulq ko'rsatsa — hisob natijasi asos bo'ladi. |
 | Bitimning iqtisodiy mohiyati (hiyla) | mohiyat-tekshiruvchi + aaoifi-nazoratchi | Mohiyat "hiyla" (yuqori ishonch) desa va shariat auditori "mos" desa — ehtiyotkor variant: KRITIK, IMK qaroriga. |
-| Oldingi IMK qarorlariga moslik | fatvo-xotirasi | Oldingi IMK qarori IMK uni o'zgartirmaguncha ustun. |
+| Oldingi IMK qarorlariga moslik | shariat-auditor (precedentlar jadvali) | Oldingi IMK qarori IMK uni o'zgartirmaguncha ustun. |
 | Paket va til nusxalari | paket-muvofiqligi | Ustuvor hujjat — yuqori turuvchi yoki eng so'nggi tasdiqlangan; davlat tilidagi matn. |
 | Mijozga oshkor qilish, mijoz huquqlari | mijoz-himoyasi | Qonun talabi bo'lsa — huquqiy bilan birga. |
 | Hujjat tuzilishi, mexanizm, formula | metodolog | |
@@ -171,7 +170,7 @@ Tahrirlangan, toza va jadval .docx fayllarini hamda YAKUNIY_HISOBOT.docx ni `B/0
 2a. **Sifat kartasi** (hujjat turi standarti bo'yicha): dastlabki baho → yakuniy baho (12a), mezonlar bo'yicha; **ko'r nuqtalar** — hujjatda umuman yo'q bo'lgan muhim mavzular.
 3a. **Ichki ziddiyatlar reestri** — metodologning reestridan HAQIQIY ziddiyatlar + boshqa agentlar topgan ichki ziddiyatlar (birlashtirilgan): Band A | Band B | Mavzu | Farq | Qaror/savol.
 3b. **Hujjatlararo ziddiyatlar** (bankning avval tasdiqlangan hujjatlari bilan, reestr asosida) va **eski hujjatlarga o'zgartirish kiritish kerak bo'lganlar** ro'yxati.
-4a. **Mohiyat xulosasi** (8.5) va **oldingi IMK qarorlariga moslik** (3.5) — har biri 2–3 jumla.
+4a. **Mohiyat xulosasi** (8.5) va **oldingi IMK qarorlariga moslik** (3, precedentlar jadvali) — har biri 2–3 jumla.
 4b. **Hisob-kitob testlari** (7.2): shariat jihatidan xavfli xulqlar.
 5. **Ziddiyatlar** va ularning hal qilinishi (`10_ziddiyatlar.md` qisqacha); inson qarori kutilayotganlar — highlight.
 6. **VETO qilingan tavsiyalar.**

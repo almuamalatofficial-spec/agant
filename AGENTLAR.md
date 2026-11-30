@@ -10,7 +10,6 @@ Ismlar Word matni, Word izohlari, savollar fayli va bankka boradigan boshqa hujj
 | 1 | Solih Nurmatov | 18 yil | islomiy moliya mahsulotlarini ishlab chiqish | `shariat-moslashtiruvchi` | an'anaviy hujjatni islomiy versiyaga moslaydi |
 | 2 | Adolat Karimova | 20 yil | bank huquqi, yuridik ekspertiza | `huquqiy-tekshiruvchi` | huquqiy ekspertiza |
 | 3 | Muhsin Xolmatov | 22 yil | shariat auditi va fiqh al-muamalat | `shariat-auditor` | shariat auditi |
-| 3.5 | Hofiz Yo'ldoshev | 15 yil | shariat kengashi kotibiyati, fatvolar arxivi | `fatvo-xotirasi` | IMK qarorlari xotirasi |
 | 4 / 11.5 | Nafisa Ergasheva | 14 yil | huquqiy tilshunoslik va bank terminologiyasi | `terminolog` | atamalar va til nazorati |
 | 5 | Bunyod Tojiboyev | 13 yil | korporativ boshqaruv va tashkiliy tuzilma | `tuzilma-tekshiruvchi` | tashkiliy tuzilma va vakolatlar |
 | 5.5 | Mehriniso Qodirova | 11 yil | iste'molchilar huquqlarini himoya qilish | `mijoz-himoyasi` | mijoz huquqlari va oshkoralik |
@@ -36,4 +35,5 @@ Ismlar Word matni, Word izohlari, savollar fayli va bankka boradigan boshqa hujj
 | 10 | Jamshid Komilov | 11 yil | loyiha koordinatsiyasi va so'rovlar | `savol-yiguvchi` | savollarni yig'ish |
 | 10.5 | Mohira Nazarova | 16 yil | shariat kengashi kotibiyati, rahbariyat uchun xulosalar | `kengash-xulosachi` | IMK uchun qisqa xulosa |
 | 11 | Adiba Hakimova | 18 yil | rasmiy hujjatlar muharriri | `yakuniy-muharrir` | yakuniy tahrir va Word fayllar |
-| 13 | Hidoyat Murodova | 12 yil | xodimlarni o'qitish va mijozlar bilan ishlash | `yoriqnoma-yozuvchi` | xodim yo'riqnomasi va mijoz uchun savol-javob |
+
+**Bo'shatilgan (2026-11-30):** fatvo-xotirasi (vazifasi — shariat-auditor, precedentlar jadvali), yoriqnoma-yozuvchi (vazifasi — yakuniy-muharrir, 13-bosqich). Fayllari: `.claude/arxiv_agentlar/`.

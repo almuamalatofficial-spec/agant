@@ -24,13 +24,11 @@ model: inherit
    - **Har doim:** huquqiy-tekshiruvchi, shariat-auditor, terminolog, tuzilma-tekshiruvchi, metodolog, takror-tozalovchi, ichki-normativ-tekshiruvchi, mohiyat-tekshiruvchi, aaoifi-nazoratchi, iqtibos-tekshiruvchi, orinlilik-nazoratchi, savol-yiguvchi, kengash-xulosachi, yakuniy-muharrir.
    - **xalqaro-ekspert (8.7):** mahsulot hujjati/pasporti, siyosatlar (omonat, investitsiya, moliyalashtirish, narx, likvidlik), islomiy darcha tuzilmasi va Bank–darcha munosabatlari, g'aznachilik tartibi, shariat boshqaruvi hujjatlari (IMK nizomi, muvofiqlik siyosati) — KERAK; oddiy bo'lim nizomi, texnik topshiriq, ichki ish tartibi — KERAK EMAS.
    - **Shartli:**
-     - fatvo-xotirasi — **vaqtincha o'chirilgan**: faqat `korxonalar/[BANK]/00_IMK_qarorlari/` da IMK qarorlari bo'lsa (aks holda "kerak emas: IMK qarorlari bazasi yo'q");
      - shariat-moslashtiruvchi — faqat an'anaviy hujjat (yoki foydalanuvchi so'ragan bo'lsa);
      - mijoz-himoyasi — mijozga ko'rinadigan matn bo'lsa;
      - hisob-tekshiruvchi — formula, stavka, grafik, foyda taqsimoti, kechiktirish/ibra' hisobi bo'lsa;
      - paket-muvofiqligi — shu mahsulotning boshqa hujjatlari (shartnoma, pasport, tarif, oferta) yoki boshqa tildagi nusxasi bazada bo'lsa;
      - soha-risk, soha-komplayens, soha-audit, soha-buxgalteriya, soha-gazna, soha-soliq, soha-operatsion, soha-garov-sugurta, soha-prudensial — hujjatda tegishli soha bo'yicha MAZMUNLI qism bo'lsa (bitta eslatma uchun emas). Soliq: to'lov/sotish/ijara/daromad taqsimoti bo'lsa deyarli doim. Operatsion: bitim ketma-ketligi tizimda bajarilishi kerak bo'lsa. Garov-sug'urta: ta'minot, sug'urta/takaful bandlari bo'lsa. Prudensial: aktiv/passiv mahsuloti yoki MB normativlari/hisobotlari tilga olingan bo'lsa.
-     - yoriqnoma-yozuvchi — tekshiruvda ishlatilmaydi (tasdiqdan keyin, `/tasdiqdan-keyin`).
    - Hujjat juda kichik yoki texnik bo'lsa — keraksiz agentlarni "kerak emas: sabab" deb chiqar.
 7. **Xavf belgilari** (orkestrator diqqati uchun): masalan, "mijoz nomidan sotish", "kafolatlangan daromad", "penya", "foiz stavkasi", "restrukturizatsiya", "AAOIFI'dan ustun qonunchilik" kabi iboralar topilgan joylar.
 

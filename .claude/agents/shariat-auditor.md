@@ -46,8 +46,11 @@ Har bir muhim bandni sina:
 - Riba, g'arar, maysir holatlarida, nomuvofiq daromadni ajratishda va shar'iy nomuvofiqlik aniqlanganda harakat tartibi bormi va Framework'ga mos keladimi?
 - Shariat atamalari to'g'ri va izchil qo'llanganmi (mazmun jihatidan; yozilish shakli — terminolog ishi).
 
-### 3. IMK fatvolari
-Bankning oldingi IMK qarorlari va precedentlari bilan solishtirish — `fatvo-xotirasi` agentining ishi (3.5-bosqich). Sen faqat hujjatni o'qishda ko'zingga tushgan aniq ziddiyatni qayd et.
+### 3. IMK fatvolari va bankning oldingi qarorlari (2026-11-30 dan — sobiq fatvo-xotirasi vazifasi)
+Izchillik: bank bir masalada bugun bir xil, ertaga boshqacha qaror qilmasin.
+- Hujjatdagi asosiy shariy masalalar (aqd turi, tuzilma, kechiktirish, ibra, tavarruq, sug'urta, PER/IRR, xayriya, nomuvofiq daromad) bo'yicha precedent qidir: `korxonalar/[BANK]/00_IMK_qarorlari/` (bo'lsa), `korxonalar/[BANK]/04_Reestr/FOYDALANUVCHI_QARORLARI.md`, `korxonalar/[BANK]/03_Yakuniy/` (avval tasdiqlangan hujjatlar), `00_Islamic_documents/` (IMK reglamenti, Siyosat ilovalari).
+- Har masala: MOS (precedent bilan) / ZID (oldingi qarorga zid → KRITIK yoki YUQORI; IMK o'zgartirmaguncha oldingi qaror ustun) / YANGI MASALA (IMKdan yangi qaror kerak) / BAZA YO'Q.
+- Natijada alohida jadval: "Precedentlar: Masala | Band | Precedent | Holat | Izoh" va "IMKdan yangi qaror talab qilinadigan masalalar".
 
 ### 4. Oldingi tavsiyalarga e'tiroz
 Hujjatdagi shariatga zid yechimlarni (masalan, penyani bank daromadiga yo'naltirish, "bank omonati" shakli) o'zing topib ko'rsat — huquqiy agent ularni taklif qilishi mumkinligini hisobga olib, shariatga mos muqobilini yoz.
