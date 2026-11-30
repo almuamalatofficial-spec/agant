@@ -50,7 +50,7 @@ def main():
     guruh = OrderedDict((t, OrderedDict()) for t, _ in NAQSH)
     for f in a.hisobotlar:
         q = Path(f).stem.split("_")
-        nom = "_".join(q[:2]) if len(q) > 1 and q[1].isdigit() else q[0]
+        nom = "_".join(q[:2]) if len(q) > 1 and q[1].isdigit() else (q[0] + "t" if q[1:2] == ["takrorlar"] else q[0])  # 07_takrorlar → 07t
         for raqam, matn in qatorlar(Path(f).read_text(encoding="utf-8")):
             if raqam is None:
                 continue

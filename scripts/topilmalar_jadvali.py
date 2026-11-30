@@ -26,7 +26,7 @@ MUAMMO_MAKS = 180
 
 def kod(f: Path) -> str:
     q = f.stem.split("_")
-    return "_".join(q[:2]) if len(q) > 1 and q[1].isdigit() else q[0]
+    return "_".join(q[:2]) if len(q) > 1 and q[1].isdigit() else (q[0] + "t" if q[1:2] == ["takrorlar"] else q[0])  # 07_metodologiya va 07_takrorlar IDlari to'qnashmasin
 
 
 def hujayralar(q: str):
