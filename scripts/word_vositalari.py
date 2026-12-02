@@ -190,6 +190,78 @@ def _sariq(r):
     rpr.append(h)
 
 
+def _korinadigan(el):
+    """Elementdagi o'chirilmagan matn (w:del ichidagilar hisobga olinmaydi)."""
+    return "".join(t.text or "" for t in el.iter(qn("w:t"))
+                   if not any(a.tag == qn("w:del") for a in t.iterancestors()))
+
+
+def _ochirilgan_bor(el):
+    return any(True for _ in el.iter(qn("w:delText")))
+
+
+def _belgi_del(muallif, sana, rid):
+    d = OxmlElement("w:del")
+    d.set(qn("w:id"), str(rid)); d.set(qn("w:author"), muallif); d.set(qn("w:date"), sana)
+    return d
+
+
+def paragraf_belgisini_ochir(p_el, muallif, sana, rid):
+    """Paragraf belgisini (¶) tracked o'chirilgan deb belgilash — toza versiyada bo'sh band raqami qolmasin."""
+    ppr = p_el.find(qn("w:pPr"))
+    if ppr is None:
+        ppr = OxmlElement("w:pPr"); p_el.insert(0, ppr)
+    rpr = ppr.find(qn("w:rPr"))
+    if rpr is None:
+        rpr = OxmlElement("w:rPr")
+        oldin = ppr.find(qn("w:sectPr")) if ppr.find(qn("w:sectPr")) is not None else ppr.find(qn("w:pPrChange"))
+        oldin.addprevious(rpr) if oldin is not None else ppr.append(rpr)
+    if rpr.find(qn("w:del")) is None:
+        rpr.insert(0, _belgi_del(muallif, sana, rid))
+
+
+def qatorni_ochir(tr, muallif, sana, rid):
+    trpr = tr.find(qn("w:trPr"))
+    if trpr is None:
+        trpr = OxmlElement("w:trPr")
+        ex = tr.find(qn("w:tblPrEx"))
+        ex.addnext(trpr) if ex is not None else tr.insert(0, trpr)
+    if trpr.find(qn("w:del")) is None:
+        trpr.append(_belgi_del(muallif, sana, rid))
+
+
+def bosh_belgilar(doc, muallif, sana, rid=8000):
+    """Matni butunlay o'chirilgan paragraf belgisini ham o'chirilgan deb belgilaydi
+    (aks holda toza versiyada bo'sh "2.8." band yoki bo'sh qator qoladi)."""
+    body = doc.element.body
+    n = 0
+    faqat_raqam = re.compile(r"^\s*(\d+(\.\d+)*\.?|[a-zа-я]\)|[-–•])\s*$")
+    for p_el in list(body.iter(qn("w:p"))):
+        if not _ochirilgan_bor(p_el):
+            continue
+        qolgan = _korinadigan(p_el)
+        if qolgan.strip() and faqat_raqam.match(qolgan):
+            # matni o'chirilib, qo'lda yozilgan band raqami ("2.8. ") qolgan — u ham o'chiriladi
+            for r in list(p_el.iter(qn("w:r"))):
+                if r.find(qn("w:t")) is None or any(a.tag in (qn("w:del"), qn("w:ins")) for a in r.iterancestors()):
+                    continue
+                rid += 1
+                d = _belgi_del(muallif, sana, rid)
+                r.addprevious(d)
+                for t_el in r.findall(qn("w:t")):
+                    t_el.tag = qn("w:delText")
+                d.append(r)
+            qolgan = _korinadigan(p_el)
+        if qolgan.strip():
+            continue
+        tc = p_el.getparent()
+        if tc.tag == qn("w:tc") and len(tc.findall(qn("w:p"))) == 1:
+            continue  # katakdagi yagona paragraf — o'chirilmaydi
+        rid += 1; n += 1
+        paragraf_belgisini_ochir(p_el, muallif, sana, rid)
+    return n
+
+
 class Tahrirchi:
     def __init__(self, doc, muallif):
         self.doc, self.muallif = doc, muallif
@@ -388,6 +460,7 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
                 break
         (hisobot["qollandi"] if ok else hisobot["topilmadi"]).append(e.get("id"))
     oxirgi = max(((v, (royxat[k].get("muallif") or asosiy_muallif)) for k, v in vaqtlar.items()), default=(None, t.muallif))[1]
+    bosh_belgilar(doc, asosiy_muallif, t.sana)
     izsiz(doc, oxirgi)
     doc.save(chiqish)
     Path(str(chiqish) + ".hisobot.json").write_text(json.dumps(hisobot, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -408,6 +481,22 @@ def toza(kirish, chiqish):
                             if "header" in r.reltype or "footer" in r.reltype]
     for part in qismlar:
         root = part.element
+        # o'chirilgan jadval qatorlari va matnsiz qolgan, belgisi o'chirilgan paragraflar butunlay olib tashlanadi
+        for tr in list(root.iter(W + "tr")):
+            trpr = tr.find(W + "trPr")
+            if trpr is not None and trpr.find(W + "del") is not None and tr.getparent() is not None:
+                tr.getparent().remove(tr)
+        for p_el in list(root.iter(W + "p")):
+            ppr = p_el.find(W + "pPr")
+            rpr = ppr.find(W + "rPr") if ppr is not None else None
+            if rpr is None or rpr.find(W + "del") is None or _korinadigan(p_el).strip():
+                continue
+            ota = p_el.getparent()
+            if ota is None or (ota.tag == W + "tc" and len(ota.findall(W + "p")) == 1):
+                continue
+            if ppr.find(W + "sectPr") is not None:
+                continue
+            ota.remove(p_el)
         for d in list(root.iter(W + "del")) + list(root.iter(W + "moveFrom")):
             if d.getparent() is not None:
                 d.getparent().remove(d)
