@@ -25,6 +25,7 @@
    "qiyinlik": 1–10 (ixtiyoriy) — izoh vaqti oldingisidan shuncha daqiqa keyin; vaqt tartibi: Metodolog → Yurist → qolganlar (--boshlanish "2026-11-27T09:00"); "vaqt": aniq ISO vaqt.
    "muallif": "Yurist" (ixtiyoriy) — shu tahrir va izoh muallifi; berilmasa --muallif yoki sozlamalar.json dagi standart.
    "faqat_izoh": true bo'lsa — matn o'zgarmaydi, faqat izoh biriktiriladi (masalan, ochiq savol).
+   "qator": "matn" — eski matn faqat shu matn bor jadval qatorida (yoki xatboshida) izlanadi (bir xil katak matnlari uchun).
    Har bir tahrir: eski matn o'chirilgan (qizil), yangi matn qo'shilgan (yashil) ko'rinadi, yoniga izoh qo'yiladi.
    Topilmagan tahrirlar natija.docx.hisobot.json da ko'rsatiladi.
 """
@@ -434,6 +435,16 @@ def izsiz(doc, oxirgi_muallif=None):
     cp.modified = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
 
+def _qator_matni(p):
+    """Paragraf jadval katagida bo'lsa — butun qator matni, aks holda paragraf matni."""
+    el = p._p
+    while el is not None and el.tag != qn("w:tr"):
+        el = el.getparent()
+    if el is None:
+        return p.text
+    return " ".join(t.text or "" for t in el.iter(qn("w:t")))
+
+
 def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
     doc = Document(asl)
     t = Tahrirchi(doc, muallif or MUALLIF)
@@ -452,6 +463,8 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
         else:
             t.muallif, t.initsial = asosiy_muallif, asosiy_initsial
         for p in _paragraflar(doc):
+            if e.get("qator") and e["qator"] not in _qator_matni(p):
+                continue  # "qator": jadval qatori (yoki xatboshi) shu matnni o'z ichiga olgandagina qo'llanadi
             izoh = (e.get("izoh") or "").strip()  # Word izohi: qisqa, insoniy; ID va texnik asos bu yerga yozilmaydi
             t.sariq = bool(e.get("sariq")) or bool(SARIQ_SOZLAR.search(izoh + " " + e.get("asos", "")))
             bajar = t.izoh_qoy(p, e["eski"], izoh) if e.get("faqat_izoh") else t.qol(p, e["eski"], e.get("yangi", ""), izoh)
