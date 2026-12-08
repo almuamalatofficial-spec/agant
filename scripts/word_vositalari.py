@@ -574,6 +574,24 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
             t.initsial = e.get("initsial") or "".join(w[0] for w in e["muallif"].split()[:2]).upper()
         else:
             t.muallif, t.initsial = asosiy_muallif, asosiy_initsial
+        if e.get("qator_ochir"):
+            # butun jadval qatorini tracked deletion bilan o'chirish: "qator" (va "eski") matni qatorda bo'lsa
+            # (o'chirilgan matn ham hisobga olinadi — oldingi tahrirlar katakni o'chirgan bo'lishi mumkin)
+            kalit = _bosh(e.get("qator") or e.get("eski", ""))
+            for tr in doc.element.body.iter(qn("w:tr")):
+                matn = _bosh(" ".join(x.text or "" for x in tr.iter() if x.tag in (qn("w:t"), qn("w:delText"))))
+                if kalit and kalit in matn and _bosh(e.get("eski", "")) in matn:
+                    for el in list(tr.iter(qn("w:r"))):
+                        for tt in el.findall(qn("w:t")):
+                            dt = OxmlElement("w:delText"); dt.set(qn("xml:space"), "preserve"); dt.text = tt.text
+                            tt.addprevious(dt); el.remove(tt)
+                        if el.getparent().tag != qn("w:del"):
+                            w = _belgi_del(t.muallif, t.sana, 9000 + k); el.addprevious(w); w.append(el)
+                    qatorni_ochir(tr, t.muallif, t.sana, 9500 + k)
+                    ok = True
+                    break
+            (hisobot["qollandi"] if ok else hisobot["topilmadi"]).append(e.get("id"))
+            continue
         for p in _paragraflar(doc):
             if e.get("qator") and _bosh(e["qator"]) not in _bosh(_qator_matni(p)):
                 continue  # "qator": jadval qatori (yoki xatboshi) shu matnni o'z ichiga olgandagina qo'llanadi
