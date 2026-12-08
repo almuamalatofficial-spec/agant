@@ -580,6 +580,8 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
             kalit = _bosh(e.get("qator") or e.get("eski", ""))
             for tr in doc.element.body.iter(qn("w:tr")):
                 matn = _bosh(" ".join(x.text or "" for x in tr.iter() if x.tag in (qn("w:t"), qn("w:delText"))))
+                if e.get("aniq") and matn != kalit:
+                    continue
                 if kalit and kalit in matn and _bosh(e.get("eski", "")) in matn:
                     for el in list(tr.iter(qn("w:r"))):
                         for tt in el.findall(qn("w:t")):
