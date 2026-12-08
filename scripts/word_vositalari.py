@@ -342,6 +342,113 @@ class Tahrirchi:
                 return False
         return True
 
+    def yangi_qator(self, p, eski, yangi, izoh):
+        """`eski` turgan jadval qatoridan keyin yangi qator (tracked insert). `yangi` — kataklar «|» bilan."""
+        if not eski or _bosh(eski) not in _bosh(_qator_matni(p)):
+            return False
+        tr = p._p
+        while tr is not None and tr.tag != qn("w:tr"):
+            tr = tr.getparent()
+        if tr is None:
+            return False
+        qismlar = [x.strip() for x in yangi.strip().strip("|").split("|")]
+        nt = copy.deepcopy(tr)
+        for x in list(nt.iter(qn("w:ins"))) + list(nt.iter(qn("w:del"))):
+            if x.getparent() is not None and x.getparent().tag != qn("w:rPr"):
+                x.getparent().remove(x)
+        trpr = nt.find(qn("w:trPr"))
+        if trpr is None:
+            trpr = OxmlElement("w:trPr"); nt.insert(0, trpr)
+        mi = OxmlElement("w:ins")
+        mi.set(qn("w:id"), self._id()); mi.set(qn("w:author"), self.muallif); mi.set(qn("w:date"), self.sana)
+        trpr.append(mi)
+        tcs = nt.findall(qn("w:tc"))
+        if len(qismlar) < len(tcs):
+            qismlar += [""] * (len(tcs) - len(qismlar))
+        elif len(qismlar) > len(tcs) and tcs:
+            qismlar = qismlar[:len(tcs) - 1] + [" | ".join(qismlar[len(tcs) - 1:])]
+        birinchi_r = None
+        for tc, matn in zip(tcs, qismlar):
+            ps = tc.findall(qn("w:p"))
+            for extra in ps[1:]:
+                tc.remove(extra)
+            pe = ps[0]
+            namuna = next((r for r in pe.iter(qn("w:r")) if r.find(qn("w:rPr")) is not None), None)
+            for ch in list(pe):
+                if ch.tag != qn("w:pPr"):
+                    pe.remove(ch)
+            if not matn:
+                continue
+            ins = OxmlElement("w:ins")
+            ins.set(qn("w:id"), self._id()); ins.set(qn("w:author"), self.muallif); ins.set(qn("w:date"), self.sana)
+            r = OxmlElement("w:r")
+            if namuna is not None:
+                r.append(copy.deepcopy(namuna.find(qn("w:rPr"))))
+            t = OxmlElement("w:t"); t.text = matn; t.set(qn("xml:space"), "preserve"); r.append(t)
+            if self.sariq:
+                _sariq(r)
+            ins.append(r); pe.append(ins)
+            birinchi_r = birinchi_r if birinchi_r is not None else (r, pe)
+        joy = tr
+        while joy.getnext() is not None and joy.getnext().tag == qn("w:tr") and \
+                joy.getnext().find(qn("w:trPr") + "/" + qn("w:ins")) is not None:
+            joy = joy.getnext()  # oldin qo'shilgan qatorlardan keyin — tartib saqlansin
+        joy.addnext(nt)
+        if izoh and birinchi_r is not None:
+            try:
+                from docx.text.paragraph import Paragraph
+                from docx.text.run import Run
+                self._izoh([Run(birinchi_r[0], Paragraph(birinchi_r[1], p._parent))], izoh)
+            except Exception:
+                pass
+        return True
+
+    def yangi_xatboshi(self, p, eski, yangi, izoh):
+        """`eski` topilgan xatboshidan keyin yangi xatboshi (tracked insert) qo'yadi; uslub va
+        chekinish shu xatboshidan olinadi (raqamlash avtomatik bo'lsa — u ham)."""
+        runs = _runlar(p)
+        matn = "".join(_run_matn(r) for r in runs)
+        if not eski or _norm(matn).find(_norm(eski)) < 0 or not yangi:
+            return False
+        yp = OxmlElement("w:p")
+        ppr = p._p.find(qn("w:pPr"))
+        if ppr is not None:
+            ppr = copy.deepcopy(ppr)
+            for x in ppr.findall(qn("w:pPrChange")) + ppr.findall(qn("w:sectPr")):
+                ppr.remove(x)
+            yp.append(ppr)
+        else:
+            ppr = OxmlElement("w:pPr"); yp.append(ppr)
+        # paragraf belgisi ham qo'shilgan deb belgilanadi
+        rpr_p = ppr.find(qn("w:rPr"))
+        if rpr_p is None:
+            rpr_p = OxmlElement("w:rPr"); ppr.append(rpr_p)
+        for x in rpr_p.findall(qn("w:del")) + rpr_p.findall(qn("w:ins")):
+            rpr_p.remove(x)
+        mi = OxmlElement("w:ins")
+        mi.set(qn("w:id"), self._id()); mi.set(qn("w:author"), self.muallif); mi.set(qn("w:date"), self.sana)
+        rpr_p.insert(0, mi)
+        ins = OxmlElement("w:ins")
+        ins.set(qn("w:id"), self._id()); ins.set(qn("w:author"), self.muallif); ins.set(qn("w:date"), self.sana)
+        r = OxmlElement("w:r")
+        namuna = next((x for x in runs if x.find(qn("w:rPr")) is not None), None)
+        if namuna is not None:
+            r.append(copy.deepcopy(namuna.find(qn("w:rPr"))))
+        t = OxmlElement("w:t"); t.text = yangi; t.set(qn("xml:space"), "preserve"); r.append(t)
+        if self.sariq:
+            _sariq(r)
+        ins.append(r); yp.append(ins)
+        p._p.addnext(yp)
+        if izoh:
+            try:
+                from docx.text.paragraph import Paragraph
+                from docx.text.run import Run
+                yq = Paragraph(yp, p._parent)
+                self._izoh([Run(r, yq)], izoh)
+            except Exception:
+                pass
+        return True
+
     def _almashtir(self, p, i, j, yangi, izoh):
         runs = _runlar(p)
         # chegaralarda runlarni bo'lish
@@ -435,6 +542,11 @@ def izsiz(doc, oxirgi_muallif=None):
     cp.modified = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
 
+def _bosh(s):
+    """Taqqoslash uchun: normallashtirilgan, bo'sh joylarsiz matn."""
+    return re.sub(r"\s+", "", _norm(s or ""))
+
+
 def _qator_matni(p):
     """Paragraf jadval katagida bo'lsa — butun qator matni, aks holda paragraf matni."""
     el = p._p
@@ -463,11 +575,18 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
         else:
             t.muallif, t.initsial = asosiy_muallif, asosiy_initsial
         for p in _paragraflar(doc):
-            if e.get("qator") and e["qator"] not in _qator_matni(p):
+            if e.get("qator") and _bosh(e["qator"]) not in _bosh(_qator_matni(p)):
                 continue  # "qator": jadval qatori (yoki xatboshi) shu matnni o'z ichiga olgandagina qo'llanadi
             izoh = (e.get("izoh") or "").strip()  # Word izohi: qisqa, insoniy; ID va texnik asos bu yerga yozilmaydi
             t.sariq = bool(e.get("sariq")) or bool(SARIQ_SOZLAR.search(izoh + " " + e.get("asos", "")))
-            bajar = t.izoh_qoy(p, e["eski"], izoh) if e.get("faqat_izoh") else t.qol(p, e["eski"], e.get("yangi", ""), izoh)
+            if e.get("faqat_izoh"):
+                bajar = t.izoh_qoy(p, e["eski"], izoh)
+            elif e.get("yangi_qator"):
+                bajar = t.yangi_qator(p, e["eski"], e.get("yangi", ""), izoh)
+            elif e.get("yangi_xatboshi"):
+                bajar = t.yangi_xatboshi(p, e["eski"], e.get("yangi", ""), izoh)
+            else:
+                bajar = t.qol(p, e["eski"], e.get("yangi", ""), izoh)
             if bajar:
                 ok = True
                 break
