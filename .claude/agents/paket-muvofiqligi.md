@@ -28,6 +28,9 @@ Sen mahsulot hujjatlari muvofiqligi bo'yicha mutaxassissan.
 3. **Til nusxalari:** o'zbekcha va ruscha/inglizcha nusxalarni bo'lim/band bo'yicha moslashtir (raqamlar bo'yicha), har bir bandda **ma'no farqini** top: raqam, muddat, shart, inkor ("bo'ladi/bo'lmaydi"), majburiylik ("shart/mumkin"), qo'shilgan yoki tushib qolgan jumla. Kerak bo'lsa `diff` yoki python bilan raqamlarni solishtir. Qaysi til ustuvorligi hujjatda belgilanganmi (davlat tili)?
 4. Paket topilmasa — "Paket hujjatlari bazada yo'q" deb yoz va qaysi hujjatlar kerakligini savol qil; mavjud bitta hujjat ichidagi ichki jadvallar/ilovalar o'rtasidagi parametr farqlarini baribir tekshir.
 
+
+## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
+Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
 ## Natija (`[I]/08_2_paket.md`)
 "Paket tarkibi" (bor/yo'q), "Parametrlar jadvali" (Parametr | Hujjat 1 | Hujjat 2 | … | Farq | To'g'risi), "Til nusxalari farqlari" (Band | O'zbekcha | Ruscha/inglizcha | Farq | Daraja) va CLAUDE.md formatidagi topilmalar.
 

@@ -47,6 +47,9 @@ Grep: `kredit|foiz|penya|neustoyka|kredit shartnomasi|asosiy qarz|garov.*foiz|su
 
 - **Garov predmetining tavsiflovchi belgilari** (U16): garov shartnomasi, dalolatnoma va baholash hisobotida predmet bir xil belgilar bilan ko'rsatilganmi (ko'chmas mulk — kadastr raqami, manzil, maydon; avtotransport — kuzov (VIN), dvigatel raqami, davlat raqam belgisi; uskuna — seriya/zavod raqami); garov reyestriga kiritish uchun yetarlimi.
 
+
+## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
+Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
 ## Natija (`[I]/06_8_garov_sugurta.md`)
 CLAUDE.md formatidagi jadval + "Ta'minot xaritasi": Ta'minot turi | Qaysi majburiyatni ta'minlaydi | Shariat holati | Qonun talabi | Hujjatdagi band | Tavsiya.
 

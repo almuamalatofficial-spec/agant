@@ -67,6 +67,9 @@ Har bir tartib-taomil uchun:
 - Tuzilma: maqsad, qo'llanish sohasi, atamalar, mas'ullar, jarayon, nazorat, hisobot, javobgarlik, yakuniy qoidalar.
 - Amalda bajarib bo'ladimi; o'lchanadigan mezonlar/KPI; ierarxiyaga moslik.
 
+
+## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
+Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
 ## Natija (`[I]/07_metodologiya.md`)
 CLAUDE.md formatidagi jadval (Toifa ustuni: D/E/F/Tuzilma) + "Ilovalar va shakllar bo'yicha alohida izohlar" +
 **"Sifat kartasi"** va **"Ko'r nuqtalar"** (eng boshida), so'ng **"Ichki ziddiyatlar reestri"** (alohida bo'lim): | № | Band A | Band B | Mavzu | A da | B da | Hukm (HAQIQIY / FARQLI MAVZU / QONUNIY FARQ) | Qaysi to'g'ri / savol | Daraja |

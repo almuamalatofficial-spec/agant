@@ -77,6 +77,9 @@ Tahrirlangan va toza versiyani tayyor holatga keltirishdan oldin butun hujjat (a
 - `pandoc "[Tahrirlangan].docx" -t plain --track-changes=all` bilan 3–5 ta tahrir joyida ekanini ko'r.
 - Toza versiyada eski matnlar qolmaganini (`pandoc … -t plain | grep -c "[eski parcha]"`) va yangi matnlar borligini tekshir.
 
+
+## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
+Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
 ## Natija
 - `[I]/[hujjat] – Tahrirlangan.docx` — asl formatlash saqlangan, Track Changes + izohlar;
 - `[I]/[hujjat] – Yakuniy (toza).docx` — toza yakuniy hujjat;
