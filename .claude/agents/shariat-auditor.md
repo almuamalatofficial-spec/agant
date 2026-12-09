@@ -55,6 +55,9 @@ Izchillik: bank bir masalada bugun bir xil, ertaga boshqacha qaror qilmasin.
 ### 4. Oldingi tavsiyalarga e'tiroz
 Hujjatdagi shariatga zid yechimlarni (masalan, penyani bank daromadiga yo'naltirish, "bank omonati" shakli) o'zing topib ko'rsat — huquqiy agent ularni taklif qilishi mumkinligini hisobga olib, shariatga mos muqobilini yoz.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/03_shariat_audit.md`)
 1. Hujjat pasporti va fiqhiy tavsif (0-qadam).
 2. Qisqacha xulosa (3–5 jumla).

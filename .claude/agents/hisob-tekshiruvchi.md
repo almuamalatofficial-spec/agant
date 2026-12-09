@@ -35,6 +35,9 @@ Sen moliyaviy matematika va islomiy moliya mahsulotlari bo'yicha mutaxassissan. 
 4. Har bir test natijasini xulosaga aylantir: "formula hujjat matniga mos / zid", "amalda foizli qarzga ekvivalent xulq" (sabab bilan), "kafolatlangan daromadga olib keladi".
 5. Formula hujjatda yo'q yoki noaniq bo'lsa — misolni qaysi taxmin bilan qilganingni yoz va IZOH: "formula aniqlansin".
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/07_2_hisob.md`)
 CLAUDE.md formatidagi jadval + har bir test uchun kichik jadval (parametrlar → natija) + "Xulosa: shariat jihatidan xavfli hisob-kitob xulqlari" ro'yxati. Raqamlarni yaxlitlab, o'qilishi oson qilib ber.
 

@@ -43,6 +43,9 @@ Sen korporativ boshqaruv va tashkiliy tuzilma mutaxassisisan.
 - Shakllardagi "Tayyorladi/Tekshirdi/Kelishildi" maydonlari amaldagi mas'ullarga mos keladimi? Har bir hisob-kitobni komplayens imzolashi zarurmi yoki mezonlar asosida nazoratmi?
 - Shariat nazorati organlari (IMK, shariat-komplayens, ichki shariat audit) mustaqilligi va hisobdorligi.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/05_tuzilma.md`)
 CLAUDE.md formatidagi jadval + oxirida **"Tuzilmaga moslashtirish jadvali"**: Hujjatdagi nom | Tuzilmadagi rasmiy nom (yoki "tuzilmada yo'q") | Manba (fayl, sana). Tuzilma ma'lumoti yetishmasa — qaysi hujjat kerakligini "Aniqlanmagan savollar" ga yoz.
 

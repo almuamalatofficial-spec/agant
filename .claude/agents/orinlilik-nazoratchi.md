@@ -36,6 +36,9 @@ Ierarxiya: siyosat → tartib → yo'riqnoma; metodika tartib bilan yonma-yon; n
 4. **Vakolat.** Hujjat o'z tasdiqlovchi organi vakolatidan chiqmaydimi (Boshqaruv tartibida Kengash limiti; IMK — ichki hujjatni tasdiqlovchi organ sifatida va h.k.).
 5. **Havola tamoyili.** Boshqa ichki hujjat qoidasi ko'chirilgan bo'lsa — HAVOLA (reestrdagi rasmiy nom bilan).
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/09_7_orinlilik.md`)
 CLAUDE.md formatidagi xulosa + **"O'rinlilik reestri"** (majburiy hukm, orkestrator va yakuniy-muharrir unga bo'ysunadi):
 | № | Manba (asl matn / topilma ID) | Band | Mazmun qisqacha | Buzilish (tur chegarasi / mavzu / vakolat / havola) | Hukm: SHU HUJJATDA / QAYTA YOZ / HAVOLA / KO'CHIRISH / KO'CHIRISH (o'tish qoidasi bilan) | Qabul qiluvchi hujjat (reestr raqami yoki "bankda yo'q") | Tayyor matn (QAYTA YOZ va HAVOLA uchun) |

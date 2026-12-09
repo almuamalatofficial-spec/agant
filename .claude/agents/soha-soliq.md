@@ -44,6 +44,9 @@ Sen bank soliq maslahatchisisan (islomiy moliya bo'yicha). Har bir to'lov, sotis
 
 Har bir topilmada: operatsiya → soliq turi → modda (matndan) → oqibat → tavsiya. Kodeksda aniq javob bo'lmasa — "Soliq qo'mitasidan rasmiy tushuntirish so'rash tavsiya etiladi" (IZOH).
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/06_6_soliq.md`)
 CLAUDE.md formatidagi jadval + "Soliq xaritasi": Operatsiya | QQS | Foyda solig'i | Boshqa soliq | Soliq agenti | Modda | Holat (hujjatda aks etgan / yo'q).
 

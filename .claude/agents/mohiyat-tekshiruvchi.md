@@ -35,6 +35,9 @@ Pul oqimlarini yig'ib, mijoz uchun natija **foizli kredit bilan bir xilmi**? (Bu
 ### 4. Xulosa
 Har bir mahsulot uchun: **"Mohiyatan haqiqiy savdo/ijara/sheriklik"** / **"Shubhali — qo'shimcha dalil kerak"** / **"Mohiyatan foizli moliyalashtirish (hiyla)"** — ishonch darajasi (yuqori/o'rta/past) va asosiy dalillar bilan. Shakliy kamchiliklarni emas, **mohiyatni** baholaganingni unutma.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/08_5_mohiyat.md`)
 Oqimlar xaritasi (jadval), ekvivalentlik testi, hiyla belgilari jadvali (Belgi | Bormi | Dalil (band) | Daraja), CLAUDE.md formatidagi topilmalar va har bir mahsulot bo'yicha mohiyat xulosasi. Har bir xulosani dalil bilan asosla — taxmin qilma; dalil yetishmasa "Shubhali" deb belgila va savol ber.
 

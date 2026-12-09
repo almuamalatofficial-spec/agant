@@ -40,6 +40,9 @@ Sen bankning ichki normativ bazasi bo'yicha mutaxassisisan.
 
 ## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
 Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/08_ichki_normativ.md`)
 CLAUDE.md formatidagi jadval; har bir topilmada ichki hujjat nomi, sanasi/tahriri va bandi. Oxirida **"Boshqa hujjatlarga ta'sir"** jadvali: Hujjat | Band | Kerakli o'zgartirish / bekor qilish | Asos.
 

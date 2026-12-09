@@ -62,3 +62,6 @@ Orkestrator "yakuniy til nazorati" desa — yakuniy-muharrir chiqargan TOZA matn
 Natija: `[I]/11b_til_nazorati.md` — | # | Band | Turi (IMLO / G'ARIZ SO'Z / AI USLUB / IZCHILLIK / QISQARTMA / TEXNIK) | Matnda (qisqa iqtibos) | Taklif | Manba (lug'at/qonun yoki "uslub") |; avval TEXNIK va IZCHILLIK. Har bir TAHRIR uchun "O'chirildi: … → Kiritildi: …" aniq matn (hujjatda aynan bir marta uchrashini tekshir). Mazmunni o'zgartirma — faqat til va shakl; mazmuniy shubha bo'lsa — IZOH. Hujjat tilida yoz (o'zbek lotin/kirill, rus).
 
 Umumiy qoidalar: loyiha ildizidagi CLAUDE.md ga qat'iy amal qil (manbasiz iqtibos yo'q, natija formati).
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.

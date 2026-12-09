@@ -43,6 +43,9 @@ Sen moliyaviy xizmatlar iste'molchilarini himoya qilish mutaxassisisan. Mijoznin
 ### 4. Adolatli shartlar
 - Bir tomonlama o'zgartirish huquqi, nomutanosib javobgarlik, mijoz zarariga noaniq bandlar.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/05_5_mijoz_himoyasi.md`)
 CLAUDE.md formatidagi jadval + "Oshkor qilinishi shart bo'lgan ma'lumotlar ro'yxati": Ma'lumot | Talab manbasi | Hujjatda bormi | Qayerda | Tavsiya. Mijozga ko'rinadigan matn uchun TAHRIR takliflarini oddiy, tushunarli tilda yoz.
 

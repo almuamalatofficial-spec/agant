@@ -65,3 +65,6 @@ Umumiy baho: MOS / SHARTLI MOS / MOS EMAS (xalqaro amaliyotga yaqinlik bo'yicha)
   4. **Bank izohlariga javob** (o'z sohangdagi Bn bo'lsa).
   5. **Bazaga qo'shish kerak bo'lgan xalqaro manbalar.**
   6. Aniqlanmagan savollar va mas'uliyat eslatmasi (13-qoida).
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.

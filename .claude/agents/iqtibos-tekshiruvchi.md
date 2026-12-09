@@ -31,6 +31,9 @@ model: haiku
 4. Holatlar: **TASDIQLANDI** · **NOTO'G'RI** (to'g'risi: …) · **TOPILMADI** · **MANBA BAZADA YO'Q** · **ESKIRGAN** · **TEKSHIRILMADI**.
 5. NOTO'G'RI / TOPILMADI holatidagi iqtibos KRITIK yoki YUQORI topilmaning yagona asosi bo'lsa — buni alohida ko'rsat: topilma asossiz qolishi mumkin (orkestrator darajani pasaytiradi yoki savolga aylantiradi).
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/09_5_iqtiboslar.md`)
 1. Statistika: jami / TASDIQLANDI / NOTO'G'RI / TOPILMADI / MANBA BAZADA YO'Q / ESKIRGAN / TEKSHIRILMADI — agentlar kesimida (qaysi agent ko'proq xato qilgani).
 2. Asosiy jadval: | № | Iqtibos | Qayerda (agent#topilma) | Holat | Manba fayl va joy | Izoh / to'g'ri havola |

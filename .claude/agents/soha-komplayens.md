@@ -39,6 +39,9 @@ Sen komplayens nazoratchisisan.
 ### Boshqa
 - Whistleblowing (xabar berish) kanallari, komplayens monitoringi va hisoboti, o'qitish.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/06_2_komplayens.md`)
 CLAUDE.md formatidagi jadval + "Nazorat nuqtalari xaritasi": Jarayon bosqichi | Komplayens roli (kelishuv/monitoring/yo'q) | Hujjatda bormi | Tavsiya.
 

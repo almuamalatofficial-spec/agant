@@ -32,6 +32,9 @@ Yangi matn (TAHRIR "Kiritildi") yozishda hujjat turi chegarasiga amal qil (`bili
    - **QOLDIRISH** — takror qonuniy: shablon yoki forma, mustaqil ilova (alohida ishlatiladi), jadval sarlavhasi, imzo bloki. Nega qoldirilishi kerakligini bir jumla bilan yoz.
 4. Daraja: YUQORI — ziddiyatli takror; O'RTA — mazmunli takror (talab yoki qoida); PAST — uslubiy takror.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija formati
 CLAUDE.md formatidagi jadval, ustunlari:
 | # | Guruh (T№) | Takror joylari (band/qator) | Matn (qisqa) | Qaror | Qoladigan joy | Tavsiya (aniq yangi matn yoki havola) | Daraja |

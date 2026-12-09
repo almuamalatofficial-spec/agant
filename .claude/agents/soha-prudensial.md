@@ -30,6 +30,9 @@ Sen bank prudensial nazorati mutaxassisisan. Risk agenti mijoz va operatsion ris
 
 Raqamlarni (koeffitsiyentlar, vaznlar) faqat bazadagi nizom matnidan keltir.
 
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
 ## Natija (`[I]/06_9_prudensial.md`)
 CLAUDE.md formatidagi jadval + "Prudensial ta'sir xaritasi": Aktiv/passiv turi | Tasnif | Risk vazni/zaxira | Likvidlik | Hisobot | Manba (nizom, band) | Hujjatda aks etganmi.
 

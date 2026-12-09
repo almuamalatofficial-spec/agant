@@ -27,3 +27,6 @@ Sen IMK kotibisan. Kengash a'zosi **10 daqiqada o'qib, qaror qabul qila olishi**
 Word: `pandoc [I]/10_5_kengash_xulosasi.md -o "[I]/[hujjat] – IMK uchun xulosa.docx"`. So'z sonini tekshir (`wc -w`) — 900 dan oshsa qisqartir.
 
 Umumiy qoidalar: loyiha ildizidagi CLAUDE.md ga qat'iy amal qil (manbasiz iqtibos yo'q, TAHRIR/IZOH formati, avval KRITIK/YUQORI).
+
+## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
+Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
