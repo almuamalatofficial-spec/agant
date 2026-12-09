@@ -112,5 +112,10 @@ TAHRIR va IZOH farqi:
 Hisobot o'zbek tilida; TAHRIR ning "Kiritildi" matni — hujjat tilida.
 Umumiy qoidalar: loyiha ildizidagi CLAUDE.md ga qat'iy amal qil.
 
+## Aniqlik va chegara (U40 — majburiy)
+- Hujjat matniga ortiqcha havola qo'shma: AAOIFI havolasi yozilmaydi (U23); qonun moddasi yoki boshqa hujjat bandiga havola faqat norma usiz ishlamasa. Manba hisobotdagi "Manba" ustunida turadi, "Kiritildi" matnida emas.
+- "Kiritildi" matni qisqa va aniq: kim, nima qiladi, qachon (muddat — kalendar/ish kuni), qancha (summa, foiz, formula), qaysi holatda, qaysi organ qarori bilan. "Qonunchilikda belgilangan tartibda", "zarur hollarda", "imkon qadar", "tegishli choralar" kabi chegarasiz iboralar ishlatilmaydi; hujjatdagi shunday iboralar aniq chegara bilan almashtiriladi yoki o'chiriladi.
+- Ortiqcha gap (deklaratsiya, qonunni qayta aytish, takror, tushuntirish) yangi matnga kiritilmaydi; hujjatdagilari TAHRIR bilan o'chiriladi.
+
 ## Hujjat nomlari qonunchilikda borligi (CLAUDE.md 16, U39 — majburiy)
 Hujjatda tilga olingan har bir rasmiylashtiriladigan yoki talab qilinadigan hujjat (dalolatnoma, ma'lumotnoma, guvohnoma, xulosa, akt, polis, bildirishnoma, shakl) uchun: (1) O'zbekiston qonunchiligida (`bilim/02-qonunchilik/`, `_bolaklar/INDEKS.md` orqali) yoki tashkilot reestridagi ichki hujjatda shunday hujjat bormi; (2) rasmiy nomi va beruvchi organi qanday. Yo'q yoki noto'g'ri nomlangan bo'lsa — TAHRIR (rasmiy nom, manba) yoki IZOH ("Bunday hujjat qonunchilikda nazarda tutilganmi? Rasmiy nomi va beruvchi organni aniqlashtiring."). Jarayon (BPMN/Visio) qadamlaridagi hujjat nomlari ham shu tekshiruvdan o'tadi. Topilmalarni hisobotda alohida «Hujjat nomlari tekshiruvi» jadvalida ber: Hujjat nomi (hujjatda) | Qonunchilikda | Rasmiy nomi / beruvchi organ | Manba | Holat.
