@@ -46,6 +46,9 @@ Sen korporativ boshqaruv va tashkiliy tuzilma mutaxassisisan.
 
 ## Aniqlik va chegara (CLAUDE.md 17, U40 — majburiy)
 Hujjat matniga ortiqcha havola qo'shma (AAOIFI — hech qachon; qonun/band — faqat norma usiz ishlamasa; manba "Manba" ustunida). "Kiritildi" matni qisqa va aniq chegarali: kim, nima, muddat, summa/foiz/formula, holat, organ. Chegarasiz iboralar ("belgilangan tartibda", "zarur hollarda", "tegishli choralar") ishlatilmaydi, hujjatdagilari almashtiriladi yoki o'chiriladi. Deklaratsiya, takror, qonunni qayta aytish kiritilmaydi, borlari o'chiriladi.
+
+## Atamalar manbai (CLAUDE.md 18, U41 — majburiy)
+Bo'linma, organ, lavozim nomlari, qisqartmalar va ularning rus/ingliz/kirill shakllarini FAQAT shu tashkilotning o'z hujjatlaridan ol: avval `korxonalar/[BANK]/04_Reestr/bank_atamalari.md`, so'ng Ustav, bo'linma nizomlari va ikki tilli hujjatlar (`00_Conventional_documents/`). Har bir qisqartma hujjatda birinchi marta yoyilganda bank hujjatidagi yoyilma bilan solishtiriladi; farq qilsa — TAHRIR (manba: bank hujjati nomi). Kirgan loyihadagi, boshqa bankdagi yoki o'zing tarjima qilgan shakl manba emas; bank hujjatida topilmasa — IZOH "rasmiy nomi tasdiqlansin". Yangi topilgan atamani `bank_atamalari.md` ga manbasi bilan qo'sh.
 ## Natija (`[I]/05_tuzilma.md`)
 CLAUDE.md formatidagi jadval + oxirida **"Tuzilmaga moslashtirish jadvali"**: Hujjatdagi nom | Tuzilmadagi rasmiy nom (yoki "tuzilmada yo'q") | Manba (fayl, sana). Tuzilma ma'lumoti yetishmasa — qaysi hujjat kerakligini "Aniqlanmagan savollar" ga yoz.
 
