@@ -24,7 +24,7 @@ KIR = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "
        "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t",
        "у": "u", "ф": "f", "х": "x", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "'", "ы": "i", "ь": "",
        "э": "e", "ю": "yu", "я": "ya", "ў": "o'", "қ": "q", "ғ": "g'", "ҳ": "h"}
-SHABLON = [r"o'?zbekiston respublikasi", r"aksiyadorlik tijorat", r"\"?xalq\s*banki?\"?(\s*atb)?", r"atb", r"bankning",
+SHABLON = [r"o'?zbekiston respublikasi", r"aksiyadorlik tijorat", r"\"?xalq\s*banki?\"?(\s*atb)?", r"biznes\w*\s+rivojlantir\w*\s+bank\w*", r"qishloq\s+qurilish\s+bank\w*", r"atb", r"bankning",
            r"bank\b", r"markaziy apparati(ning)?", r"tizimida", r"qoshidagi", r"tomonidan", r"to'g'risida(gi)?",
            r"bo'yicha", r"\bva\b", r"\bning\b", r"ga kiritil\w*", r"o'zgartirish\w*", r"qo'shimcha\w*"]
 TURLAR = r"siyosat|tartib|nizom|yo'riqnoma|metodika|metodologiya|reglament|qoidalar|strategiya|standart|dastur|konsepsiya|yo'l xaritasi"
@@ -126,6 +126,26 @@ def import_xlsx(fayl, bank):
                                  "bolinma": lotin(" ".join(str(r[4] or "").split())), "ozgartirishlar": lotin(izoh),
                                  "holat": "kuchini yo'qotgan" if re.search(r"kuchini yo|кучини йўқ|bekor", lotin(izoh + " " + nom).lower()) else
                                           ("o'zgartirish" if re.fullmatch(r"\d+-\d+", raqam) else "amalda"),
+                                 "varaq": ws.title})
+            continue
+        if "ҳужжатнинг номи" in sarl and "рўйхат рақами" in sarl:  # BRB formati: бўлинма, орган, қарор, рўйхат рақами, натижаси
+            for r in rows:
+                if not r or len(r) < 10 or not isinstance(r[0], (int, float)) or not r[1]:
+                    continue
+                nom = " ".join(str(r[1]).split()).strip(" \"“”")
+                royxat = " ".join(str(r[6] or "").split())
+                raqamlar = re.findall(r"№\s*([\d/-]+)", royxat)
+                sanalar = re.findall(r"\d{2}\.\d{2}\.\d{4}", royxat)
+                natija = str(r[9] or "").strip().lower()
+                yozuvlar.append({"nom": nom, "nom_lotin": lotin(nom), "turi": lotin(r[2] or "").strip(),
+                                 "raqami": raqamlar[0] if raqamlar else "", "sana": sanalar[0] if sanalar else "",
+                                 "ozgartirishlar": ", ".join(f"{q} ({s})" for q, s in zip(raqamlar[1:], sanalar[1:])),
+                                 "organ": lotin(" ".join(str(r[4] or "").split())),
+                                 "qaror": " ".join(str(r[5] or "").split()),
+                                 "bolinma": lotin(" ".join(str(r[3] or "").split())),
+                                 "bekor_qilgan": lotin(" ".join(str(r[8] or "").split())),
+                                 "izoh": lotin(" ".join(str(c) for c in r[10:] if c)),
+                                 "holat": "amalda (yangilash kerak)" if "янгила" in natija else "amalda",
                                  "varaq": ws.title})
             continue
         for r in rows:
