@@ -27,6 +27,7 @@ from iqtiboslarni_ajrat import NAQSH, qatorlar  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 AAOIFI = ROOT / "bilim/00-umumiy/aaoifi"
 QONUN = ROOT / "bilim/02-qonunchilik/Obsidian"
+QONUN_DIRLAR = [QONUN, ROOT / "bilim/00-umumiy/manba/_drive/O'zbekiston qonunchiligi"]
 SUP = str.maketrans("¹²³⁴⁵⁶⁷⁸⁹⁰", "1234567890")
 APOS = re.compile(r"[‘’ʻʼ`´]")
 KODEKSLAR = [  # (naqsh, fayl nomidagi qism)
@@ -124,7 +125,7 @@ def aaoifi(k: str):
 # ---------- Qonunlar ----------
 @lru_cache(maxsize=None)
 def qonun_fayllari():
-    return sorted(p for p in QONUN.glob("*.md") if p.name != "README.md")
+    return sorted(p for d in QONUN_DIRLAR for p in d.glob("*.md") if p.name != "README.md")
 
 
 def qonun_top(k: str):
