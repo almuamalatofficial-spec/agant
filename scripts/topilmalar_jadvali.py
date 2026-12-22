@@ -33,6 +33,11 @@ def hujayralar(q: str):
     return [h.strip() for h in q.strip().strip("|").split("|")]
 
 
+def apos(t: str) -> str:
+    """Apostrof shakllarini birxillashtiradi (KO‘CHIRISH, KO’CHIRISH, KOʻCHIRISH → KO'CHIRISH)."""
+    return re.sub("[‘’ʻʼ`´]", "'", t)
+
+
 def ajrat(matn: str, k: str, qisqa: bool, turlar=None):
     qatorlar = matn.splitlines()
     chiq, i, savol_bolimi = [], 0, False
@@ -75,7 +80,7 @@ def ajrat(matn: str, k: str, qisqa: bool, turlar=None):
                 tur_i = next((n for n, h in enumerate(sarlavha) if h.strip().lower() == "turi"), None)
                 for s in satrlar:
                     if turlar and tur_i is not None and tur_i < len(s) and \
-                            not any(t in s[tur_i].upper() for t in turlar):
+                            not any(t in apos(s[tur_i]).upper() for t in turlar):
                         continue
                     if qisqa:
                         s = [h if len(h) <= MUAMMO_MAKS else h[: MUAMMO_MAKS - 1] + "…" for h in s]
@@ -103,7 +108,7 @@ def main():
     bosh = ["# Topilmalar — ixcham jadval" + (" (qisqa)" if a.qisqa else "") + (f" — faqat {a.tur}" if a.tur else ""), "",
             "Manba: " + ", ".join(f"`{f.name}`" for f in fayllar) + ".",
             "ID = hisobot#topilma. Tafsilot kerak bo'lsa — to'liq hisobotdan faqat o'sha qatorni Grep bilan o'qi.", ""]
-    turlar = [t.strip().upper() for t in a.tur.split(",")] if a.tur else None
+    turlar = [apos(t.strip()).upper() for t in a.tur.split(",")] if a.tur else None
     qism = [ajrat(f.read_text(encoding="utf-8"), kod(f), a.qisqa, turlar) for f in fayllar]
     natija = "\n".join(bosh) + "\n\n".join(qism) + "\n"
     Path(a.chiqish).write_text(natija, encoding="utf-8")
