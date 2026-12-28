@@ -10,6 +10,8 @@ Natija (ilova/sayt/):
   graflar/<hujjat_id>.json  — har hujjatning manbalar grafi (ilova/graf.py)
   fayllar/<xesh>.<kengaytma> — yuklab olinadigan yakuniy fayllar nusxasi (Toza .docx, Kalkulyator/model .xlsx, BPMN .pdf)
   islomiy-moliya-grafi.html — o'zi yetarli graf fayli (ilova/graf_html.py chaqiriladi)
+  jonli.json                — jonli ish konveyeri (bosqichlar holati, ilova/holat.json bilan)
+  jonli_hujjat/<ish_id>.json — har ishning asosiy hujjati matni (bandlar) va topilmalar (ilova/jonli_hujjat.py)
 
 Shaxsiy ma'lumot yozilmaydi: telefon, pasport va e-pochta ko'rinishidagi matn qisqartmalardan olib tashlanadi.
 """
@@ -27,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import graf  # noqa: E402
+import jonli_hujjat as jh  # noqa: E402
 
 ROOT = graf.ROOT
 SAYT = Path(__file__).resolve().parent / "sayt"
@@ -424,9 +427,18 @@ def jonli_ish(b, p, mh, pk: Path, md: Path, ag_map, holatlar):
                 holat = "kerak_emas"
             f_ = next((x for x in faol if x.get("mutaxassis") == agent or
                        (not x.get("mutaxassis") and str(x.get("bosqich")) in (raqam, kalit))), None)
-            boshlandi = None
+            boshlandi, belgi = None, {}
             if f_:
-                holat, boshlandi = "ishlayapti", f_.get("boshlandi")
+                fh = f_.get("holat") or "ishlayapti"
+                if fh == "tugadi":
+                    holat = "tugadi"
+                    belgi = {"tugagan": f_.get("tugagan") or f_.get("vaqt")}
+                elif fh == "xato":
+                    holat = "xato"
+                    belgi = {"xato_vaqt": f_.get("vaqt"), **({"xato": str(f_["izoh"])[:200]} if f_.get("izoh") else {})}
+                else:
+                    holat = "ishlayapti"
+                boshlandi = f_.get("boshlandi")
             if kalit == "A" and agent not in A_ASOSIY and holat in ("kutmoqda", "kerak_emas"):
                 continue
             a = ag_map.get(agent)
@@ -434,6 +446,7 @@ def jonli_ish(b, p, mh, pk: Path, md: Path, ag_map, holatlar):
             karta = {"agent": agent, "raqam": raqam, "ism": ism, "vazifa": soz_almashtir(vazifa)[:140], "holat": holat}
             if boshlandi:
                 karta["boshlandi"] = boshlandi
+            karta.update({k: v for k, v in belgi.items() if v})
             if topildi and topildi.suffix == ".md" and agent not in ("yiguvchi-09a",):
                 n = _natija(topildi)
                 if n:
@@ -449,13 +462,80 @@ def jonli_ish(b, p, mh, pk: Path, md: Path, ag_map, holatlar):
     if t0["holat"] == "kutmoqda" and tugadi:
         t0["holat"] = "fayl_yoq"
         jami -= 1
+    asosiy_dir = next((h["_papka"] for h in mh["hujjatlar"] if h["graf_bor"]), dirs[0] if dirs else md)
     return {
+        "_jh": (asosiy_dir, md, dirs or [md]),
+        "matn": {"v": jh.ish_imzosi(asosiy_dir, md, dirs or [md])},
         "id": hid(rel_md), "nom": mh["chiroyli"] if mh["chiroyli"] != "Asosiy hujjat" else p["chiroyli"],
         "paket": p["chiroyli"], "sana": p["sana"], "bank": b["chiroyli"], "papka": rel_md,
         "hujjatlar": [h["nom"] for h in mh["hujjatlar"]], "hujjat_id": asosiy_id,
         "bosqichlar": bosqichlar, "jami": jami, "tugadi": tugadi,
         "ishlayapti": sum(1 for s in bosqichlar for k in s["kartalar"] if k["holat"] == "ishlayapti"),
     }
+
+
+def jonli_royxat(banklar, ag):
+    """Barcha ishlar (mahsulot papkalari) bo'yicha konveyer holati."""
+    holatlar, ag_map = holat_json(), {x["nom"]: x for x in ag}
+    jonli = []
+    for b in banklar:
+        for p in b["paketlar"]:
+            pk_dir = ROOT / "korxonalar" / b["nom"] / "02_Hisobotlar" / p["nom"]
+            for mh in p["mahsulotlar"]:
+                md_dir = pk_dir if mh["chiroyli"] == "Asosiy hujjat" else pk_dir / mh["nom"]
+                jonli.append(jonli_ish(b, p, mh, pk_dir, md_dir, ag_map, holatlar))
+    return jonli, holatlar
+
+
+def jonli_hujjat_yoz(chiq: Path, jonli, ag, majburiy: bool = False):
+    """jonli_hujjat/<ish_id>.json — hujjat matni bandlarga bo'lingan va topilmalar (o'zgarmagani qayta yozilmaydi)."""
+    jd = chiq / "jonli_hujjat"
+    jd.mkdir(parents=True, exist_ok=True)
+    ism = {x["nom"]: x["ism"] for x in ag}
+    ism.update({k: v[0] for k, v in QOSHIMCHA.items()})
+    ism["orkestrator"] = "Orkestrator"
+    bosqich = {a: raqam for _, _, kt in KONVEYER for a, raqam, _ in kt}
+    yozildi, bor = 0, set()
+    for i in jonli:
+        hd, md, dirs = i.pop("_jh")
+        f = jd / f"{i['id']}.json"
+        bor.add(f.name)
+        if not majburiy and f.exists():
+            try:
+                if json.loads(f.read_text(encoding="utf-8")).get("v") == i["matn"]["v"]:
+                    continue
+            except Exception:
+                pass
+        h = jh.hujjat_tuz(hd, md, dirs, AGENT_FAYL, ism, bosqich,
+                          matn_fn=lambda s: soz_almashtir(toza_matn(s)), nom=i["nom"])
+        h["id"] = i["id"]
+        f.write_text(json.dumps(h, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        yozildi += 1
+    for eski in jd.glob("*.json"):
+        if eski.name not in bor:
+            eski.unlink()
+    return yozildi
+
+
+def jonli_json_yoz(chiq: Path, jonli, holatlar, yaratilgan: str):
+    for i in jonli:
+        i.pop("_jh", None)
+    jonli.sort(key=lambda j: (-j["ishlayapti"], -int(j["sana"].replace("-", "") or 0), j["papka"]))
+    (chiq / "jonli.json").write_text(json.dumps({
+        "yaratilgan": yaratilgan, "ishlar": jonli,
+        "ishlayapti": [dict(x, mutaxassis=x.get("mutaxassis", "")) for x in holatlar
+                       if (x.get("holat") or "ishlayapti") == "ishlayapti"],
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def jonli_qayta(chiq: Path = SAYT, majburiy: bool = False):
+    """Faqat jonli.json va jonli_hujjat/ ni qayta yaratadi (to'liq eksportsiz; holat.py chaqiradi)."""
+    ag = agentlar()
+    banklar = arxiv([x["nom"] for x in ag])
+    jonli, holatlar = jonli_royxat(banklar, ag)
+    n = jonli_hujjat_yoz(chiq, jonli, ag, majburiy)
+    jonli_json_yoz(chiq, jonli, holatlar, datetime.now().strftime("%Y-%m-%d %H:%M"))
+    return len(jonli), n
 
 
 # ---------------------------------------------------------------- graf (ixcham)
@@ -504,7 +584,7 @@ def main():
     paketlar.sort(key=lambda bp: bp[1]["sana"], reverse=True)  # eng yangisi birinchi
     jami, chegara, otkazildi = 0, a.limit_mb * 1024 * 1024, []
     barcha_graflar = {}
-    jonli, holatlar, ag_map = [], holat_json(), {x["nom"]: x for x in ag}
+    jonli, holatlar = jonli_royxat(banklar, ag)
     for b, p in paketlar:
         guruhlar = [(mh, "fayllar") for mh in p["mahsulotlar"]] + [(p, "umumiy_fayllar")]
         for obj, kalit in guruhlar:
@@ -520,10 +600,6 @@ def main():
                 jami += hajm
                 royxat.append({"nom": fp.name, "tur": tur, "hajm": hajm, "url": url})
             obj[kalit] = royxat
-        pk_dir = ROOT / "korxonalar" / b["nom"] / "02_Hisobotlar" / p["nom"]
-        for mh in p["mahsulotlar"]:
-            md_dir = pk_dir if mh["chiroyli"] == "Asosiy hujjat" else pk_dir / mh["nom"]
-            jonli.append(jonli_ish(b, p, mh, pk_dir, md_dir, ag_map, holatlar))
         for mh in p["mahsulotlar"]:
             for h in mh["hujjatlar"]:
                 papka = h.pop("_papka")
@@ -551,11 +627,8 @@ def main():
         "fayllar_hajmi": jami,
         "otkazilgan_fayllar": len(otkazildi),
     }
-    jonli.sort(key=lambda j: (-j["ishlayapti"], -int(j["sana"].replace("-", "") or 0), j["papka"]))
-    (chiq / "jonli.json").write_text(json.dumps({
-        "yaratilgan": data["yaratilgan"], "ishlar": jonli,
-        "ishlayapti": [dict(x, mutaxassis=x.get("mutaxassis", "")) for x in holatlar],
-    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    jh_soni = jonli_hujjat_yoz(chiq, jonli, ag, majburiy=True)
+    jonli_json_yoz(chiq, jonli, holatlar, data["yaratilgan"])
     (chiq / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # o'zi yetarli graf fayli — alohida generator (ilova/graf_html.py) yasaydi
@@ -567,6 +640,7 @@ def main():
     print(f"Agentlar: {len(ag)}; paketlar: {len(paketlar)}; hujjatlar: {hujjat_soni}; graflar: {len(barcha_graflar)}")
     print(f"Yuklab olinadigan fayllar: {sum(1 for _ in (chiq / 'fayllar').iterdir())} ta, "
           f"{jami / 1e6:.2f} MB; chegaradan o'tib qoldirildi: {len(otkazildi)}")
+    print(f"Jonli hujjat matnlari (jonli_hujjat/): {jh_soni} ta")
     print(f"data.json: {(chiq / 'data.json').stat().st_size / 1e3:.0f} KB; "
           f"islomiy-moliya-grafi.html: {(chiq / 'islomiy-moliya-grafi.html').stat().st_size / 1e6:.2f} MB")
     return 0

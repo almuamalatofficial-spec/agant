@@ -7,7 +7,9 @@
 Natija:
   ilova/ochiq/agentlar.json   — OCHIQ versiya: bank nomlari, bank papkalari, shaxsiy ma'lumot va
                                 foydalanuvchi qarorlari mazmuni olib tashlangan
-  ilova/ochiq/jonli.json      — OCHIQ versiya: faqat bosqich holati (topilmalar, fayllar, bank nomisiz)
+  ilova/ochiq/jonli.json      — OCHIQ versiya: bosqich holati (fayllar va bank nomisiz)
+  ilova/ochiq/jonli_hujjat/   — OCHIQ versiya: hujjat matni va topilmalar (bank nomi, kishi ismi, ichki hujjat
+                                raqamlari, «shariat» filtrlangan; manba — ilova/sayt/jonli_hujjat/)
   ilova/ochiq/almashtirishlar.txt — ochiq versiyada nima almashtirilgani (nashr qilinmaydi)
   ilova/sayt/agentlar.json    — shaxsiy panel uchun (bank nomlari almashtirilmaydi)
   ilova/sayt/mutaxassis.js    — ilova/ochiq/mutaxassis.js nusxasi (ikkala sahifa uchun umumiy kod)
@@ -58,7 +60,11 @@ def sh(s: str) -> str:
 BANK_RX = [
     (re.compile(r"\b\d{2}_[A-Za-z]+_bank\b"), "[BANK]"),
     (re.compile(r"(?i)(?<![A-Za-z])xalq(?![A-Za-z])(?:[\s_]*bank(?:i(?:ning|ga|da|dan)?|ning)?(?![A-Za-z]))?"), "[BANK]"),
+    # bo'linma nomidagi bank brendi: «BRB Islamic» Islomiy bank departamenti -> Islomiy bank departamenti
+    (re.compile(r"«\s*BRB[\s_-]*Islamic\s*»\s*(?=Islomiy)|(?i:\bBRB[\s_-]*Islamic\b\s*(?=Islomiy))"), ""),
+    (re.compile(r"«?\s*(?i:\bBRB[\s_-]*Islamic\b)\s*»?"), "[BANK] "),
     (re.compile(r"(?i)(?<![A-Za-z])BRB(?![A-Za-z])(?:[\s_]*bank(?:i(?:ning|ga|da|dan)?|ning)?(?![A-Za-z]))?"), "[BANK]"),
+    (re.compile(r"(?<![A-Za-z])BRB(?=(?:da|dan|ga|ning|ni|dagi|niki)(?![A-Za-z]))"), "[BANK]"),
     (re.compile(r"(?i)biznesni\s+rivojlantirish\s+bank[a-z']*"), "[BANK]"),
     (re.compile(r"(?<![A-Za-z])AAB(?![A-Za-z])"), "[BANK]"),
     (re.compile(r"(?i)asia\s+alliance(?:[\s_]*bank(?:i(?:ning|ga|da|dan)?|ning)?(?![A-Za-z]))?"), "[BANK]"),
@@ -502,16 +508,159 @@ def jonli_ochiq(ag_nomlar):
         bosq = []
         for b in i.get("bosqichlar", []):
             kt = [{"agent": sh(k["agent"]), "raqam": k.get("raqam", ""), "holat": k.get("holat", "kutmoqda"),
-                   **({"boshlandi": k["boshlandi"]} if k.get("boshlandi") else {})}
+                   **{x: k[x] for x in ("boshlandi", "tugagan", "xato_vaqt") if k.get(x)}}
                   for k in b.get("kartalar", [])]
             bosq.append({"kalit": b["kalit"], "sarlavha": sh(b["sarlavha"]), "kartalar": kt})
         ishlar.append({
-            "id": f"i{n_}", "nom": paket if nom == paket or not nom else f"{paket} — {nom}",
+            "id": ochiq_id(i["id"]), "nom": paket if nom == paket or not nom else f"{paket} — {nom}",
+            **({"matn": {"v": i["matn"].get("v", "")}} if i.get("matn") else {}),
             "hujjatlar": [toza_nom(h) for h in i.get("hujjatlar", []) if toza_nom(h) and toza_nom(h) not in (paket, nom)],
             "sana": i.get("sana", ""), "jami": i.get("jami", 0), "tugadi": i.get("tugadi", 0),
             "ishlayapti": i.get("ishlayapti", 0), "bosqichlar": bosq,
         })
     return {"yaratilgan": j.get("yaratilgan", ""), "ishlar": ishlar}
+
+
+# ------------------------------------------------------------------ jonli hujjat (ochiq): matn va topilmalar
+def _reestr_raqamlari():
+    """Banklarning ichki hujjatlar reestridagi raqamlar (ochiq matnda ichki hujjat raqami ko'rsatilmaydi)."""
+    r = set()
+    for f in sorted((ROOT / "korxonalar").glob("*/04_Reestr/hujjatlar_reestri.md")):
+        for sarl, rows, _ in graf.jadvallar(f.read_text(encoding="utf-8", errors="ignore")):
+            i = graf._ustun(sarl, "raqam")
+            if i is None:
+                continue
+            for q in rows:
+                if len(q) > i and re.fullmatch(r"\d{1,4}(?:/\d+)?", q[i].strip()):
+                    r.add(q[i].strip())
+    return r
+
+
+ICHKI_TUR = r"(?:[Tt]artib|[Nn]izom|[Ss]iyosat|[Yy]o['’ʻ‘]riqnoma|[Rr]eglament|[Qq]oida|[Bb]uyruq|[Qq]o['’ʻ‘]llanma|[Mm]etodika|[Pp]rotokol|[Ss]tandart)\w*"
+ISM_RX = re.compile(  # Familiya I.O. / I.O. Familiya / F.I.Sh. to'liq (o'zbekcha familiya qo'shimchalari)
+    r"(?<![\w\[])(?:[A-Z][a-z'’ʻ]+(?:ov|ova|yev|yeva|ev|eva|iy|aya|in|ina)\s+[A-Z]\.\s?[A-Z]\.?"
+    r"|[A-Z]\.\s?[A-Z]\.\s?[A-Z][a-z'’ʻ]+(?:ov|ova|yev|yeva|ev|eva)"
+    r"|[A-Z][a-z'’ʻ]+(?:ov|ova|yev|yeva)\s+[A-Z][a-z'’ʻ]+\s+[A-Z][a-z'’ʻ]+(?:ovich|evich|ovna|evna|o['’ʻ‘]g['’ʻ‘]li|qizi))(?![\w])")
+
+
+def hujjat_maxfiy_qoidalari():
+    raq = sorted(_reestr_raqamlari(), key=len, reverse=True)
+    if not raq:
+        return []
+    R = "(?:" + "|".join(re.escape(x) for x in raq) + ")"
+    R2 = "(?:" + "|".join(re.escape(x) for x in raq if len(x) >= 2) + ")"
+    return [
+        (re.compile(rf"\s*\((?:[Rr]aqami?|№)\s*{R}\)"), ""),                          # (Raqami 151), (№115)
+        (re.compile(rf"\s*\({R}-son\)"), ""),                                           # (203-son)
+        (re.compile(rf"([Ss]iyosati|[Tt]artibi|[Nn]izomi|qoidalari|[Mm]etodikasi)\s*\({R2}\)"), r"\1"),  # Kredit siyosati (131)
+        (re.compile(rf"(?<![Nn]avbat )№\s?{R}(?![\d/–—-])\s*(?:-son\w*\s*)?"), ""),        # №150 Tartib, №205
+        (re.compile(rf"(?<![\w.-]){R}-son(?:li)?\s+(?={ICHKI_TUR})"), ""),               # 203-son Tartib
+        (re.compile(rf"[Rr]aqami\s+{R}(?![\d/])"), "raqami ko'rsatilmagan"),
+        (re.compile(r"([Rr]eestr)(?:da|ning)?\s*,?\s*№\s?\d+(?:\s*,\s*№\s?\d+)*"), r"\1"),  # reestr №64 (qator)
+        (re.compile(r"\bTZ\s*№\s?\d+"), "TZ"),                                          # TZ №671
+    ]
+
+
+_HM: list | None = None
+
+
+def hujjat_maxfiy(s: str, agent_ismlari=frozenset(), joy: str = "jonli_hujjat") -> str:
+    """Hujjat matni va topilmalar uchun: maxfiy(sh()) + ichki hujjat raqamlari + kishi ismlari."""
+    global _HM
+    if not isinstance(s, str) or not s:
+        return s
+    if _HM is None:
+        _HM = hujjat_maxfiy_qoidalari()
+    s = maxfiy(sh(s), joy)
+    for rx, o in _HM:
+        def f(m, o=o):
+            y = m.expand(o)
+            ALMASHTIRISH_LOG.append((joy, m.group(0), y or "(olib tashlandi)"))
+            return y
+        s = rx.sub(f, s)
+
+    def ism(m):
+        if m.group(0) in agent_ismlari:
+            return m.group(0)
+        ALMASHTIRISH_LOG.append((joy, m.group(0), "[ism]"))
+        return "[ism]"
+    s = ISM_RX.sub(ism, s)
+    s = s.replace("[BANK] [BANK]", "[BANK]")
+    s = re.sub(r",\s*\)", ")", s)
+    s = re.sub(r"(^|[(\[])\s*[,;]\s*", r"\1", s)
+    return re.sub(r"(?<=\S)  +", " ", s)
+
+
+MATN_KALIT = {"p", "muammo", "manba", "tavsiya", "ochir", "kirit", "asos", "joy", "nom", "papka"}
+
+
+def jonli_hujjat_ochiq(d: dict, oid: str, agent_ismlari) -> dict:
+    T = lambda s: hujjat_maxfiy(s, agent_ismlari)  # noqa: E731
+
+    def yur(x):
+        if isinstance(x, str):
+            return T(x)
+        if isinstance(x, list):
+            return [yur(y) for y in x]
+        return x
+    bandlar = [{**b, "p": yur(b["p"])} for b in d.get("bandlar", [])]
+    top = []
+    for t in d.get("topilmalar", []):
+        x = {k: (yur(v) if k in MATN_KALIT else v) for k, v in t.items()}
+        x["agent"] = sh(t.get("agent", ""))
+        x["fayl"] = T(t.get("fayl", ""))
+        top.append(x)
+    return {"id": oid, "v": d.get("v", ""), "nom": T(d.get("nom", "")),
+            "manba": {"nom": T(d.get("manba", {}).get("nom", "")), "tur": d.get("manba", {}).get("tur", ""),
+                      "papka": T(d.get("manba", {}).get("papka", ""))},
+            "bandlar": bandlar, "topilmalar": top, "bogsiz": d.get("bogsiz", 0),
+            "fayllar": [T(f) for f in d.get("fayllar", [])]}
+
+
+def ochiq_id(sayt_id: str) -> str:
+    import hashlib
+    return "o" + hashlib.md5(("ochiq:" + sayt_id).encode()).hexdigest()[:10]
+
+
+def jonli_hujjat_ochiq_yoz(j: dict, majburiy: bool = False) -> int:
+    """ilova/sayt/jonli_hujjat/<id>.json -> ilova/ochiq/jonli_hujjat/<ochiq_id>.json (filtrlangan)."""
+    jd, od = SAYT / "jonli_hujjat", OCHIQ / "jonli_hujjat"
+    od.mkdir(parents=True, exist_ok=True)
+    try:
+        ag = json.loads((OCHIQ / "agentlar.json").read_text(encoding="utf-8"))["agentlar"]
+        ismlar = frozenset(a["ism"] for a in ag if a.get("ism"))
+    except Exception:
+        ismlar = frozenset(a["ism"] for a in eksport.agentlar() if a.get("ism"))
+    yozildi, bor = 0, set()
+    for i in j.get("ishlar", []):
+        oid = ochiq_id(i["id"])
+        src, dst = jd / f"{i['id']}.json", od / f"{oid}.json"
+        if not src.exists():
+            continue
+        bor.add(dst.name)
+        v = (i.get("matn") or {}).get("v", "")
+        if not majburiy and dst.exists():
+            try:
+                if json.loads(dst.read_text(encoding="utf-8")).get("v") == v:
+                    continue
+            except Exception:
+                pass
+        d = jonli_hujjat_ochiq(json.loads(src.read_text(encoding="utf-8")), oid, ismlar)
+        dst.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        yozildi += 1
+    for eski in od.glob("*.json"):
+        if eski.name not in bor:
+            eski.unlink()
+    return yozildi
+
+
+def jonli_ochiq_yoz(majburiy: bool = False):
+    """ochiq/jonli.json va ochiq/jonli_hujjat/ (holat.py ham chaqiradi)."""
+    jl = jonli_ochiq(None)
+    (OCHIQ / "jonli.json").write_text(json.dumps(jl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    p = SAYT / "jonli.json"
+    n = jonli_hujjat_ochiq_yoz(json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}, majburiy)
+    return jl, n
 
 
 # ------------------------------------------------------------------ tekshiruv
@@ -521,9 +670,14 @@ TAQIQ = re.compile(r"(?i)xalq(?!aro)|brb|biznesni rivojlantirish|aab|asia allian
 
 def tekshir(papka: Path) -> list[str]:
     xato = []
-    fayllar = sorted(papka.iterdir()) + (sorted((papka / "md").iterdir()) if (papka / "md").is_dir() else [])
+    fayllar = sorted(papka.iterdir())
+    for ich in ("md", "jonli_hujjat"):
+        if (papka / ich).is_dir():
+            fayllar += sorted((papka / ich).iterdir())
     for f in fayllar:
         if f.suffix not in (".json", ".js", ".html", ".css", ".md"):
+            continue
+        if not f.is_file():
             continue
         for n, q in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             for m in TAQIQ.finditer(q):
@@ -536,6 +690,33 @@ def tekshir(papka: Path) -> list[str]:
     return xato
 
 
+def shubhali(papka: Path) -> list[str]:
+    """Taqiqlanmagan, lekin qo'lda ko'rib chiqilishi kerak bo'lgan joylar (jonli_hujjat): kishi ismiga
+    o'xshash so'zlar, «№ raqam», «-son» bilan ichki hujjat, bank brendiga o'xshash lotin so'zlar."""
+    rx = [
+        ("ism", re.compile(r"\b[A-Z][a-z'’ʻ]{2,}\s+[A-Z][a-z'’ʻ]{2,}(?:ov|ova|yev|yeva)\b"
+                           r"|\b[A-Z][a-z'’ʻ]{2,}(?:evich|ovich|ovna|evna)\b|\b[A-Z]\.\s?[A-Z]\.\s?[A-Z][a-z]{3,}")),
+        ("raqam", re.compile(r"№\s?\d+")),
+        ("ichki hujjat raqami", re.compile(rf"\b\d{{1,3}}-son(?:li)?\s+{ICHKI_TUR}")),
+        ("brend", re.compile(r"\b[A-Z][a-z]+bank\b|\b[A-Z]{2,6}[\s-]+(?:Islamic|Bank)\b|\bBank\s+[A-Z]{2,6}\b")),
+    ]
+    try:
+        ag = json.loads((papka / "agentlar.json").read_text(encoding="utf-8"))["agentlar"]
+        ismlar = {a.get("ism") or "" for a in ag} | {w for a in ag for w in (a.get("ism") or "").split()}
+    except Exception:
+        ismlar = set()
+    topildi: dict[tuple, int] = defaultdict(int)
+    for f in sorted((papka / "jonli_hujjat").glob("*.json")) if (papka / "jonli_hujjat").is_dir() else []:
+        matn = f.read_text(encoding="utf-8")
+        for tur, r in rx:
+            for m in r.finditer(matn):
+                w = m.group(0)
+                if tur == "ism" and w in ismlar:
+                    continue
+                topildi[(tur, w)] += 1
+    return [f"{t}: «{w}» — {n} marta" for (t, w), n in sorted(topildi.items(), key=lambda x: (x[0][0], -x[1]))]
+
+
 MUT_IZOH_OCHIQ = "   Ochiq sahifa uchun kod. Ma'lumot: agentlar.json"
 MUT_IZOH_SAYT = "   Ochiq versiya (ilova/ochiq) va shaxsiy panel (ilova/sayt) uchun umumiy kod. Ma'lumot: agentlar.json"
 
@@ -543,10 +724,14 @@ MUT_IZOH_SAYT = "   Ochiq versiya (ilova/ochiq) va shaxsiy panel (ilova/sayt) uc
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tekshir", action="store_true")
+    ap.add_argument("--shubhali", action="store_true", help="jonli_hujjat da qo'lda ko'riladigan joylar ro'yxati")
     a = ap.parse_args()
-    if a.tekshir:
+    if a.tekshir or a.shubhali:
         x = tekshir(OCHIQ)
         print("\n".join(x) if x else "Ochiq fayllarda taqiqlangan so'z topilmadi.")
+        if a.shubhali:
+            sh_ = shubhali(OCHIQ)
+            print(f"Shubhali (taqiqlanmagan, qo'lda ko'ring): {len(sh_)} ta" + ("\n  " + "\n  ".join(sh_) if sh_ else ""))
         return 1 if x else 0
     OCHIQ.mkdir(exist_ok=True)
     mj = OCHIQ / "mutaxassis.js"
@@ -560,15 +745,14 @@ def main():
     ALMASHTIRISH_LOG.clear()
     ochiq = yig(ochiq=True)
     (OCHIQ / "agentlar.json").write_text(json.dumps(ochiq, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    jl = jonli_ochiq({x["nom"] for x in ochiq["agentlar"]})
-    (OCHIQ / "jonli.json").write_text(json.dumps(jl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    jl, jh_soni = jonli_ochiq_yoz(majburiy=True)
     if (OCHIQ / "mutaxassis.js").exists():
         # ochiq nusxa 2-qatori «Ochiq sahifa uchun kod»; shaxsiy panel nusxasida asl izoh qoladi
         q = (OCHIQ / "mutaxassis.js").read_text(encoding="utf-8").split("\n")
         if len(q) > 1:
             q[1] = MUT_IZOH_SAYT
         (SAYT / "mutaxassis.js").write_text("\n".join(q), encoding="utf-8")
-    for n in ("fayllar.js", "fayllar.css"):  # «Fayllar» bo'limi kodi ikkala saytda bir xil
+    for n in ("fayllar.js", "fayllar.css", "jonli_hujjat.js", "jonli_hujjat.css"):  # umumiy kod ikkala saytda bir xil
         if (OCHIQ / n).exists():
             shutil.copy2(OCHIQ / n, SAYT / n)
     log = defaultdict(int)
@@ -577,7 +761,8 @@ def main():
     (OCHIQ.parent / "ochiq_almashtirishlar.txt").write_text(
         "\n".join(f"{j}\t«{e}» -> {y}\t{n} marta" for (j, e, y), n in sorted(log.items())) + "\n", encoding="utf-8")
     print(f"Agentlar: {len(ochiq['agentlar'])}; manba tugunlari: {len(ochiq['manbalar'])}; "
-          f"konveyer bog'lanishlari: {len(ochiq['qirralar'])}; jonli ishlar: {len(jl['ishlar'])}")
+          f"konveyer bog'lanishlari: {len(ochiq['qirralar'])}; jonli ishlar: {len(jl['ishlar'])}; "
+          f"jonli hujjat matnlari: {jh_soni}")
     print(f"Ochiq versiyada almashtirishlar: {len(ALMASHTIRISH_LOG)} (ilova/ochiq_almashtirishlar.txt)")
     x = tekshir(OCHIQ)
     print("Maxfiylik tekshiruvi: " + ("toza" if not x else f"{len(x)} ta muammo:\n" + "\n".join(x[:30])))

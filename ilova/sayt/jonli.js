@@ -3,12 +3,16 @@
 const $ = id => document.getElementById(id);
 const tx = s => String(s == null ? "" : s).replace(/Shariat/g, "Islomiy").replace(/shariat/g, "islomiy");
 const esc = s => tx(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const NOM = {tugadi: "bajarildi", ishlayapti: "ishlayapti", kutmoqda: "kutilmoqda", kerak_emas: "kerak emas", fayl_yoq: "hisobot fayli yo'q"};
-const IKON = {tugadi: "✓", ishlayapti: "", kutmoqda: "", kerak_emas: "–", fayl_yoq: "?"};
-const RANG = {tugadi: "var(--t)", ishlayapti: "var(--i)", kutmoqda: "var(--k)", kerak_emas: "var(--o)"};
+const NOM = {tugadi: "bajarildi", ishlayapti: "ishlayapti", kutmoqda: "kutilmoqda", kerak_emas: "kerak emas", fayl_yoq: "hisobot fayli yo'q", xato: "xatolik"};
+const IKON = {tugadi: "✓", ishlayapti: "", kutmoqda: "", kerak_emas: "–", fayl_yoq: "?", xato: "!"};
+const RANG = {tugadi: "var(--t)", ishlayapti: "var(--i)", kutmoqda: "var(--k)", kerak_emas: "var(--o)", xato: "var(--x)"};
+// jonli.json qayta o'qish oralig'i (soniya); sinovda ?jonli_s=2 bilan qisqartiriladi
+const SEK = Math.max(1, +(new URLSearchParams(location.search).get("jonli_s")) || 30);
 const DR = {"KRITIK": "#b71c1c", "YUQORI": "#e65100", "O'RTA": "#b8961e", "PAST": "#78909c"};
 const BAHO = {"MOS": "var(--t)", "SHARTLI MOS": "#b8961e", "MOS EMAS": "var(--x)"};
-let J = null, joriy = null, tanlangan = null;
+let J = null, joriy = null, tanlangan = null, JKALIT = "";
+const JH = window.JonliHujjat && $("jl-hujjat") ? window.JonliHujjat($("jl-hujjat")) : null;
+window.__jonliHujjat = JH;
 
 function davomiylik(iso) {
   const t = Date.parse(iso); if (!t) return "";
@@ -25,14 +29,35 @@ function vaqtMatn(iso) {
   return `${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
+const kalit = d => JSON.stringify([d.ishlar, d.ishlayapti]);
 fetch("jonli.json", {cache: "no-store"}).then(r => r.json()).then(d => {
-  J = d;
-  $("jl-legenda").innerHTML = ["tugadi", "ishlayapti", "kutmoqda", "kerak_emas"].map(k =>
+  J = d; JKALIT = kalit(d);
+  $("jl-legenda").innerHTML = ["tugadi", "ishlayapti", "kutmoqda", "kerak_emas", "xato"].map(k =>
     `<span><i style="width:12px;height:12px;border-radius:50%;display:inline-block;background:${RANG[k]}"></i>${NOM[k]}</span>`).join("");
   ishlarChiz();
   marshrut(location.hash.slice(1));
-  setInterval(yangila, 30000);
+  setInterval(qaytaOqi, SEK * 1000);
 }).catch(e => { $("jl-konveyer").textContent = "jonli.json o'qilmadi: " + e.message; });
+
+/* jonli.json ni qayta o'qish: o'zgarmagan bo'lsa faqat vaqt matni yangilanadi; o'zgargan bo'lsa tanlangan ish va karta saqlanib qayta chiziladi */
+let oqilmoqda = false;
+function qaytaOqi() {
+  if (oqilmoqda) return;
+  oqilmoqda = true;
+  fetch("jonli.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+    const k = kalit(d);
+    if (k === JKALIT) { J.yaratilgan = d.yaratilgan; yangila(); return; }
+    J = d; JKALIT = k;
+    const id = joriy && joriy.id;
+    const bosilgan = document.querySelector(".jk[aria-pressed=true]");
+    const sc = $("jl-ishlar").scrollLeft;
+    ishlarChiz();
+    $("jl-ishlar").scrollLeft = sc;
+    if (id && J.ishlar.some(x => x.id === id)) { tanlangan = bosilgan ? bosilgan.dataset.a : null; ochish(id, true); }
+    else if (!id) marshrut(location.hash.slice(1));
+    yangila();
+  }).catch(() => {}).finally(() => { oqilmoqda = false; });
+}
 
 function yangila() {
   if (!J) return;
@@ -42,7 +67,7 @@ function yangila() {
 }
 function vaqtIzoh() {
   const n = J.ishlar.reduce((s, j) => s + j.ishlayapti, 0);
-  return `Holat: ${J.yaratilgan} · hozir ${n} ta bosqich ishlayapti · ${J.ishlar.length} ta hujjat`;
+  return `Holat: ${J.yaratilgan} · hozir ${n} ta bosqich ishlayapti · ${J.ishlar.length} ta hujjat · har ${SEK} soniyada yangilanadi`;
 }
 
 function ishlarChiz() {
@@ -74,12 +99,13 @@ $("jl-lenta").addEventListener("click", e => {
   if (joriy && joriy.id === q.dataset.id) kartaTanla(q.dataset.a);
 });
 
-function ochish(id) {
+function ochish(id, jim) {
   const j = J.ishlar.find(x => x.id === id) || J.ishlar[0]; if (!j) return;
   joriy = j;
   document.querySelectorAll(".jl-ish").forEach(b => b.setAttribute("aria-selected", b.dataset.id === j.id));
   const b = document.querySelector(`.jl-ish[data-id="${j.id}"]`);
-  if (b && b.scrollIntoView) b.scrollIntoView({block: "nearest", inline: "nearest"});
+  if (!jim && b && b.scrollIntoView) b.scrollIntoView({block: "nearest", inline: "nearest"});
+  if (JH) JH.yukla(j);
   let h = `<div class="m">${esc(j.bank)} · ${esc(j.paket)}</div><h2 style="margin-bottom:2px">${esc(j.nom)}</h2>
     <div class="m" style="margin-bottom:14px">Hujjatlar: ${esc(j.hujjatlar.join(", "))}${j.hujjat_id ? ` · <a href="#${j.hujjat_id}">manbalar grafi va fayllar</a>` : ""}</div>`;
   const qism = [];
@@ -139,7 +165,9 @@ function kartaTanla(agent) {
   } else if (k.holat === "tugadi") {
     h += `<p class="m" style="margin-top:14px">${k.fayllar ? "Tayyor fayllar: " + esc(k.fayllar.join(", ")) : "Bosqich bajarilgan. Bu bosqich topilmalar jadvalini chiqarmaydi."}</p>`;
   } else if (k.holat === "ishlayapti") {
-    h += `<p class="m" style="margin-top:14px">Mutaxassis hozir shu bosqich ustida ishlayapti. Natija tayyor bo'lgach, sahifa qayta nashr qilinganda shu yerda chiqadi.</p>`;
+    h += `<p class="m" style="margin-top:14px">Mutaxassis hozir shu bosqich ustida ishlayapti. Natija tayyor bo'lgach shu yerda va pastdagi hujjat matnida chiqadi (holat har ${SEK} soniyada tekshiriladi).</p>`;
+  } else if (k.holat === "xato") {
+    h += `<p class="m" style="margin-top:14px">Bosqich xatolik bilan to'xtadi${k.xato_vaqt ? " (" + esc(vaqtMatn(k.xato_vaqt)) + ")" : ""}${k.xato ? ": " + esc(k.xato) : "."}</p>`;
   } else if (k.holat === "fayl_yoq") {
     h += `<p class="m" style="margin-top:14px">Keyingi bosqichlar bajarilgan, lekin bu bosqichning hisobot fayli hujjat papkasida topilmadi (paket darajasida bajarilgan bo'lishi mumkin).</p>`;
   } else if (k.holat === "kerak_emas") {

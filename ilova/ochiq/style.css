@@ -184,6 +184,7 @@ mark{background:#ffd54a;color:#141210;border-radius:2px}
 .jk.ishlayapti{border-left-color:var(--i);background:light-dark(#e8f1fd,#16263b)}
 .jk.kerak_emas,.jk.fayl_yoq{opacity:.55;border-left-color:var(--o)}
 .jk.q{cursor:default}
+.jk.xato{border-left-color:var(--x,#c62828)}
 @keyframes nuqta{50%{opacity:.35;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.j-ish .faol{animation:none}}
 

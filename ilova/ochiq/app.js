@@ -2,9 +2,13 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const HOLAT = {tugadi: "bajarildi", ishlayapti: "ishlayapti", kutmoqda: "kutilmoqda", kerak_emas: "kerak emas", fayl_yoq: "hisobot fayli yo'q"};
-const HRANG = {tugadi: "var(--t)", ishlayapti: "var(--i)", kutmoqda: "var(--k)", kerak_emas: "var(--o)"};
-let D = null, J = null, G = null, jJoriy = null, ASL = null;
+const HOLAT = {tugadi: "bajarildi", ishlayapti: "ishlayapti", kutmoqda: "kutilmoqda", kerak_emas: "kerak emas", fayl_yoq: "hisobot fayli yo'q", xato: "xatolik"};
+const HRANG = {tugadi: "var(--t)", ishlayapti: "var(--i)", kutmoqda: "var(--k)", kerak_emas: "var(--o)", xato: "var(--x,#c62828)"};
+let D = null, J = null, G = null, jJoriy = null, ASL = null, JKALIT = "";
+// jonli.json qayta o'qish oralig'i (soniya); sinovda ?jonli_s=2 bilan qisqartiriladi
+const JSEK = Math.max(1, +(new URLSearchParams(location.search).get("jonli_s")) || 30);
+const JH = window.JonliHujjat ? window.JonliHujjat($("j-hujjat"), {ochiq: true}) : null;
+window.__jonliHujjat = JH;
 const T = window.Tahrir;
 const belgi = (x, title) => x ? `<span class="tbelgi"${title ? ` title="${esc(title)}"` : ""}>tahrirlangan</span>` : "";
 
@@ -74,7 +78,7 @@ function agentOch(nom) {
 /* ---------------- jonli ---------------- */
 function jonli() {
   if (!J || !J.ishlar.length) { $("j-konveyer").innerHTML = `<p>Hozircha ma'lumot yo'q.</p>`; return; }
-  $("j-vaqt").textContent = `Holat ${J.yaratilgan} dagi nusxa. Faqat bosqichlar holati ko'rsatiladi; hujjat matni, topilmalar va fayllar bu sahifada yo'q.`;
+  $("j-vaqt").textContent = `Holat: ${J.yaratilgan} (har ${JSEK} soniyada yangilanadi). Bosqichlar holati, hujjat matni va topilmalar; bank nomi, kishi ismlari va ichki hujjat raqamlari olib tashlangan, fayllar bu sahifada yo'q.`;
   $("j-legenda").innerHTML = Object.keys(HRANG).map(k => `<span><i style="background:${HRANG[k]}"></i>${HOLAT[k]}</span>`).join("");
   if (!jJoriy) jJoriy = J.ishlar[0].id;
   $("j-ishlar").innerHTML = J.ishlar.map(i => `<button type="button" class="j-ish" role="tab" aria-selected="${i.id === jJoriy}" data-id="${esc(i.id)}">
@@ -82,6 +86,8 @@ function jonli() {
     <div class="bar"><i style="width:${i.jami ? Math.round(i.tugadi / i.jami * 100) : 0}%"></i></div>
     <div class="q"><span>${i.tugadi} / ${i.jami} bosqich</span><span>${esc(i.sana)}</span></div></button>`).join("");
   const ish = J.ishlar.find(i => i.id === jJoriy) || J.ishlar[0];
+  jJoriy = ish.id;
+  if (JH) JH.yukla(ish);
   $("j-konveyer").innerHTML = `<h3 style="margin-top:0">${esc(ish.nom)}</h3>${ish.hujjatlar.length ? `<p class="mx-m">Hujjatlar: ${esc(ish.hujjatlar.join(", "))}</p>` : ""}` +
     ish.bosqichlar.filter(b => b.kartalar.length).map(b => `<div class="j-qator"><div class="n">${esc(b.sarlavha)}<small>${esc(/^\d/.test(b.kalit) ? b.kalit + "-bosqich" : b.kalit === "zip" ? "" : b.kalit)}</small></div>
       <div class="j-kartalar">${b.kartalar.map(k => { const a = agent(k.agent); return `<button type="button" class="jk ${esc(k.holat)}${a ? "" : " q"}" ${a ? `data-agent="${esc(k.agent)}"` : ""} title="${esc(HOLAT[k.holat] || k.holat)}"><b>${esc(k.raqam)}</b>${esc(a ? a.ism : yorliq(k.agent))}</button>`; }).join("")}</div></div>`).join("");
@@ -120,9 +126,20 @@ function qayta(birinchi) {
   marshrut(!birinchi);
 }
 
-Promise.all([fetch("agentlar.json").then(r => r.json()), fetch("jonli.json").then(r => r.json()).catch(() => null),
+const jKalit = d => JSON.stringify(d && d.ishlar);
+function jonliQayta() {  // o'zgarmagan bo'lsa qayta chizilmaydi; tanlangan ish saqlanadi
+  fetch("jonli.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+    const k = jKalit(d);
+    if (k === JKALIT) { if (J) J.yaratilgan = d.yaratilgan; return; }
+    J = d; JKALIT = k;
+    if (!$("v-jonli").hidden) { const sc = $("j-ishlar").scrollLeft; jonli(); $("j-ishlar").scrollLeft = sc; }
+  }).catch(() => {});
+}
+setInterval(jonliQayta, JSEK * 1000);
+
+Promise.all([fetch("agentlar.json").then(r => r.json()), fetch("jonli.json", {cache: "no-store"}).then(r => r.json()).catch(() => null),
   fetch("tahrirlar.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, j, t]) => {
-  ASL = d; J = j;
+  ASL = d; J = j; JKALIT = jKalit(j);
   $("yangilangan").textContent = `Ma'lumot: ${ASL.yaratilgan}.`;
   T.boshla({asl: ASL, fayl: t, qayta: () => qayta(false)});
   qayta(true);
