@@ -11,7 +11,7 @@ Chiqish kodi 1 — kamida bitta KERAK bosqich natijasi yo'q va foydalanuvchi uni
     python3 scripts/bosqich_nazorati.py --paket PAKET/     # paketdagi har bir mahsulot/hujjat papkasi
 
 Natija fayllari ish papkasi ichida rekursiv qidiriladi (masalan, I/SOT/02_huquqiy.md, I/Metodika/...).
---toza: tasnif nima desa ham 00_tasnif.md (0-bosqich) va 05_tuzilma.md (5-bosqich) MAJBURIY, hamda
+--toza: tasnif nima desa ham 00_tasnif.md (0-bosqich) va 05_tuzilma.md (5-bosqich) MAJBURIY (+ ta'rifsiz qisqartma ogohlantirishi, U51), hamda
 `scripts/nom_tekshir.py` I/06_Word/*Toza*.docx uchun toza chiqishi shart (belgilanmagan TOPILMADI/VARIANT yo'q).
 --paket: 00_tasnif.md yoki 06_Word bor har bir papka --toza tartibida (+ KERAK bosqichlar, --gacha bilan) tekshiriladi.
 
@@ -190,6 +190,16 @@ def toza_tekshir(I: Path, otk, bank=None):
             xato += 1
         else:
             qatorlar.append(("Nomlar (nom_tekshir)", "TOZA", f"{len(toza)} ta Toza fayl"))
+    if toza:  # U51: ta'rifsiz qisqartma — ogohlantirish (bloklamaydi)
+        r = subprocess.run([sys.executable, str(ILDIZ / "scripts/qisqartma_tekshir.py"), *map(str, toza), "--json"],
+                           capture_output=True, text=True)
+        try:
+            q = [(Path(f).name, x["soz"]) for f, xs in json.loads(r.stdout).items() for x in xs]
+            qatorlar.append(("Qisqartma ta'rifi (qisqartma_tekshir)", "OGOHLANTIRISH" if q else "TOZA",
+                             "; ".join(f"{s} ({n[:40]})" for n, s in q[:4]) + (" …" if len(q) > 4 else "") if q else
+                             "ta'rifsiz qisqartma yo'q"))
+        except ValueError:
+            qatorlar.append(("Qisqartma ta'rifi (qisqartma_tekshir)", "XATO", (r.stderr or "")[-200:]))
     return qatorlar, xato
 
 

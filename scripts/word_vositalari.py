@@ -22,6 +22,7 @@
                      "izoh": "Word'dagi qisqa, insoniy izoh (1–2 jumla)", "asos": "to'liq texnik asos (jadval uchun)",
                      "manba": "03#2; S5=B", "sariq": false}]
    "sariq": true — o'zgarish sariq fon bilan belgilanadi (izohida ZIDDIYAT / "manba yo'q" bo'lsa — avtomatik).
+   "rang": "FFE699" | "F4B084" — shu rangli fon: sariq = asosli taxmin/variant, to'q sariq = asosi topilmadi (U44, U50).
    "qiyinlik": 1–10 (ixtiyoriy) — izoh vaqti oldingisidan shuncha daqiqa keyin; vaqt tartibi: Metodolog → Yurist → qolganlar (--boshlanish "2026-11-27T09:00"); "vaqt": aniq ISO vaqt.
    "muallif": "Yurist" (ixtiyoriy) — shu tahrir va izoh muallifi; berilmasa --muallif yoki sozlamalar.json dagi standart.
    "faqat_izoh": true bo'lsa — matn o'zgarmaydi, faqat izoh biriktiriladi (masalan, ochiq savol).
@@ -178,12 +179,21 @@ def _bol(r, pos):
 SARIQ_SOZLAR = re.compile(r"ZIDDIYAT|manba(si)? (bilim bazasida )?yo['’]q|bazada manba yo['’]q|qonunchilikda topilmadi|tekshirish kerak", re.I)
 
 
-def _sariq(r):
-    """Run (w:r) ga sariq fon (highlight) berish."""
+def _sariq(r, rang=None):
+    """Run (w:r) ga sariq fon (highlight) berish. rang="FFE699"/"F4B084" — shu rangli fon (w:shd), U44/U50."""
     rpr = r.find(qn("w:rPr"))
     if rpr is None:
         rpr = OxmlElement("w:rPr")
         r.insert(0, rpr)
+    if isinstance(rang, str) and re.fullmatch(r"[0-9A-Fa-f]{6}", rang):
+        for h in rpr.findall(qn("w:highlight")) + rpr.findall(qn("w:shd")):
+            rpr.remove(h)
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), rang.upper())
+        rpr.append(shd)
+        return
     for h in rpr.findall(qn("w:highlight")):
         rpr.remove(h)
     h = OxmlElement("w:highlight")
@@ -291,7 +301,7 @@ class Tahrirchi:
             pos += n
         if self.sariq:
             for r in tanlangan:
-                _sariq(r)
+                _sariq(r, self.sariq)
         self._izoh([Run(r, p) for r in tanlangan], izoh)
         return True
 
@@ -387,7 +397,7 @@ class Tahrirchi:
             t.set(qn("xml:space"), "preserve")
             r.append(t)
             if self.sariq:
-                _sariq(r)
+                _sariq(r, self.sariq)
             ins.append(r)
             dl.addnext(ins)
             oxirgi = ins
@@ -466,7 +476,7 @@ def tahrir(asl, tahrir_json, chiqish, muallif=None, boshlanish=None):
             if e.get("qator") and e["qator"] not in _qator_matni(p):
                 continue  # "qator": jadval qatori (yoki xatboshi) shu matnni o'z ichiga olgandagina qo'llanadi
             izoh = (e.get("izoh") or "").strip()  # Word izohi: qisqa, insoniy; ID va texnik asos bu yerga yozilmaydi
-            t.sariq = bool(e.get("sariq")) or bool(SARIQ_SOZLAR.search(izoh + " " + e.get("asos", "")))
+            t.sariq = e.get("rang") or bool(e.get("sariq")) or bool(SARIQ_SOZLAR.search(izoh + " " + e.get("asos", "")))
             bajar = t.izoh_qoy(p, e["eski"], izoh) if e.get("faqat_izoh") else t.qol(p, e["eski"], e.get("yangi", ""), izoh)
             if bajar:
                 ok = True

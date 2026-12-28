@@ -279,6 +279,84 @@ def bog_raqamlar(joy: str, xarita: dict, tekis: bool, faqat_nuqtali: bool = Fals
     return natija[:12]
 
 
+# ------------------------------------------------------------------ raqamsiz joylar: bob, talab kodi, jadval, varaq, iqtibos
+TOKEN_RIM_BOB = re.compile(r"\b([IVXLC]{1,6})\s*(?:[–—-]\s*([IVXLC]{1,6})\s*)?bob")
+TOKEN_KOD = re.compile(r"\b([A-Z]{2,4}(?:-[A-Z]{2,4})?-\d{1,3})\b")
+TOKEN_JADVAL = re.compile(r"(?i)\b(\d{1,3})-jadval")
+TOKEN_IQTIBOS = re.compile(r"[«\"“„]([^»\"”“]{6,80})[»\"”“]")
+VARAQLAR = (("kelishuv varag", "kelishuv varag"), ("titul", None), ("tasdiqlash varag", "tasdiq"))
+_RIM = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+
+def _rim_son(r: str) -> int:
+    n = 0
+    for i, c in enumerate(r):
+        v = _RIM[c]
+        n += -v if i + 1 < len(r) and _RIM[r[i + 1]] > v else v
+    return n
+
+
+def _band_matni(b) -> str:
+    qism = []
+    for x in b["p"]:
+        if isinstance(x, list):
+            qism += [" ".join(q) for q in x]
+        else:
+            qism.append(x)
+    return _rk(" ".join(qism))
+
+
+def bog_matn(joy: str, bandlar, xarita: dict):
+    """Raqamli bog'lash natija bermasa: rim bob, talab kodi (XT-11), N-jadval, kelishuv varag'i/titul, iqtibos."""
+    if not joy or not bandlar:
+        return []
+    natija = []
+
+    def qosh(i):
+        if i and i not in natija:
+            natija.append(i)
+
+    matnlar = [(b["id"], _band_matni(b)) for b in bandlar]
+    rimlar = {_rim_son(b["r"]): b["id"] for b in bandlar if b["r"] and re.fullmatch(r"[IVXLC]{1,6}", b["r"])}
+    for m in TOKEN_RIM_BOB.finditer(joy):
+        a = _rim_son(m.group(1))
+        b = _rim_son(m.group(2)) if m.group(2) else a
+        for n in range(a, b + 1) if 0 <= b - a <= 12 else (a,):
+            qosh(rimlar.get(n))
+    kodlar = [m.group(1) for m in TOKEN_KOD.finditer(joy)]
+    for kod in kodlar:
+        k = _rk(kod)
+        rx = re.compile(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])")
+        for i, t in matnlar:
+            if rx.search(t):
+                qosh(i)
+                break
+    for m in TOKEN_JADVAL.finditer(joy):
+        rx = re.compile(r"(?<!\d)" + m.group(1) + r"-jadval")
+        for i, t in matnlar:
+            if rx.search(t):
+                qosh(i)
+                break
+    j = _rk(joy)
+    for kalit, izla in VARAQLAR:
+        if kalit in j:
+            if izla is None:
+                qosh(bandlar[0]["id"])
+                continue
+            topdi = [i for i, t in matnlar if izla in t]
+            qosh(topdi[-1] if topdi else None)
+    if not natija:
+        for m in TOKEN_IQTIBOS.finditer(joy):
+            q = _rk(m.group(1)).strip(" .,;")
+            if len(q) < 6:
+                continue
+            for i, t in matnlar:
+                if q in t:
+                    qosh(i)
+                    break
+    return natija[:12]
+
+
 # ------------------------------------------------------------------ hisobotlardan topilmalar
 def _daraja(s: str):
     d = (s or "").strip("* ").upper().replace("’", "'").replace("ʻ", "'").replace("‘", "'").replace("`", "'")
@@ -495,7 +573,7 @@ def hujjat_tuz(hujjat_dir: Path, mahsulot_dir: Path, barcha_dirlar, agent_fayl: 
     for x in topilmalar:
         if x["turi"] in ("ZIDDIYAT", "VETO") and not x.get("joy"):
             continue
-        x["bandlar"] = bog_raqamlar(x.get("joy", ""), xarita, tekis)
+        x["bandlar"] = bog_raqamlar(x.get("joy", ""), xarita, tekis) or bog_matn(x.get("joy", ""), bandlar, xarita)
         by_id.setdefault(x["id"], x)
     for x in topilmalar:
         if x["turi"] in ("ZIDDIYAT", "VETO") and not x.get("joy"):
@@ -508,6 +586,8 @@ def hujjat_tuz(hujjat_dir: Path, mahsulot_dir: Path, barcha_dirlar, agent_fayl: 
                 if b not in bl:
                     bl.append(b)
             x["bandlar"] = bl[:12]
+        if not x.get("bandlar"):
+            x["bandlar"] = bog_matn(x.get("joy", ""), bandlar, xarita)
         x.pop("_matn", None)
         x["ism"] = ism_map.get(x["agent"], x.get("ism") or x["agent"])
         x["bosqich"] = bosqich_map.get(x["agent"], "10" if x["agent"] == "orkestrator" else "")

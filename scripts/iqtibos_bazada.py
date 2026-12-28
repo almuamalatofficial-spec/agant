@@ -11,7 +11,7 @@ Iqtiboslarni `iqtiboslarni_ajrat.py` bilan ajratadi va har birini bazadan qidira
   - ichki hujjat bandi (Ustav, Siyosat, ...; --bank bilan): bankning shu nomli hujjatida band bormi.
 
 Avto-holat: BAND TOPILDI · BAND TOPILMADI · MANBA BAZADA YO'Q · HUJJAT BOR (band ko'rsatilmagan) ·
-QONUN KO'RSATILMAGAN (nomzodlar) · AVTO ANIQLANMADI. Har bir topilgan joy uchun fayl:qator va bo'lak fayli
+QONUN KO'RSATILMAGAN (nomzodlar) · AVTO ANIQLANMADI; iqtibosda sana bo'lsa + SANA MOS / SANA FARQ / SANA TEKSHIRILMADI. Har bir topilgan joy uchun fayl:qator va bo'lak fayli
 beriladi — iqtibos-tekshiruvchi faqat o'sha bo'lakni o'qib MAZMUN mosligini tekshiradi.
 Mazmunni skript tekshirmaydi: "BAND TOPILDI" — "TASDIQLANDI" degani emas.
 """
@@ -224,6 +224,49 @@ def mb_nizom(k: str):
     return "MANBA BAZADA YO'Q", f"ro'yxat raqami {m.group(0)} — `{rel(QONUN)}` da yo'q", ""
 
 
+# ---------- Sana (rekvizit) tekshiruvi ----------
+OYLAR = {"yanvar": 1, "fevral": 2, "mart": 3, "aprel": 4, "may": 5, "iyun": 6, "iyul": 7, "avgust": 8,
+         "sentabr": 9, "sentyabr": 9, "oktabr": 10, "oktyabr": 10, "noyabr": 11, "dekabr": 12}
+SANA_RX = re.compile(r"(\d{4})-yil\s+(\d{1,2})-([a-z]+)|(\d{1,2})\.(\d{1,2})\.(\d{4})", re.I)
+
+
+def _sanalar(matn: str):
+    natija = set()
+    for m in SANA_RX.finditer(norm(matn).lower()):
+        if m.group(1):
+            oy = OYLAR.get(m.group(3))
+            if oy:
+                natija.add((int(m.group(1)), oy, int(m.group(2))))
+        else:
+            natija.add((int(m.group(6)), int(m.group(5)), int(m.group(4))))
+    return natija
+
+
+def sana_tekshir(k: str, natija):
+    """Iqtibosda sana bo'lsa, bazadagi hujjat nomi/boshidagi sana bilan solishtiradi (O'RQ-356, 23.10.2013)."""
+    holat, joy_, parcha = natija
+    sana = _sanalar(k)
+    if not sana or not holat.startswith(("HUJJAT BOR", "BAND TOPILDI")):
+        return natija
+    fayllar = [ROOT / x for x in re.findall(r"`([^`]+\.md)", joy_)]
+    raqam = re.search(r"\b(O'?RQ|PF|PQ|VMQ)\s*-?\s*(\d+)", norm(k), re.I)
+    if raqam:  # bilim/02-qonunchilik dagi nomida sana bor nusxa (masalan, «... O‘RQ-356 23.10.2013.doc.md»)
+        fayllar += [p for p in (ROOT / "bilim/02-qonunchilik").glob(f"*{raqam.group(2)}*.md")]
+    bazada = set()
+    for p in fayllar:
+        try:
+            bosh = "\n".join(p.read_text(encoding="utf-8", errors="ignore").splitlines()[:40])
+        except OSError:
+            continue
+        bazada |= _sanalar(p.name + "\n" + bosh)
+    if not bazada:
+        return holat + " · SANA TEKSHIRILMADI", joy_, parcha
+    if sana & bazada:
+        return holat + " · SANA MOS", joy_, parcha
+    b = sorted(bazada)[0]
+    return holat + f" · SANA FARQ (bazada {b[2]:02d}.{b[1]:02d}.{b[0]})", joy_, parcha
+
+
 # ---------- Ichki hujjatlar ----------
 def ichki(k: str, bank):
     if not bank:
@@ -252,8 +295,8 @@ def ichki(k: str, bank):
 
 TEKSHIRUV = {
     "AAOIFI": lambda k, bank, kon: aaoifi(k),
-    "Qonun/kodeks moddasi": lambda k, bank, kon: qonun(k, kon),
-    "O‘RQ / PF / PQ / VMQ": lambda k, bank, kon: qonun(k, kon),
+    "Qonun/kodeks moddasi": lambda k, bank, kon: sana_tekshir(k, qonun(k, kon)),
+    "O‘RQ / PF / PQ / VMQ": lambda k, bank, kon: sana_tekshir(k, qonun(k, kon)),
     "MB nizomi (ro'yxat raqami)": lambda k, bank, kon: mb_nizom(k),
     "Ichki hujjat bandi": lambda k, bank, kon: ichki(k, bank),
 }

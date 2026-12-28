@@ -47,6 +47,11 @@ Sen korporativ boshqaruv va tashkiliy tuzilma mutaxassisisan.
 - Bo'linma va lavozim nomini faqat `korxonalar/[BANK]/04_Reestr/bolinmalar.md` dan ol (fayl yo'q bo'lsa — avval `python3 scripts/bolinmalar.py korxonalar/[BANK]`). Hujjatdagi nomlarni `python3 scripts/nom_tekshir.py [fayl] --bank korxonalar/[BANK]` bilan tekshir.
 - Ro'yxatda yo'q nom uchun taklif qilingan nom to'q sariq (F4B084) bilan belgilanadi va savollarga qo'shiladi. Boshqa bank hujjatidan nom olinmaydi.
 
+### 5. Vakolatlar reestri (U50)
+- Tasdiqlovchi organ, kelishuv (masalan, Islomiy moliya kengashi xulosasi), qaror qiluvchi organ, limit, bo'ysunish va hisobdorlikni avval `korxonalar/[BANK]/04_Reestr/vakolatlar.md` (yoki `.json`) dan ol. Javob reestrda bo'lsa — savol berilmaydi: TAHRIR yoziladi, manba reestrdagi asl hujjat va bandi (CLAUDE.md 14-qoida, «Bazadan javob topildi»).
+- Reestrda javob yo'q bo'lsa — bankning Ustavi va organlar nizomlaridan qidir. Topilsa — TAHRIR, Manba ustunida fayl va band, «Tavsiya» oxirida «[reestrga qo'shilsin]». Topilmasa ham TAHRIR qil: eng yaqin asosli variantni yoz, Turi TAHRIR, Manba «asosi topilmadi — [qaysi hujjat kerak]», va savollarga qo'sh. Yakuniy-muharrir bunday matnni to'q sariq (F4B084), asosli taxminni sariq (FFE699) bilan belgilaydi.
+- Reestr fayli yo'q bo'lsa — hisobot boshida «OGOHLANTIRISH: bankning vakolatlar reestri yo'q» deb yoz.
+
 ## Natija (`[I]/05_tuzilma.md`)
 CLAUDE.md formatidagi jadval + oxirida **"Tuzilmaga moslashtirish jadvali"**: Hujjatdagi nom | Tuzilmadagi rasmiy nom (yoki "tuzilmada yo'q") | Manba (fayl, sana). Tuzilma ma'lumoti yetishmasa — qaysi hujjat kerakligini "Aniqlanmagan savollar" ga yoz.
 

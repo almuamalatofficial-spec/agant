@@ -22,6 +22,10 @@ JADVAL_KALIT = ("muammo", "tavsiya", "javob", "veto", "e'tiroz", "e’tiroz", "h
 SAVOL_KALIT = ("aniqlanmagan", "savol", "aniqlanmadi")
 QISQA_USTUN = ("#", "№", "id", "band", "joy", "turi", "daraja", "muammo", "manba", "asos", "hukm", "holat")
 MUAMMO_MAKS = 180
+# «Band/joy» aniq bo'lishi shart (jonli hujjat va yakuniy-muharrir topilmani shu joyga bog'laydi)
+NOANIQ_JOY = re.compile(r"(?i)^\s*(|—|-|–|turli|umuman|umumiy|butun hujjat|hujjat bo['’ʻ‘]yicha|bir nechta joy\w*|"
+                        r"hamma joyda|matn bo['’ʻ‘]yicha|n/?a)\s*$")
+NOANIQLAR = []
 
 
 def kod(f: Path) -> str:
@@ -84,6 +88,9 @@ def ajrat(matn: str, k: str, qisqa: bool, turlar=None):
                         continue
                     if qisqa:
                         s = [h if len(h) <= MUAMMO_MAKS else h[: MUAMMO_MAKS - 1] + "…" for h in s]
+                    band_i = next((n for n, h in enumerate(sarlavha) if re.match(r"(?i)\s*(band|joy)", h)), None)
+                    if band_i is not None and band_i < len(s) and NOANIQ_JOY.match(s[band_i].strip("* ")):
+                        NOANIQLAR.append(f"{k}#{s[0] if raqamli and s else '?'}")
                     if raqamli:
                         chiq.append(f"| {k}#{s[0] if s else '?'} | " + " | ".join(s[1:]) + " |")
                     else:
@@ -111,6 +118,11 @@ def main():
     turlar = [apos(t.strip()).upper() for t in a.tur.split(",")] if a.tur else None
     qism = [ajrat(f.read_text(encoding="utf-8"), kod(f), a.qisqa, turlar) for f in fayllar]
     natija = "\n".join(bosh) + "\n\n".join(qism) + "\n"
+    if NOANIQLAR:
+        natija += ("\n## Joyi aniq ko'rsatilmagan topilmalar\n\n" + ", ".join(NOANIQLAR) +
+                   "\n\nOrkestrator: shu topilmalar uchun agentdan aniq joy (band, jadval qatori, bob yoki iqtibos) so'ralsin. "
+                   "Bir nechta joy bo'lsa, har biri alohida qatorda.\n")
+        print(f"DIQQAT: {len(NOANIQLAR)} ta topilmaning «Band/joy» ustuni aniq emas: {', '.join(NOANIQLAR[:15])}")
     Path(a.chiqish).write_text(natija, encoding="utf-8")
     jami = sum(f.stat().st_size for f in fayllar)
     print(f"{len(fayllar)} hisobot, {jami // 1024} KB → {a.chiqish} ({len(natija.encode()) // 1024} KB)")

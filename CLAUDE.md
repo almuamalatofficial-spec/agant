@@ -29,6 +29,7 @@ Tavsiya: TAHRIR uchun — O'chirildi: "[hujjatdagi aniq matn]" → Kiritildi: "[
          IZOH uchun — muallifga savol/talab matni (masalan: "…aniqlashtirishingizni so'raymiz", "…belgilansin", "…muvofiqlashtirilsin").
 Aniqlanmagan savollar: ...
 ```
+   **Band/joy aniq bo'ladi (U49):** hujjatdagi aniq joy — band raqami («3.2-band», «5.1 b)»), jadval va qator («2-jadval, 4-qator»), bob («X bob»), talab kodi («FT-MZR-04») yoki qisqa iqtibos («...» degan jumla). Joy paketning boshqa faylida bo'lsa — fayl nomi oldidan («Metodika 9.1», «Kalkulyator B16»). «turli», «umuman», «butun hujjat» yozilmaydi: har bir joy alohida qatorda. `scripts/topilmalar_jadvali.py` aniq bo'lmagan joyni «Joyi aniq ko'rsatilmagan topilmalar» ro'yxatiga chiqaradi — orkestrator agentdan aniq joyni so'raydi.
    Avval KRITIK va YUQORI, so'ng qolganlari. Bir bandda bir nechta muammo bo'lsa — alohida qatorlarda. Hujjatni qaytadan yozib bermang — faqat xato, bo'shliq, ziddiyat va noaniqlik bo'lgan joylarga munosabat bildiring (to'liq matnni faqat `shariat-moslashtiruvchi` va `yakuniy-muharrir` yozadi).
 
 8. **Til:** hisobotlar o'zbek tilida (lotin), rasmiy-ishchanlik uslubida. Arabcha atamalar faqat transliteratsiyada yoziladi; arab yozuvi hech bir hujjat va hisobotda ishlatilmaydi (U18). Islomiy atamalar foydalanuvchi ro'yxati bo'yicha yoziladi: `bilim/04-terminologiya/islomiy_atamalar_standart.md` (U20; masalan, Vakala — «Vakola» emas, Istisna, Ibra, Hamish jiddiyya). TAHRIR ning "Kiritildi" matni tekshirilayotgan hujjat tilida (o'zbek lotin/kirill, rus, ingliz) yoziladi.

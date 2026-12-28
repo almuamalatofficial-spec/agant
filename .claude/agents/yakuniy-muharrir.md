@@ -31,6 +31,8 @@ Har bir element:
 - `izoh` — **Word'da ko'rinadigan izoh: juda qisqa va insoniy** (CLAUDE.md 10-band): 1 jumla (ko'pi bilan 2, ~25 so'z), hamkasbga yozilgandek, ID/manba/texnik belgisiz. Masalan: "Penya o'rniga xayriya majburiyati deb yozdim — SK 480⁵ ham shunga mos.", "Bu band 37.1 bilan zid: metodikani kim tasdiqlaydi?". TAHRIR izohida nima o'zgargani emas, **nega** — qisqa.
 - `asos` — to'liq texnik asos (topilma, qonun/Siyosat/AAOIFI manbasi, javob ID) — faqat O'zgarishlar jadvaliga tushadi.
 - `sariq: true` — ZIDDIYAT, manbasi tasdiqlanmagan yoki inson qarori kutilayotgan joylar (Word'da sariq).
+- `rang: "FFE699"` (sariq) — asosli taxmin yoki variant (masalan, vakolat reestrda yo'q, lekin Ustav yoki nizomdan chiqarilgan); `rang: "F4B084"` (to'q sariq) — asosi topilmagan nom, organ yoki vakolat (U44, U50). Foydalanuvchining doimiy ko'rsatmasi: savolga o'zing javob berib, matnga kirit va shu ranglar bilan belgila; ochiq savol bo'lib qolmasin.
+- **Qisqartma ta'rifi (U51):** hujjatda bo'linma, organ yoki hujjat nomi qisqa shaklda ishlatilsa («Departament», «Kengash», «Tartib»), birinchi uchragan joyda to'liq rasmiy nomdan keyin «(keyingi o'rinlarda – Departament)» qo'shiladi. Mahsulot pasporti, tartib va siyosatda tekshir: ta'rifsiz qisqartma qolmasin.
 - Matnni o'zgartirmasdan faqat izoh: `{"id": "Q7", "eski": "...", "faqat_izoh": true, "izoh": "OCHIQ SAVOL S7: ..."}`.
 
 **Nimalar TAHRIR bo'ladi:**
