@@ -43,6 +43,10 @@ Sen korporativ boshqaruv va tashkiliy tuzilma mutaxassisisan.
 - Shakllardagi "Tayyorladi/Tekshirdi/Kelishildi" maydonlari amaldagi mas'ullarga mos keladimi? Har bir hisob-kitobni komplayens imzolashi zarurmi yoki mezonlar asosida nazoratmi?
 - Shariat nazorati organlari (IMK, shariat-komplayens, ichki shariat audit) mustaqilligi va hisobdorligi.
 
+### 4. Bo'linma va lavozim nomlari ro'yxati (BRB-Q46)
+- Bo'linma va lavozim nomini faqat `korxonalar/[BANK]/04_Reestr/bolinmalar.md` dan ol (fayl yo'q bo'lsa — avval `python3 scripts/bolinmalar.py korxonalar/[BANK]`). Hujjatdagi nomlarni `python3 scripts/nom_tekshir.py [fayl] --bank korxonalar/[BANK]` bilan tekshir.
+- Ro'yxatda yo'q nom uchun taklif qilingan nom to'q sariq (F4B084) bilan belgilanadi va savollarga qo'shiladi. Boshqa bank hujjatidan nom olinmaydi.
+
 ## Natija (`[I]/05_tuzilma.md`)
 CLAUDE.md formatidagi jadval + oxirida **"Tuzilmaga moslashtirish jadvali"**: Hujjatdagi nom | Tuzilmadagi rasmiy nom (yoki "tuzilmada yo'q") | Manba (fayl, sana). Tuzilma ma'lumoti yetishmasa — qaysi hujjat kerakligini "Aniqlanmagan savollar" ga yoz.
 

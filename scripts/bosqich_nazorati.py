@@ -7,12 +7,22 @@
 Natija: har bir KERAK bosqich — BAJARILDI / YO'Q / O'TKAZILDI (foydalanuvchi qarori bilan).
 Chiqish kodi 1 — kamida bitta KERAK bosqich natijasi yo'q va foydalanuvchi uni o'tkazib yuborishga rozilik bermagan.
 
+    python3 scripts/bosqich_nazorati.py I/ --toza          # Toza fayl, ZIP va Drive oldidan (BRB-Q46)
+    python3 scripts/bosqich_nazorati.py --paket PAKET/     # paketdagi har bir mahsulot/hujjat papkasi
+
+Natija fayllari ish papkasi ichida rekursiv qidiriladi (masalan, I/SOT/02_huquqiy.md, I/Metodika/...).
+--toza: tasnif nima desa ham 00_tasnif.md (0-bosqich) va 05_tuzilma.md (5-bosqich) MAJBURIY, hamda
+`scripts/nom_tekshir.py` I/06_Word/*Toza*.docx uchun toza chiqishi shart (belgilanmagan TOPILMADI/VARIANT yo'q).
+--paket: 00_tasnif.md yoki 06_Word bor har bir papka --toza tartibida (+ KERAK bosqichlar, --gacha bilan) tekshiriladi.
+
 Bosqichni o'tkazib yuborish faqat foydalanuvchining yozma qarori bilan: I/NN_qarorlar.md ga qator
     BOSQICH_OTKAZILDI: 9 | sabab: AAOIFI matni bazada yo'q | foydalanuvchi roziligi: 2026-11-23
 Orkestrator bunday qatorni o'zi qaror qilib yozmaydi — faqat foydalanuvchi aniq aytgandan keyin.
 """
 import argparse
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -37,7 +47,7 @@ NATIJA = {
     "8.5": ["08_5_mohiyat.md"],
     "8.7": ["08_7_xalqaro.md"],
     "9": ["09_aaoifi_nazorat.md"],
-    "9.5": ["09_5_iqtiboslar.md"],
+    "9.5": ["09_5_iqtiboslar.md", "09_5_iqtibos*.md"],
     "9.7": ["09_7_orinlilik.md"],
     "10": ["10_savollar.json"],
     "10.5": ["10_5_kengash_xulosasi.md"],
@@ -76,15 +86,20 @@ def kerakli(tasnif: Path):
     return list(out.items())
 
 
+def _rglob(I: Path, naqsh: str):
+    """Ish papkasi ichida rekursiv qidiruv (asl manbalar papkalari — 00_asl* — hisobga olinmaydi)."""
+    return sorted(f for f in I.rglob(naqsh) if not any(q.startswith("00_asl") for q in f.relative_to(I).parts[:-1]))
+
+
 def otkazilganlar(I: Path):
-    f = I / "NN_qarorlar.md"
-    if not f.exists():
-        return {}
     d = {}
-    for q in f.read_text(encoding="utf-8").splitlines():
-        m = re.search(r"BOSQICH_OTKAZILDI:\s*([\d.]+)\s*\|(.*)", q)
-        if m:
-            d[m.group(1)] = m.group(2).strip()
+    for f in [I / "NN_qarorlar.md"] + [x for x in _rglob(I, "NN_qarorlar.md") if x != I / "NN_qarorlar.md"]:
+        if not f.exists():
+            continue
+        for q in f.read_text(encoding="utf-8").splitlines():
+            m = re.search(r"BOSQICH_OTKAZILDI:\s*([\d.]+)\s*\|(.*)", q)
+            if m:
+                d.setdefault(m.group(1), m.group(2).strip())
     return d
 
 
@@ -99,26 +114,29 @@ def kalit(b):
     return tuple(int(x) for x in b.split("."))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("ish_papkasi")
-    ap.add_argument("--gacha", default="99", help="shu raqamdan OLDINGI bosqichlarni tekshir")
-    a = ap.parse_args()
-    I = Path(a.ish_papkasi)
-    tasnif = I / "00_tasnif.md"
-    if not tasnif.exists():
-        print("YO'Q: 00_tasnif.md — avval tasniflovchi ishga tushirilsin")
-        sys.exit(1)
-    otk = otkazilganlar(I)
-    gacha = kalit(a.gacha)
-    xato = 0
-    print(f"# Bosqichlar nazorati: {I.name} (--gacha {a.gacha})\n")
-    print("| Bosqich | Agent | Holat | Izoh |\n|---|---|---|---|")
+def tasnif_fayli(I: Path):
+    f = I / "00_tasnif.md"
+    if f.exists():
+        return f
+    bor = _rglob(I, "00_tasnif.md")
+    return bor[0] if bor else None
+
+
+def bank_papkasi(I: Path):
+    for q in [I.resolve()] + list(I.resolve().parents):
+        if q.parent.name == "korxonalar":
+            return q
+    return None
+
+
+def kerak_tekshir(I: Path, tasnif: Path, gacha, otk):
+    """[(bosqich, agent, holat, izoh)], xato soni."""
+    qatorlar, xato = [], 0
     for b, agent in sorted(kerakli(tasnif), key=lambda x: kalit(x[0])):
-        if kalit(b) >= gacha:
+        if gacha is not None and kalit(b) >= gacha:
             continue
         naqsh = NATIJA.get(b, [])
-        bor = [f.name for n in naqsh for f in I.glob(n)]
+        bor = sorted({f.relative_to(I).as_posix() for n in naqsh for f in _rglob(I, n)})
         if bor:
             holat, izoh = "BAJARILDI", ", ".join(bor[:3])
         elif b in otk:
@@ -128,6 +146,141 @@ def main():
             if b == "9" and aaoifi_holati() == 0:
                 izoh += " — AAOIFI standartlari matni bilim bazasida yo'q (bilim/00-umumiy/aaoifi/README.md): foydalanuvchiga ayt"
             xato += 1
+        qatorlar.append((b, agent, holat, izoh))
+    return qatorlar, xato
+
+
+def toza_tekshir(I: Path, otk, bank=None):
+    """--toza: 0 va 5 bosqich majburiy + Toza docx nomlari. [(tekshiruv, holat, izoh)], xato soni."""
+    qatorlar, xato = [], 0
+    for b, nom in (("0", "00_tasnif.md"), ("5", "05_tuzilma.md")):
+        bor = [f.relative_to(I).as_posix() for f in _rglob(I, nom)]
+        if bor:
+            qatorlar.append((f"{b}-bosqich ({nom})", "BAJARILDI", ", ".join(bor[:3])))
+        elif b in otk:
+            qatorlar.append((f"{b}-bosqich ({nom})", "O'TKAZILDI", otk[b]))
+        else:
+            qatorlar.append((f"{b}-bosqich ({nom})", "YO'Q", "majburiy (paket va qisqartirilgan tartibda ham)"))
+            xato += 1
+    toza = sorted((I / "06_Word").glob("*Toza*.docx")) if (I / "06_Word").is_dir() else []
+    bank = bank or bank_papkasi(I)
+    if not toza:
+        qatorlar.append(("Nomlar (nom_tekshir)", "—", "06_Word/*Toza*.docx yo'q"))
+    elif bank is None or not (Path(bank) / "04_Reestr/bolinmalar.json").exists():
+        qatorlar.append(("Nomlar (nom_tekshir)", "YO'Q",
+                         f"bolinmalar.json yo'q — avval: python3 scripts/bolinmalar.py {bank or '[BANK]'}"))
+        xato += 1
+    else:
+        r = subprocess.run([sys.executable, str(ILDIZ / "scripts/nom_tekshir.py"), *map(str, toza), "--bank", str(bank),
+                            "--json"], capture_output=True, text=True)
+        try:
+            d = json.loads(r.stdout)
+            muammo = [(Path(f).name, q["nom"], q["holat"]) for f, qs in d["fayllar"].items() for q in qs
+                      if q["holat"] != "MOS" and not q["belgilangan"].startswith("ha")]
+        except (ValueError, KeyError):
+            muammo = None
+        if muammo is None:
+            qatorlar.append(("Nomlar (nom_tekshir)", "XATO", (r.stderr or "nom_tekshir ishlamadi").strip()[-200:]))
+            xato += 1
+        elif muammo:
+            namuna = "; ".join(f"{n} ({h})" for _, n, h in muammo[:4])
+            qatorlar.append(("Nomlar (nom_tekshir)", "MUAMMO",
+                             f"{len(toza)} ta Toza fayl, {len(muammo)} ta belgilanmagan nom: {namuna}"
+                             + (" …" if len(muammo) > 4 else "")))
+            xato += 1
+        else:
+            qatorlar.append(("Nomlar (nom_tekshir)", "TOZA", f"{len(toza)} ta Toza fayl"))
+    return qatorlar, xato
+
+
+def paket_papkalari(P: Path):
+    out = []
+    for d in sorted([P] + [x for x in P.rglob("*") if x.is_dir()]):
+        if any(q.startswith("00_asl") for q in d.relative_to(P).parts):
+            continue
+        if (d / "00_tasnif.md").exists() or (d / "06_Word").is_dir():
+            if not any(o in d.parents for o in out):
+                out.append(d)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ish_papkasi", nargs="?")
+    ap.add_argument("--gacha", default=None, help="shu raqamdan OLDINGI bosqichlarni tekshir")
+    ap.add_argument("--toza", action="store_true", help="Toza fayl/ZIP/Drive oldidan: 00 va 05 majburiy + nom_tekshir")
+    ap.add_argument("--paket", help="paket papkasi: har bir mahsulot/hujjat papkasini --toza tartibida tekshirish")
+    ap.add_argument("--bank", help="korxonalar/[BANK] (berilmasa yo'ldan aniqlanadi)")
+    a = ap.parse_args()
+
+    if a.paket:
+        P = Path(a.paket)
+        gacha = kalit(a.gacha) if a.gacha else None
+        print(f"# Paket nazorati: {P.name} (--toza{' --gacha ' + a.gacha if a.gacha else ''})\n")
+        print("| Papka | 0 tasnif | 5 tuzilma | KERAK bosqichlar | Nomlar (Toza docx) | Natija |")
+        print("|---|---|---|---|---|---|")
+        jami, tafsilot = 0, []
+        for I in paket_papkalari(P):
+            otk = otkazilganlar(I)
+            tq, tx = toza_tekshir(I, otk, a.bank)
+            tasnif = tasnif_fayli(I)
+            if tasnif:
+                kq, kx = kerak_tekshir(I, tasnif, gacha, otk)
+                yoq = [b for b, _, h, _ in kq if h == "YO'Q"]
+                ktxt = (f"{sum(1 for x in kq if x[2] == 'BAJARILDI')} bajarildi, "
+                        f"{sum(1 for x in kq if x[2] == chr(79) + chr(39) + 'TKAZILDI')} o'tkazildi"
+                        + (f", YO'Q: {', '.join(yoq)}" if yoq else ""))
+            else:
+                kq, kx, ktxt = [], 0, "tasnif yo'q"
+            x = tx + kx
+            jami += x
+            nomi = I.relative_to(P).as_posix() or "."
+            print(f"| {nomi} | {tq[0][1]} | {tq[1][1]} | {ktxt} | {tq[2][1]}: {tq[2][2]} | {'⛔' if x else '✅'} |")
+            if x:
+                tafsilot.append((nomi, [q for q in kq if q[2] == "YO'Q"],
+                                 [q for q in tq if q[1] not in ("BAJARILDI", "O'TKAZILDI", "TOZA", "—")]))
+        print()
+        for nomi, kq, tq in tafsilot:
+            print(f"- **{nomi}**: " + "; ".join([f"{b} ({ag}) — {iz}" for b, ag, _, iz in kq]
+                                                 + [f"{n} — {h}: {iz}" for n, h, iz in tq]))
+        print()
+        if jami:
+            print(f"⛔ {jami} ta muammo. Toza fayl, ZIP va Drive'ga yuklash TO'XTATILADI: yetishmagan bosqichni bajar yoki "
+                  f"foydalanuvchi roziligini NN_qarorlar.md ga yoz; nomlarni bolinmalar.md bo'yicha tuzat yoki F4B084 bilan belgila.")
+            sys.exit(1)
+        print("✅ Paketdagi barcha papkalar tayyor.")
+        return
+
+    if not a.ish_papkasi:
+        ap.error("ish_papkasi yoki --paket kerak")
+    I = Path(a.ish_papkasi)
+    otk = otkazilganlar(I)
+    if a.toza:
+        tq, tx = toza_tekshir(I, otk, a.bank)
+        tasnif = tasnif_fayli(I)
+        kq, kx = kerak_tekshir(I, tasnif, kalit(a.gacha), otk) if (tasnif and a.gacha) else ([], 0)
+        print(f"# Toza oldidan nazorat: {I.name}\n")
+        print("| Tekshiruv | Holat | Izoh |\n|---|---|---|")
+        for n, h, iz in tq:
+            print(f"| {n} | {h} | {iz} |")
+        for b, ag, h, iz in kq:
+            print(f"| {b} {ag} | {h} | {iz} |")
+        print()
+        if tx + kx:
+            print(f"⛔ {tx + kx} ta muammo. Toza fayl berilmaydi, ZIP yig'ilmaydi, Drive'ga yuklanmaydi.")
+            sys.exit(1)
+        print("✅ Toza fayl, ZIP va Drive uchun to'siq yo'q.")
+        return
+
+    tasnif = tasnif_fayli(I)
+    if tasnif is None:
+        print("YO'Q: 00_tasnif.md — avval tasniflovchi ishga tushirilsin")
+        sys.exit(1)
+    gacha_str = a.gacha or "99"
+    kq, xato = kerak_tekshir(I, tasnif, kalit(gacha_str), otk)
+    print(f"# Bosqichlar nazorati: {I.name} (--gacha {gacha_str})\n")
+    print("| Bosqich | Agent | Holat | Izoh |\n|---|---|---|---|")
+    for b, agent, holat, izoh in kq:
         print(f"| {b} | {agent} | {holat} | {izoh} |")
     print()
     if xato:

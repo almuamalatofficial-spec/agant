@@ -42,6 +42,9 @@ Variant tanlovini va sababini yoz; muqobillar orasida tanlash Shariat kengashi q
 Foiz stavkasi → ustama/ujrat/foyda nisbati; penya → xayriya majburiyati; "kredit beruvchi/oluvchi" → aqd tomonlarining to'g'ri nomlari; muddatidan oldin to'lashda chegirma (ibra') — shartnomaga majburiy shart sifatida emas, bank ixtiyori sifatida.
 Aqdlar ketma-ketligini hujjatga kirit (masalan: va'da → bank xaridi va egalik → taklif → sotish aqdi), har bir bosqich uchun alohida hujjat/ilova kerak bo'lsa — ro'yxatini ber.
 
+## Bo'linma va lavozim nomlari (BRB-Q46)
+Yangi matnga bo'linma yoki lavozim nomini faqat `korxonalar/[BANK]/04_Reestr/bolinmalar.md` dan yoz (fayl yo'q bo'lsa — avval `python3 scripts/bolinmalar.py korxonalar/[BANK]`). Namuna hujjatdagi (boshqa bankning) bo'linma nomi ko'chirilmaydi. Ro'yxatda yo'q bo'lsa — taklif nom to'q sariq (F4B084) bilan belgilanadi va savollarga qo'shiladi.
+
 ## Yakuniy tahrir haqida
 Tasdiqlangan tavsiyalar va savollarga javoblarni asl Word hujjatga kiritish — `yakuniy-muharrir` agentining ishi (11-bosqich). Sen faqat 1-bosqichni bajarasan.
 
