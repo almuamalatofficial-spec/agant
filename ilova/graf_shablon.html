@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islomiy moliya hujjatlari — manbalar grafi</title>
+<style>
+:root{--bg:#f5f7f6;--panel:#fff;--ink:#1d2b33;--mut:#6b7b84;--line:#dfe6e3;--acc:#13806a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;background:#0f3d3a;color:#fff}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .tab{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 12px;border-radius:6px;cursor:pointer}
+header .tab.on{background:#fff;color:#0f3d3a}
+header input{margin-left:auto;padding:6px 10px;border-radius:6px;border:0;width:260px}
+main{flex:1;display:flex;min-height:0}
+#chap{width:290px;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:10px}
+#chap h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 6px 6px}
+#chap .doc{padding:7px 9px;border-radius:6px;cursor:pointer;margin:2px 0}
+#chap .doc:hover{background:#eef4f2}
+#chap .doc.on{background:#dcefe9;font-weight:600}
+#chap .doc small{display:block;color:var(--mut);font-weight:400}
+#markaz{flex:1;position:relative;min-width:0}
+canvas{width:100%;height:100%;display:block;cursor:grab}
+#filtr{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+#filtr label{display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer}
+#filtr .nuq{width:11px;height:11px;border-radius:50%;display:inline-block}
+#filtr .izoh{color:var(--mut);font-size:12px;margin-top:6px;max-width:220px}
+#stat{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut)}
+#asboblar{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+#asboblar button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+#ong{width:380px;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:14px 16px}
+#ong h2{font-size:16px;margin:0 0 4px}
+#ong .tur{font-size:12px;color:var(--mut);margin-bottom:10px}
+.holat{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;color:#fff}
+.h-TASDIQLANDI{background:#2e8b57}.h-QISMAN{background:#8aa04a}.h-TEKSHIRILMADI{background:#8b98a0}
+.h-NOTOGRI{background:#c0392b}.h-TOPILMADI{background:#d35400}.h-MOS{background:#c46a1b}.h-YOQ{background:#a0522d}.h-ESKIRGAN{background:#7f6a3b}
+.kart{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fbfcfc}
+.kart b{font-size:13px}
+.kart .m{color:#34444c;font-size:13px;margin-top:3px}
+.kart .meta{color:var(--mut);font-size:12px}
+.yol{font-family:Consolas,monospace;font-size:11px;color:var(--mut);word-break:break-all;margin-top:6px}
+.bosh{color:var(--mut);margin-top:30px;text-align:center}
+#umumiy{display:none;flex:1;overflow:auto;padding:18px 24px}
+#umumiy table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+#umumiy th,#umumiy td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#umumiy th{background:#eef4f2;position:sticky;top:0}
+#umumiy .chip{display:inline-block;background:#eef4f2;border-radius:10px;padding:1px 7px;margin:1px;font-size:12px;cursor:pointer}
+#umumiy .chip:hover{background:#cfe7df}
+</style>
+</head>
+<body>
+<header>
+  <h1>Islomiy moliya hujjatlari — manbalar grafi</h1>
+  <button class="tab on" data-v="graf">Hujjat grafi</button>
+  <button class="tab" data-v="umumiy">Umumiy ko'rinish</button>
+  <input id="qidir" placeholder="Qidirish: FK 488, SS 12, 5.11.2 ...">
+</header>
+<main>
+  <nav id="chap"></nav>
+  <section id="markaz">
+    <canvas id="c"></canvas>
+    <div id="filtr"></div>
+    <div id="asboblar"><button id="fitBtn">Hammasini ko'rsatish</button><button id="bandBtn">Bandlarni yashirish</button><button id="png">PNG saqlash</button></div>
+    <div id="stat"></div>
+  </section>
+  <aside id="ong"><div class="bosh">Tugunni bosing — u qaysi tekshiruvda keltirilgani va holati shu yerda chiqadi.</div></aside>
+  <section id="umumiy"></section>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const T = DATA.turlar;
+const NOM = {"huquqiy-tekshiruvchi":"huquqiy tekshiruv","shariat-auditor":"islomiy moliya auditi","aaoifi-nazoratchi":"AAOIFI nazorati","iqtibos-tekshiruvchi":"iqtibos tekshiruvi","terminolog":"terminologiya","mijoz-himoyasi":"mijoz himoyasi","hisob-tekshiruvchi":"hisob-kitob tekshiruvi","ichki-normativ-tekshiruvchi":"ichki hujjatlar","mohiyat-tekshiruvchi":"mohiyat tekshiruvi","orinlilik-nazoratchi":"o'rinlilik","tuzilma-tekshiruvchi":"tuzilma","metodolog":"metodologiya","shariat-moslashtiruvchi":"moslashtirish"};
+const agNom = a => NOM[a] || (a||"").replace(/-/g," ");
+const hKlass = h => {h=(h||"").toUpperCase();if(h.includes("NOTO"))return"h-NOTOGRI";if(h.includes("TOPILMADI"))return"h-TOPILMADI";if(h.includes("MOS EMAS"))return"h-MOS";if(h.includes("BAZADA YO'Q"))return"h-YOQ";if(h.includes("ESKIRGAN"))return"h-ESKIRGAN";if(h.includes("QISMAN"))return"h-QISMAN";if(h.includes("TASDIQ"))return"h-TASDIQLANDI";return"h-TEKSHIRILMADI"};
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const paketNom = p => p.replace(/^BRB_/,"").replace(/_\d{4}-\d{2}-\d{2}$/,"").replace(/_/g," ");
+const mahNom = m => (m||"").replace(/^\d+_/,"").replace(/_/g," ").replace("/SOT"," — SOT");
+
+// ---- chap ro'yxat
+const chap = document.getElementById("chap");
+let joriy = -1, bandKor = true, yoqTur = new Set(Object.keys(T));
+const guruh = {};
+DATA.hujjatlar.forEach((h,i)=>{(guruh[h.paket] ||= []).push(i)});
+Object.keys(guruh).sort().forEach(p=>{
+  const h3=document.createElement("h3");h3.textContent=paketNom(p);chap.appendChild(h3);
+  guruh[p].forEach(i=>{const h=DATA.hujjatlar[i];const d=document.createElement("div");d.className="doc";d.dataset.i=i;
+    const s=h.stat.turlar;const m=(s.qonun||0)+(s.mb||0)+(s.aaoifi||0)+(s.ichki||0)+(s.qaror||0);
+    d.innerHTML=esc(mahNom(h.mahsulot)||paketNom(h.paket))+`<small>${m} manba · ${s.band||0} band</small>`;d.onclick=()=>tanla(i);chap.appendChild(d)});
+});
+
+// ---- filtr
+const filtr=document.getElementById("filtr");
+filtr.innerHTML=Object.entries(T).filter(([k])=>k!=="hujjat").map(([k,v])=>`<label><input type="checkbox" checked data-t="${k}"><span class="nuq" style="background:${v.rang}"></span>${esc(v.nom)}</label>`).join("")+
+ `<div class="izoh">Chiziq — manba shu bandga oid topilmada keltirilgan. Qizil halqa — iqtibos noto'g'ri, topilmagan yoki manba bazada yo'q. Kulrang belgi — iqtibos alohida tekshirilmagan.</div>`;
+filtr.querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?yoqTur.add(c.dataset.t):yoqTur.delete(c.dataset.t);qur()});
+document.getElementById("bandBtn").onclick=e=>{bandKor=!bandKor;e.target.textContent=bandKor?"Bandlarni yashirish":"Bandlarni ko'rsatish";qur()};
+
+// ---- graf
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+let N=[],E=[],sc=1,ox=0,oy=0,tanlangan=null,qidiruv="",issiq=0;
+function olcham(){const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio}
+window.addEventListener("resize",()=>{olcham();chiz()});
+function tanla(i){joriy=i;document.querySelectorAll(".doc").forEach(d=>d.classList.toggle("on",+d.dataset.i===i));tanlangan=null;
+  document.getElementById("ong").innerHTML='<div class="bosh">Tugunni bosing — u qaysi tekshiruvda keltirilgani va holati shu yerda chiqadi.</div>';ko("graf");qur();hujjatInfo()}
+function hujjatInfo(){const h=DATA.hujjatlar[joriy],s=h.stat;
+  document.getElementById("stat").innerHTML=`${esc(paketNom(h.paket))}${h.mahsulot?" / "+esc(mahNom(h.mahsulot)):""} · tugunlar ${s.tugunlar} · bog'lanishlar ${s.qirralar}`+
+  (Object.keys(s.holatlar||{}).length?` · iqtiboslar: `+Object.entries(s.holatlar).map(([k,v])=>`${k.toLowerCase()} ${v}`).join(", "):"")}
+function qur(){
+  if(joriy<0)return;const h=DATA.hujjatlar[joriy];
+  const kor=t=>t.tur==="hujjat"||(t.tur==="band"?bandKor:yoqTur.has(t.tur));
+  const map={};N=h.tugunlar.filter(kor).map(t=>map[t.id]={...t,x:0,y:0,vx:0,vy:0,deg:0});
+  // bandlar yashirilganda: hujjat -> manba to'g'ridan
+  const ee=[];const add=(a,b)=>{if(map[a]&&map[b]&&a!==b)ee.push([map[a],map[b]])};
+  if(bandKor)h.qirralar.forEach(([a,b])=>add(a,b));
+  else{const seen=new Set();h.qirralar.forEach(([a,b])=>{if(b.startsWith("band:"))return;const k="hujjat|"+b;if(!seen.has(k)){seen.add(k);add("hujjat",b)}});}
+  E=ee;E.forEach(([a,b])=>{a.deg++;b.deg++});
+  N.forEach(n=>{if(n.tur!=="band"&&n.tur!=="hujjat"&&!E.some(([a,b])=>a===n||b===n))add("hujjat",n.id)});
+  // boshlang'ich joylashuv: tur bo'yicha halqa
+  const turlar=Object.keys(T).filter(k=>k!=="hujjat"&&k!=="band");
+  N.forEach((n,i)=>{if(n.tur==="hujjat"){n.x=0;n.y=0;n.fix=true;return}
+    const R=n.tur==="band"?180:420,ti=turlar.indexOf(n.tur),a=(ti<0?Math.random()*6.28:ti/turlar.length*6.28)+Math.random()*0.9;
+    n.x=Math.cos(a)*R*(0.8+Math.random()*.4);n.y=Math.sin(a)*R*(0.8+Math.random()*.4)});
+  olcham();sc=Math.min(cv.width,cv.height)/(1150*devicePixelRatio)*devicePixelRatio;ox=cv.width/2;oy=cv.height/2;issiq=1;avtoFit=true;qadam();
+}
+function qadam(){
+  for(let it=0;it<3&&issiq>0.02;it++){
+    const k=60;
+    for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+0.01;if(d2>250000)continue;const f=k*k/d2;dx*=f;dy*=f;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}}
+    E.forEach(([a,b])=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+0.01,L=(a.tur==="hujjat"||b.tur==="hujjat")?(bandKor?150:300):110,f=(d-L)*0.02;a.vx+=dx/d*f*d*0.05;a.vy+=dy/d*f*d*0.05;b.vx-=dx/d*f*d*0.05;b.vy-=dy/d*f*d*0.05});
+    N.forEach(n=>{if(n.fix||n===drag)return;n.vx-=n.x*0.002;n.vy-=n.y*0.002;const v=Math.hypot(n.vx,n.vy),m=Math.min(v,30*issiq);if(v>0){n.x+=n.vx/v*m;n.y+=n.vy/v*m}n.vx*=0.5;n.vy*=0.5});
+    issiq*=0.985;
+  }
+  if(avtoFit)fit();chiz();if(issiq>0.02)requestAnimationFrame(qadam);
+}
+let avtoFit=true;
+function fit(){if(!N.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;N.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});
+  const p=60*devicePixelRatio,w=Math.max(x1-x0,50),h=Math.max(y1-y0,50);sc=Math.min((cv.width-2*p)/w,(cv.height-2*p)/h,2.5*devicePixelRatio);ox=cv.width/2-(x0+x1)/2*sc;oy=cv.height/2-(y0+y1)/2*sc}
+const rad=n=>n.tur==="hujjat"?18:n.tur==="band"?5:7+Math.min(8,(n.deg||1)*1.2);
+function mos(n){if(!qidiruv)return true;return (n.yorliq||"").toLowerCase().includes(qidiruv)}
+function chiz(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(joriy<0){ctx.fillStyle="#6b7b84";ctx.font=`${15*devicePixelRatio}px Segoe UI, Arial`;ctx.textAlign="center";ctx.fillText("Chap tomondan hujjatni tanlang",cv.width/2,cv.height/2);return}
+  ctx.setTransform(sc,0,0,sc,ox,oy);
+  const qo=tanlangan?new Set([tanlangan,...E.filter(([a,b])=>a===tanlangan||b===tanlangan).flatMap(e=>e)]):null;
+  E.forEach(([a,b])=>{ctx.strokeStyle=qo&&!(qo.has(a)&&qo.has(b)&&(a===tanlangan||b===tanlangan))?"rgba(150,165,170,.12)":"rgba(120,140,150,.45)";ctx.lineWidth=1/sc;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
+  N.forEach(n=>{const r=rad(n);const xira=(qo&&!qo.has(n))||(qidiruv&&!mos(n));ctx.globalAlpha=xira?0.18:1;
+    ctx.fillStyle=T[n.tur]?.rang||"#999";ctx.beginPath();ctx.arc(n.x,n.y,r,0,6.283);ctx.fill();
+    const h=(n.holat||"").toUpperCase();if(/NOTO|TOPILMADI|MOS EMAS|BAZADA YO'Q/.test(h)){ctx.strokeStyle="#c0392b";ctx.lineWidth=2.5/sc;ctx.stroke()}
+    if(n===tanlangan){ctx.strokeStyle="#111";ctx.lineWidth=2/sc;ctx.beginPath();ctx.arc(n.x,n.y,r+4/sc,0,6.283);ctx.stroke()}
+    const yoz=n.tur!=="band"||sc>1.4||n===tanlangan||(qidiruv&&mos(n));
+    if(yoz){ctx.fillStyle="#1d2b33";ctx.font=`${(n.tur==="hujjat"?13:11)/Math.max(sc,.6)}px Segoe UI, Arial`;ctx.textAlign="center";ctx.fillText(n.tur==="hujjat"?(mahNom(DATA.hujjatlar[joriy].mahsulot)||paketNom(DATA.hujjatlar[joriy].paket)):n.yorliq,n.x,n.y-r-4/sc)}
+    ctx.globalAlpha=1});
+}
+// sichqoncha
+let drag=null,pan=null;
+const nuqta=e=>{const r=cv.getBoundingClientRect();return[((e.clientX-r.left)*devicePixelRatio-ox)/sc,((e.clientY-r.top)*devicePixelRatio-oy)/sc]};
+const yaqin=(x,y)=>{let b=null,bd=1e9;N.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<rad(n)+6/sc&&d<bd){bd=d;b=n}});return b};
+cv.onmousedown=e=>{avtoFit=false;const[x,y]=nuqta(e);const n=yaqin(x,y);if(n){drag=n;drag.mv=false}else pan=[e.clientX,e.clientY,ox,oy]};
+window.onmousemove=e=>{if(drag){const[x,y]=nuqta(e);drag.x=x;drag.y=y;drag.mv=true;chiz()}else if(pan){ox=pan[2]+(e.clientX-pan[0])*devicePixelRatio;oy=pan[3]+(e.clientY-pan[1])*devicePixelRatio;chiz()}};
+window.onmouseup=()=>{if(drag&&!drag.mv){tanlangan=drag===tanlangan?null:drag;info(tanlangan)}if(drag)drag.fix=drag.tur==="hujjat"||drag.mv;drag=null;pan=null;chiz()};
+cv.onwheel=e=>{e.preventDefault();avtoFit=false;const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*devicePixelRatio,my=(e.clientY-r.top)*devicePixelRatio,f=e.deltaY<0?1.15:1/1.15;ox=mx-(mx-ox)*f;oy=my-(my-oy)*f;sc*=f;chiz()};
+function info(n){const o=document.getElementById("ong");if(!n){o.innerHTML='<div class="bosh">Tugunni bosing.</div>';return}
+  const h=DATA.hujjatlar[joriy];let s=`<h2>${esc(n.tur==="hujjat"?(mahNom(h.mahsulot)||paketNom(h.paket)):n.yorliq)}</h2><div class="tur">${esc(T[n.tur]?.nom||n.tur)}${n.holat?` · <span class="holat ${hKlass(n.holat)}">${esc(n.holat)}</span>`:""}</div>`;
+  if(n.tur==="hujjat"){s+=`<div class="kart">${esc(paketNom(h.paket))}<div class="yol">${esc(h.yol)}</div></div>`}
+  if(n.tur==="band"){const tp=(n.tp||[]).map(id=>[id,h.topilmalar[id]]).filter(x=>x[1]);s+=`<div class="meta">Shu bandga oid topilmalar: ${tp.length}</div>`;
+    tp.forEach(([id,t])=>s+=`<div class="kart"><b>${esc(agNom(t.ag))}</b> <span class="meta">${esc(t.ism)} · ${esc(t.tu)} · ${esc(t.d)}</span><div class="m">${esc(t.m)}</div></div>`)}
+  if(n.iq&&n.iq.length){s+=`<h3 style="font-size:13px;margin:14px 0 4px">Iqtibos tekshiruvi</h3>`;n.iq.forEach(i=>s+=`<div class="kart"><span class="holat ${hKlass(i.h)}">${esc(i.h)}</span> <span class="meta">${esc(i.a)}</span><div class="m">${esc(i.t)}</div>${i.z?`<div class="meta">${esc(i.z)}</div>`:""}</div>`)}
+  if(n.k&&n.k.length){s+=`<h3 style="font-size:13px;margin:14px 0 4px">Qaysi tekshiruv keltirgan (${n.k.length})</h3>`;n.k.forEach(k=>s+=`<div class="kart"><b>${esc(agNom(k.ag))}</b> <span class="meta">${esc(k.ism)} · ${esc(k.d)} · band: ${esc(k.b)}</span><div class="m">${esc(k.m)}</div></div>`)}
+  if(n.yol&&n.tur!=="hujjat")s+=`<div class="yol">Manba fayli: ${esc(n.yol)}</div>`;
+  else if(n.tur!=="band"&&n.tur!=="hujjat")s+=`<div class="yol">Manba fayli bilim bazasida aniqlanmadi.</div>`;
+  o.innerHTML=s}
+document.getElementById("fitBtn").onclick=()=>{fit();chiz()};
+document.getElementById("png").onclick=()=>{const a=document.createElement("a");a.download="manbalar-grafi.png";a.href=cv.toDataURL("image/png");a.click()};
+document.getElementById("qidir").oninput=e=>{qidiruv=e.target.value.trim().toLowerCase();if(document.getElementById("umumiy").style.display==="block")umumiy();else chiz()};
+
+// ---- umumiy ko'rinish
+function umumiy(){
+  const agg={};DATA.hujjatlar.forEach((h,i)=>h.tugunlar.forEach(t=>{if(t.tur==="band"||t.tur==="hujjat")return;const a=agg[t.id] ||= {y:t.yorliq,tur:t.tur,d:new Map(),bad:0,yol:t.yol};a.d.set(i,t.holat||"");if(/NOTO|TOPILMADI|MOS EMAS/.test((t.holat||"").toUpperCase()))a.bad++}));
+  let r=Object.values(agg).filter(a=>!qidiruv||a.y.toLowerCase().includes(qidiruv)).sort((a,b)=>b.d.size-a.d.size||a.y.localeCompare(b.y));
+  const el=document.getElementById("umumiy");
+  el.innerHTML=`<p style="margin-top:0;color:#6b7b84">Barcha ${DATA.hujjatlar.length} hujjatda keltirilgan ${r.length} manba. Hujjat nomini bossangiz, o'sha hujjat grafi ochiladi.</p><table><tr><th>Manba</th><th>Turi</th><th>Hujjatlar soni</th><th>Qaysi hujjatlarda</th><th>Noto'g'ri iqtibos</th></tr>`+
+   r.slice(0,600).map(a=>`<tr><td><b>${esc(a.y)}</b>${a.yol?`<div class="yol">${esc(a.yol)}</div>`:""}</td><td><span class="nuq" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${T[a.tur].rang}"></span> ${esc(T[a.tur].nom)}</td><td>${a.d.size}</td><td>${[...a.d.keys()].map(i=>`<span class="chip" data-i="${i}">${esc(mahNom(DATA.hujjatlar[i].mahsulot)||paketNom(DATA.hujjatlar[i].paket))}</span>`).join("")}</td><td>${a.bad||""}</td></tr>`).join("")+`</table>`;
+  el.querySelectorAll(".chip").forEach(c=>c.onclick=()=>tanla(+c.dataset.i));
+}
+function ko(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  const g=v==="graf";["chap","markaz","ong"].forEach(id=>document.getElementById(id).style.display=g?"":"none");document.getElementById("umumiy").style.display=g?"none":"block";
+  if(g){olcham();chiz()}else umumiy()}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>ko(t.dataset.v));
+olcham();
+const birinchi=DATA.hujjatlar.findIndex(h=>/Chakana/.test(h.paket));tanla(birinchi>=0?birinchi:0);
+</script>
+</body>
+</html>

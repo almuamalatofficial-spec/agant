@@ -17,3 +17,20 @@ __pycache__/
 
 # Takror (almashtirilgan) eski matnlar — mahfiy, agentlar qidirmaydi
 arxiv/
+
+# Web ilova: bank ma'lumoti bor yoki skript qayta yasaydigan fayllar — repoga yuklanmaydi
+ilova/sayt/fayllar/
+ilova/sayt/graflar/
+ilova/sayt/md/
+ilova/sayt/data.json
+ilova/sayt/jonli.json
+ilova/sayt/agentlar.json
+ilova/sayt/islomiy-moliya-grafi.html
+ilova/ochiq/md/
+ilova/ochiq/agentlar.json
+ilova/ochiq/jonli.json
+ilova/sinov/*.png
+ilova/sinov/*.json
+ilova/holat.json
+ilova/nashrdagi_fayllar.txt
+ilova/ochiq_almashtirishlar.txt

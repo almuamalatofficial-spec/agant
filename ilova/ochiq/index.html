@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islomiy moliya hujjatlarini tekshirish — AI mutaxassislar</title>
+<meta name="claude:search" content="Islomiy moliya hujjatlarini (shartnoma, nizom, siyosat, mahsulot pasporti) ko'p bosqichli tekshiradigan 29 ta AI mutaxassis haqida ochiq ma'lumot sahifasi. Konveyer sxemasi, har bir mutaxassisning vazifasi va to'liq prompti, ular to'g'ridan-to'g'ri tayanadigan bilim manbalari (AAOIFI, qonunlar, Markaziy bank nizomlari, terminologiya) grafi, umumiy qoidalar va bosqichlar holati. Sahifa egasi promptlar, mutaxassis ma'lumotlari, manbalar va sahifa matnlarini tahrirlash rejimida o'zgartiradi, o'zgarishlar tarixi saqlanadi; boshqalar ko'radi va izoh qoldiradi. Agentlar xaritasi, prompt katalogi, multi-agent pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fayllar.css">
+</head>
+<body>
+<header class="band bosh">
+  <div class="ich">
+    <div class="sarl">
+      <h1 data-t="bosh.sarlavha" data-tnom="Bosh sarlavha">Islomiy moliya hujjatlarini tekshirish — AI mutaxassislar</h1>
+      <p data-t="bosh.matn" data-tnom="Bosh sarlavha ostidagi matn">Har bir hujjat tasnifdan yakuniy tahrirgacha ixtisoslashgan mutaxassislar zanjiridan o'tadi. Har biri faqat o'z promptida ko'rsatilgan manbalarga tayanadi.</p>
+    </div>
+    <nav class="scroll" aria-label="Bo'limlar">
+      <a href="#qanday" data-v="qanday">Qanday ishlaydi</a>
+      <a href="#mutaxassislar" data-v="mutaxassislar">Mutaxassislar</a>
+      <a href="#boglanish" data-v="boglanish">Manbalar bilan bog'lanish</a>
+      <a href="#jonli" data-v="jonli">Jonli ish holati</a>
+      <a href="#qoidalar" data-v="qoidalar">Umumiy qoidalar</a>
+      <a href="#fayllar" data-v="fayllar">Fayllar</a>
+      <a href="#tarix" data-v="tarix" class="faqat-egasi" hidden>O'zgarishlar tarixi</a>
+    </nav>
+    <div id="egasi" class="egasi" hidden>
+      <button type="button" id="t-rejim" class="t-rejim" aria-pressed="false">Tahrirlash rejimi</button>
+      <span>Siz sahifa egasisiz: matnlarni faqat siz o'zgartira olasiz.</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="v-qanday" class="band">
+    <div class="ich">
+      <div class="raqamlar" id="raqamlar"></div>
+      <h2 data-t="qanday.sarlavha" data-tnom="Qanday ishlaydi: sarlavha">Hujjat yo'li: 9 bosqich, ikki parallel to'lqin</h2>
+      <p class="lead" data-t="qanday.matn" data-tnom="Qanday ishlaydi: kirish matni">Bosqich yoki mutaxassis nomini bosing: vazifasi, kirish va chiqish fayllari, to'liq prompti va bog'langan manbalari ochiladi.</p>
+      <div class="konveyer" id="konveyer"><p>Ma'lumot yuklanmoqda…</p></div>
+      <p class="izoh" id="k-izoh" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="v-mutaxassislar" class="band" hidden>
+    <div class="ich">
+      <div class="qator">
+        <div><h2 data-t="mut.sarlavha" data-tnom="Mutaxassislar: sarlavha">Mutaxassislar</h2><p class="lead" data-t="mut.matn" data-tnom="Mutaxassislar: kirish matni">29 ta AI agent. Ism shartli obraz (real shaxs emas), ostida texnik nomi.</p></div>
+        <input type="search" id="mq" placeholder="Ism, vazifa yoki manba bo'yicha qidirish" aria-label="Mutaxassis qidirish">
+      </div>
+      <div id="mutlar"></div>
+    </div>
+  </section>
+
+  <section id="v-agent" class="band" hidden>
+    <div class="ich">
+      <p><a href="#mutaxassislar" class="orqaga">Barcha mutaxassislar</a></p>
+      <div id="agent-tahrir" class="agent-tahrir" hidden></div>
+      <article id="agent" class="mx-sahifa"></article>
+    </div>
+  </section>
+
+  <section id="v-boglanish" class="band" hidden>
+    <div class="ich">
+      <h2 data-t="bog.sarlavha" data-tnom="Manbalar bilan bog'lanish: sarlavha">Manbalar bilan bog'lanish</h2>
+      <p class="lead" data-t="bog.matn" data-tnom="Manbalar bilan bog'lanish: kirish matni">Qaysi mutaxassis qaysi bilim manbasiga to'g'ridan-to'g'ri tayanadi va kim kimning natijasini o'qiydi. Tur tugmasini bosing: faqat shu tur qoladi; yana bosing: qolganlarini qo'shing.</p>
+      <div id="graf"></div>
+    </div>
+  </section>
+
+  <section id="v-jonli" class="band" hidden>
+    <div class="ich">
+      <h2 data-t="jonli.sarlavha" data-tnom="Jonli ish holati: sarlavha">Jonli ish holati</h2>
+      <p class="lead" id="j-vaqt">Faqat bosqichlar holati ko'rsatiladi; hujjat matni, topilmalar va fayllar bu sahifada yo'q.</p>
+      <div class="j-legenda" id="j-legenda"></div>
+      <div class="j-ishlar scroll" id="j-ishlar" role="tablist" aria-label="Hujjatlar"></div>
+      <div id="j-konveyer" class="j-konveyer"></div>
+    </div>
+  </section>
+
+  <section id="v-qoidalar" class="band" hidden>
+    <div class="ich tor">
+      <h2 data-t="qoida.sarlavha" data-tnom="Umumiy qoidalar: sarlavha">Barcha mutaxassislar uchun umumiy qoidalar</h2>
+      <p class="lead" data-t="qoida.matn" data-tnom="Umumiy qoidalar: kirish matni">Har bir mutaxassis o'z promptidan tashqari shu qoidalarga amal qiladi.</p>
+      <p id="qoidalar-belgi" hidden><span class="tbelgi">tahrirlangan</span></p>
+      <div id="qoidalar-tahrir" class="agent-tahrir" hidden></div>
+      <div id="qoidalar" class="mx-md"></div>
+    </div>
+  </section>
+  <section id="v-fayllar" class="band" data-ochiq="1" hidden>
+    <div class="ich">
+      <h2>Fayllar</h2>
+      <p class="lead">Mutaxassislar fayllari va umumiy qoidalar Markdown ko'rinishida. Bankka oid nomlar «[BANK]» deb umumlashtirilgan.</p>
+      <div class="fy-joy">
+        <aside class="fy-chap" aria-label="Fayllar daraxti">
+          <input type="search" id="fy-q" placeholder="Fayl qidirish" aria-label="Fayl qidirish">
+          <div id="fy-daraxt"><p class="mx-m">Yuklanmoqda…</p></div>
+        </aside>
+        <div class="fy-ong">
+          <p id="fy-egasi-izoh" class="mx-m"></p>
+          <p id="fy-bosh-yoq" class="mx-m">Chap tomondan faylni tanlang.</p>
+          <div id="fy-bosh" hidden>
+            <div class="fy-sarl"><code id="fy-yol"></code><span id="fy-holat" class="fy-holat"></span></div>
+            <div class="fy-asb" role="group" aria-label="Ko'rinish rejimi">
+              <button type="button" data-fyr="tahrir" aria-pressed="false">Tahrir</button>
+              <button type="button" data-fyr="korinish" aria-pressed="false">Ko'rinish</button>
+              <button type="button" data-fyr="ikkala" aria-pressed="false">Yonma-yon</button>
+              <button type="button" data-fyr="farq" aria-pressed="false">Farq</button>
+              <span class="bo"></span>
+              <button type="button" class="mx-btn fy-faqat-egasi" id="fy-asl" hidden>Asl matnni qo'yish</button>
+            </div>
+            <div class="fy-ish" data-r="tahrir">
+              <textarea id="fy-matn" spellcheck="false" aria-label="Fayl matni (Markdown)"></textarea>
+              <div id="fy-korinish" aria-label="Ko'rinish"></div>
+              <div id="fy-farq" aria-live="polite"></div>
+            </div>
+            <div class="fy-tug fy-faqat-egasi">
+              <button type="button" class="mx-btn mx-btn-a" id="fy-saqla" disabled>Saqlash (Google Drive)</button>
+              <button type="button" class="mx-btn" id="fy-bekor" disabled>Bekor qilish</button>
+              <span id="fy-soni"></span>
+              <span id="fy-xabar" class="fy-xabar" aria-live="polite"></span>
+            </div>
+            <p id="fy-natija" class="fy-natija" hidden></p>
+            <div id="fy-zaxira" class="fy-zaxira" hidden><textarea readonly aria-label="Saqlanmagan matn nusxasi"></textarea><button type="button" class="mx-btn" id="fy-nusxa">Nusxa olish</button></div>
+          </div>
+          <div class="fy-tarix-q fy-faqat-egasi" hidden><h3>Oxirgi saqlashlar</h3><ul id="fy-tarix"></ul></div>
+        </div>
+      </div>
+      <div id="fy-tasdiq" class="fy-tasdiq" hidden role="dialog" aria-modal="true" aria-label="Tasdiqlash">
+        <div><p class="fy-t-matn"></p><div class="fy-t-qosh"></div><div class="fy-tug"><button type="button" class="mx-btn mx-btn-a fy-ha">Ha</button><button type="button" class="mx-btn fy-yoq">Yo'q</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-tarix" class="band" hidden>
+    <div class="ich">
+      <h2>O'zgarishlar tarixi</h2>
+      <p class="lead">Bu bo'lim faqat sahifa egasiga ko'rinadi. Har bir saqlash shu yerda yoziladi: qachon, qayerda, eski va yangi qiymat.</p>
+      <div class="t-ustun">
+        <div>
+          <h3>Tahrirlangan joylar</h3>
+          <ul class="t-joylar" id="tarix-joylar"></ul>
+          <h3>Tahrirlarni loyihaga ko'chirish</h3>
+          <p class="mx-m">JSON faylni yuklab oling va loyihada <code>python3 ilova/tahrirlarni_qolla.py fayl.json</code> bilan farqni ko'ring (<code>--yoz</code> bilan agent fayllariga yoziladi).</p>
+          <button type="button" class="mx-btn" id="t-yuklab2">Tahrirlarni yuklab olish (JSON)</button>
+          <div id="eksport-matn" class="eksport" hidden><textarea rows="8" readonly aria-label="Tahrirlar JSON"></textarea><button type="button" class="mx-btn" id="eksport-nusxa">Nusxa olish</button></div>
+          <h3>Eslatmalarim</h3>
+          <form id="eslatma-forma" class="eslatma-forma">
+            <input id="eslatma-joy" placeholder="Qayer haqida (ixtiyoriy)" aria-label="Eslatma joyi">
+            <textarea id="eslatma-matn" rows="3" placeholder="Eslatma matni" aria-label="Eslatma matni"></textarea>
+            <button type="submit" class="mx-btn">Eslatma qo'shish</button>
+          </form>
+          <ul class="t-eslatmalar" id="eslatmalar"></ul>
+        </div>
+        <div><h3>Saqlashlar</h3><div id="tarix-ich"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="t-panel" class="t-panel" hidden role="region" aria-label="Tahrirlash paneli">
+  <div class="ich">
+    <span id="t-soni">Saqlanmagan o'zgarish yo'q</span>
+    <span id="t-xabar" class="t-xabar" aria-live="polite"></span>
+    <div class="t-btn">
+      <button type="button" class="mx-btn mx-btn-a" id="t-saqla" disabled>Saqlash</button>
+      <button type="button" class="mx-btn" id="t-bekor" disabled>Bekor qilish</button>
+      <a class="mx-btn" href="#tarix">Tarix</a>
+      <button type="button" class="mx-btn" id="t-yuklab"><span class="t-uzun">Yuklab olish&nbsp;</span>JSON</button>
+    </div>
+  </div>
+</div>
+<div id="t-tasdiq" class="t-tasdiq" hidden role="dialog" aria-modal="true" aria-label="Tasdiqlash">
+  <div><p></p><div class="t-btn"><button type="button" class="mx-btn mx-btn-a" id="t-ha">Ha</button><button type="button" class="mx-btn" id="t-yoq">Yo'q</button></div></div>
+</div>
+
+<footer class="band">
+  <div class="ich">
+    <p data-t="pastki.matn" data-tnom="Pastki eslatma">AI xulosasi maslahat xarakterida. Yakuniy fatvo — Islomiy moliya kengashi (IMK), yakuniy huquqiy xulosa — litsenziyali yurist tomonidan beriladi. Bankka oid nom va hujjatlar bu sahifada «[BANK]» deb umumlashtirilgan.</p>
+    <p id="yangilangan"></p>
+    <div id="izoh-umumiy" class="izoh-umumiy"><p>Sahifa matnini faqat uning egasi o'zgartiradi. Fikringiz bo'lsa, izoh qoldiring.</p></div>
+  </div>
+</footer>
+
+<script src="mutaxassis.js"></script>
+<script src="tahrir.js"></script>
+<script src="fayllar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islomiy moliya hujjatlari — tekshiruv paneli</title>
+<meta name="claude:search" content="Islomiy moliya hujjatlarini ko'p bosqichli tekshirish paneli: jonli ish konveyeri (qaysi mutaxassis qaysi hujjatda ishlayapti), mutaxassislar zanjiri va har bir bosqich holati, har bir mutaxassisning to'liq prompti va u tayangan bilim manbalari grafi, banklar bo'yicha tekshiruvlar arxivi, hujjat bandlari va ular tayangan qonun, nizom va AAOIFI standartlari grafi. Yakuniy Word, Excel va BPMN fayllarini yuklab olish, yangi hujjatni tekshiruv navbatiga yuborish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fayllar.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="bosh">
+    <div>
+      <h1>Islomiy moliya hujjatlari — tekshiruv paneli</h1>
+      <p id="yangilangan">Ma'lumot yuklanmoqda…</p>
+    </div>
+    <nav>
+      <a href="#jonli" data-v="jonli">Jonli ish</a>
+      <a href="#arxiv" data-v="arxiv">Tekshiruvlar arxivi</a>
+      <a href="#mutaxassislar" data-v="mutaxassislar">Mutaxassislar</a>
+      <a href="#boglanish" data-v="boglanish">Manbalar bilan bog'lanish</a>
+      <a href="#yuborish" data-v="yuborish">Hujjat yuborish</a>
+      <a href="#ishlar" data-v="ishlar">Navbat va ishlar</a>
+      <a href="#fayllar" data-v="fayllar">Fayllar</a>
+      <a href="islomiy-moliya-grafi.html" class="graf">Manbalar grafi (alohida fayl)</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="v-jonli">
+    <div class="jl-bosh">
+      <div>
+        <h2>Jonli ish</h2>
+        <p class="m" id="jl-vaqt">Holat yuklanmoqda…</p>
+      </div>
+      <div class="jl-legenda" id="jl-legenda"></div>
+    </div>
+    <div class="jl-ishlar" id="jl-ishlar" role="tablist" aria-label="Hujjatlar"></div>
+    <div class="panel jl-lenta">
+      <h3>Hozir ishlayapti</h3>
+      <div id="jl-lenta"><p class="m">Hozir faol bosqich yo'q.</p></div>
+    </div>
+    <div class="jl-joy">
+      <div class="panel jl-konveyer" id="jl-konveyer"></div>
+      <aside class="panel jl-tafsil" id="jl-tafsil" aria-live="polite"><p class="m">Bosqich kartochkasini bosing: natija, topilmalar soni va asosiy topilmalar shu yerda chiqadi.</p></aside>
+    </div>
+  </section>
+
+  <section id="v-arxiv" class="joy" hidden>
+    <aside class="panel">
+      <input id="aq" type="search" placeholder="Hujjat yoki paket qidirish" aria-label="Qidirish">
+      <div id="daraxt">Yuklanmoqda…</div>
+    </aside>
+    <div id="hujjat" class="panel">
+      <h2>Tekshiruvlar arxivi</h2>
+      <p class="m">Chap tomondan bank, paket va hujjatni tanlang. Hujjat sahifasida bosqichlar holati, manbalar grafi va yakuniy fayllar chiqadi.</p>
+      <div id="umumstat" class="stat"></div>
+    </div>
+  </section>
+
+  <section id="v-mutaxassislar" hidden>
+    <div class="panel">
+      <h2>Mutaxassislar zanjiri</h2>
+      <p class="m">Har bir hujjat 0-bosqichdan 11-bosqichgacha kerakli mutaxassislardan birma-bir o'tadi. Ism shartli obraz, qavs ichida texnik nom. Kartochkani bosing: to'liq prompt, kirish va chiqish fayllari, bog'langan manbalar.</p>
+      <label for="ish-tanla">Holatni ko'rsatish</label>
+      <select id="ish-tanla"><option value="">Holatsiz (faqat tavsif)</option></select>
+      <div class="legenda" id="legenda2"></div>
+      <div id="mutlar"></div>
+    </div>
+  </section>
+
+  <section id="v-agent" hidden>
+    <p style="margin:0 0 10px"><a href="#mutaxassislar">Barcha mutaxassislar</a></p>
+    <article id="agent-sahifa" class="panel mx-sahifa"><p class="m">Yuklanmoqda…</p></article>
+  </section>
+
+  <section id="v-boglanish" hidden>
+    <div class="panel">
+      <h2>Manbalar bilan bog'lanish</h2>
+      <p class="m">Qaysi mutaxassis qaysi bilim manbasiga to'g'ridan-to'g'ri tayanadi (promptdagi bilim/ va korxonalar/[BANK]/ yo'llari) va kim kimning natijasini o'qiydi. Tur tugmasini bosing: faqat shu tur qoladi; yana bosing: qolganlari qo'shiladi.</p>
+      <div id="graf2"><p class="m">Yuklanmoqda…</p></div>
+    </div>
+  </section>
+
+  <section id="v-yuborish" hidden>
+    <div class="yuborish">
+      <div class="panel">
+        <h2>Hujjatni tekshiruvga yuborish</h2>
+        <p class="m">Fayl navbatga yoziladi. Tekshiruv ishga tushgach, holati «Navbat va ishlar» bo'limida ko'rinadi.</p>
+        <div class="tashlash" id="tashlash" tabindex="0" role="button" aria-label="Fayl tanlash">
+          <div><strong>Faylni shu yerga tashlang</strong><span class="m">yoki bosib tanlang: .docx, .pdf, .md (15 MB gacha)</span><div id="tanlangan" style="margin-top:10px;font-weight:600"></div></div>
+        </div>
+        <input type="file" id="fayl" accept=".docx,.doc,.pdf,.md" hidden>
+        <label for="bank">Bank</label>
+        <select id="bank"></select>
+        <label for="izoh">Izoh (ixtiyoriy)</label>
+        <textarea id="izoh" rows="3" placeholder="Masalan: paketning ikkinchi hujjati, Metodika bilan birga ko'rilsin"></textarea>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="tugma" id="yubor" disabled>Navbatga qo'shish</button>
+          <span id="yholat" class="m"></span>
+        </div>
+        <div class="progress" id="prog" hidden><div></div></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Qanday ishlaydi</h3>
+        <ol style="padding-left:20px;margin:0">
+          <li>Fayl va bankni tanlab, navbatga qo'shasiz.</li>
+          <li>Tekshiruv sessiyasi navbatdagi hujjatni oladi va mutaxassislarni ishga tushiradi.</li>
+          <li>Har bir bosqich holati shu sahifada yangilanib boradi.</li>
+          <li>Natija fayllari tayyor bo'lgach, ish kartochkasida yuklab olish tugmalari chiqadi.</li>
+        </ol>
+        <p id="db-ogoh" class="ogoh" style="margin-top:14px" hidden>Navbatga yozish imkoniyati faqat claude.ai dagi sahifada, tizimga kirgan holda ishlaydi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-fayllar" data-ochiq="0" data-ota="1wMiWFOGrCx7iwQBy8GynMn5QYWU4dPZ2" hidden>
+    <h2>Fayllar</h2>
+    <p class="m">Agent fayllari, qoidalar, bilim bazasining qo'lda yozilgan fayllari, bank qarorlari va hisobotlar. Tahrir Google Drive'dagi «Sayt_tahrirlari» papkasiga yangi nusxa bo'lib saqlanadi; loyiha fayli <code>ilova/tahrirlarni_qolla.py</code> bilan yangilanadi.</p>
+      <div class="fy-joy">
+        <aside class="fy-chap" aria-label="Fayllar daraxti">
+          <input type="search" id="fy-q" placeholder="Fayl qidirish" aria-label="Fayl qidirish">
+          <div id="fy-daraxt"><p class="mx-m">Yuklanmoqda…</p></div>
+        </aside>
+        <div class="fy-ong">
+          <p id="fy-egasi-izoh" class="mx-m"></p>
+          <p id="fy-bosh-yoq" class="mx-m">Chap tomondan faylni tanlang.</p>
+          <div id="fy-bosh" hidden>
+            <div class="fy-sarl"><code id="fy-yol"></code><span id="fy-holat" class="fy-holat"></span></div>
+            <div class="fy-asb" role="group" aria-label="Ko'rinish rejimi">
+              <button type="button" data-fyr="tahrir" aria-pressed="false">Tahrir</button>
+              <button type="button" data-fyr="korinish" aria-pressed="false">Ko'rinish</button>
+              <button type="button" data-fyr="ikkala" aria-pressed="false">Yonma-yon</button>
+              <button type="button" data-fyr="farq" aria-pressed="false">Farq</button>
+              <span class="bo"></span>
+              <button type="button" class="mx-btn fy-faqat-egasi" id="fy-asl" hidden>Asl matnni qo'yish</button>
+            </div>
+            <div class="fy-ish" data-r="tahrir">
+              <textarea id="fy-matn" spellcheck="false" aria-label="Fayl matni (Markdown)"></textarea>
+              <div id="fy-korinish" aria-label="Ko'rinish"></div>
+              <div id="fy-farq" aria-live="polite"></div>
+            </div>
+            <div class="fy-tug fy-faqat-egasi">
+              <button type="button" class="mx-btn mx-btn-a" id="fy-saqla" disabled>Saqlash (Google Drive)</button>
+              <button type="button" class="mx-btn" id="fy-bekor" disabled>Bekor qilish</button>
+              <span id="fy-soni"></span>
+              <span id="fy-xabar" class="fy-xabar" aria-live="polite"></span>
+            </div>
+            <p id="fy-natija" class="fy-natija" hidden></p>
+            <div id="fy-zaxira" class="fy-zaxira" hidden><textarea readonly aria-label="Saqlanmagan matn nusxasi"></textarea><button type="button" class="mx-btn" id="fy-nusxa">Nusxa olish</button></div>
+          </div>
+          <div class="fy-tarix-q fy-faqat-egasi" hidden><h3>Oxirgi saqlashlar</h3><ul id="fy-tarix"></ul></div>
+        </div>
+      </div>
+      <div id="fy-tasdiq" class="fy-tasdiq" hidden role="dialog" aria-modal="true" aria-label="Tasdiqlash">
+        <div><p class="fy-t-matn"></p><div class="fy-t-qosh"></div><div class="fy-tug"><button type="button" class="mx-btn mx-btn-a fy-ha">Ha</button><button type="button" class="mx-btn fy-yoq">Yo'q</button></div></div>
+      </div>
+  </section>
+
+  <section id="v-ishlar" hidden>
+    <div class="panel">
+      <h2>Navbat va ishlar</h2>
+      <p class="m" id="ish-izoh">Ma'lumotlar bazasiga ulanmoqda…</p>
+      <h3>Tekshiruv ishlari</h3>
+      <div id="ishlar-r"><p class="m">Hozircha ish yo'q.</p></div>
+      <h3>Navbat</h3>
+      <div id="navbat-r"><p class="m">Navbat bo'sh.</p></div>
+    </div>
+  </section>
+</main>
+
+<script src="graf.js"></script>
+<script src="mutaxassis.js"></script>
+<script src="jonli.js"></script>
+<script>window.FAYLLAR_KORINISH = s => String(s).replace(/Shariat/g, "Islomiy").replace(/shariat/g, "islomiy");</script>
+<script src="fayllar.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#bank,#izoh').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
