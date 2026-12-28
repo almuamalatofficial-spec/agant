@@ -7,6 +7,7 @@
                    "savollar": [{"id": "S1", "bosqich": "03 Shariat", "band": "10.6",
                                  "savol": "...", "kontekst": "...", "variantlar": ["A ...", "B ..."],
                                  "tavsiya": "...", "kimga": "IMK|Yurist|Muallif"}]}
+   "tavsiya" ni 10.1-bosqichda scripts/tavsiya_asoslash.py birlashtir to'ldiradi (asosi bilan, U53).
 
 2) To'ldirilgan savollar faylidan javoblarni o'qish:
    python3 scripts/word_vositalari.py javoblar Savollar_javoblar.docx javoblar.json

@@ -32,6 +32,7 @@ Bu qoidalar barcha hujjatlarga avtomatik qo'llanadi, qayta aytmasangiz ham bo'la
 16. Hujjat faqat o'z bankining hujjatlari va reestri bilan tekshiriladi.
 17. Qonun bilan shariat ziddiyati yashirilmaydi: sariq bilan belgilanadi va IMK hamda yurist qaroriga qoldiriladi.
 18. Javobi bazada bor savol berilmaydi. Siz bergan javob qaror sifatida yoziladi va qayta so'ralmaydi.
+18a. Savollardagi tavsiya: IMK savollariga — fatvolar va xalqaro islomiy banklar tajribasi asosida; bank qarori kerak savollarga — faqat bankning ichki hujjatlari asosida; yurist savollariga — O'zbekiston qonunchiligi va bankning ichki hujjatlari asosida. Har tavsiyada asos ko'rsatiladi.
 19. Boshqa hujjatning mavzusi bu hujjatga yozilmaydi: "ko'chirish" navbatiga tushadi, bu hujjatda faqat havola qoladi.
 20. Natija: tahrirlangan (Track Changes), toza va o'zgarishlar jadvali. Asl tuzilma va fayl nomlari o'zgarmaydi.
 

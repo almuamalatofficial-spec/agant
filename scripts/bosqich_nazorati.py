@@ -50,6 +50,7 @@ NATIJA = {
     "9.5": ["09_5_iqtiboslar.md", "09_5_iqtibos*.md"],
     "9.7": ["09_7_orinlilik.md"],
     "10": ["10_savollar.json"],
+    "10.1": ["10_1_tavsiyalar.json"],  # U53: savollarga tavsiya (IMK/Yurist/Bank) — 10 KERAK bo'lsa majburiy
     "10.5": ["10_5_kengash_xulosasi.md"],
     "11": ["11_tahrirlar.json"],
     "11.5": ["11b_til_nazorati.md"],
@@ -83,6 +84,8 @@ def kerakli(tasnif: Path):
             b = b or AGENT_BOSQICH[agent.strip("` *")]
         if b:
             out[b] = (agent or "").strip("` *")
+    if "10" in out:  # U53: savollar bo'lsa, tavsiyalar ham majburiy
+        out.setdefault("10.1", "xalqaro-ekspert / huquqiy-tekshiruvchi / ichki-normativ-tekshiruvchi")
     return list(out.items())
 
 

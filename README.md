@@ -27,7 +27,10 @@ I QISM  /orkestrator [hujjat]
  9   aaoifi-nazoratchi ....... standartlar bandma-band + VETO
  9.5 iqtibos-tekshiruvchi
  —   orkestrator: ziddiyatlar (ustunlik qoidalari)
-10   savol-yiguvchi .......... Savollar.docx
+10   savol-yiguvchi .......... savollar (kimga: IMK / Yurist / Bank)
+10.1 savollarga tavsiya ...... IMK — xalqaro-ekspert (fatvolar, xalqaro banklar tajribasi);
+                               Yurist — huquqiy (qonun + bank hujjatlari); Bank — ichki-normativ
+                               (faqat bank hujjatlari) → Savollar.docx
 10.5 kengash-xulosachi ....... IMK uchun 1–2 betlik xulosa
  ⛔ NN-2  IMK a'zosi, yurist, muallif savollarga javob yozadi
 II QISM  /javoblarni-kirit

@@ -57,7 +57,9 @@ kirish = [
      if (Path(json_yol).parent / "09_aaoifi_nazorat.md").exists() else
      ("«Manba» ustunida qizg‘ish rangdagi kataklar AAOIFI standartiga tayangan savollar. AAOIFI bo‘yicha alohida tekshiruv hali o‘tkazilmagan: "
       "bu savollarga hozir javob berish mumkin, lekin javob keyin AAOIFI matni bilan solishtiriladi."), False),
-    ("Tavsiya ustunidagi taklif maslahat xarakterida. Shariat masalasida yakuniy qarorni Bank IMK, huquqiy masalada yurist beradi.", False),
+    ("Tavsiya ustunidagi taklif maslahat xarakterida va asosi bilan berilgan: IMK savollariga xalqaro amaliyot va fatvolar asosida, "
+     "yurist savollariga qonunchilik va bank hujjatlari asosida, bank savollariga bank hujjatlari asosida. "
+     "Shariat masalasida yakuniy qarorni Bank IMK, huquqiy masalada yurist beradi.", False),
 ]
 el = oldingi
 for txt, b in kirish:

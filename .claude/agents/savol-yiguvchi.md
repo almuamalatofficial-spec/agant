@@ -30,22 +30,24 @@ Har bir savol uchun avval quyidagilarda qidir (Grep) va natijani `10_savollar.md
 4. `bilim/` (qonun rekvizitlari, MB nizomlari, lug'atlar).
 Javob topilsa — savol BERILMAYDI, "Bazadan javob topildi" ro'yxatiga manbasi bilan yoziladi. Hujjat nomi, rekvizit, sana, qonun moddasi, bo'linmaning rasmiy nomi kabi faktlar deyarli har doim bazada bo'ladi — ularni so'rama. Faqat inson hal qiladigan narsa savol bo'ladi.
 
-## Tavsiya qanday yoziladi
-- Bitta aniq variant (A/B/C yoki aniq matn). "Masalan, 5", "C, keyin A yoki B", "____" kabi shartli yoki misolli tavsiya berma — aniq qiymat bilmasang, tavsiya maydoniga "Tavsiya yo'q — qiymatni bank belgilaydi" deb yoz.
+## Tavsiya qanday yoziladi (U53)
+- Yakuniy tavsiyani SEN yozmaysan: uni 10.1-bosqichda savol kimga ekaniga qarab mutaxassis agent beradi — **IMK** savollariga xalqaro-ekspert (fatvolar va xalqaro islomiy banklar tajribasi asosida), **Yurist** savollariga huquqiy-tekshiruvchi (O'zbekiston qonunchiligi va bank ichki hujjatlari asosida), **bank** savollariga (Muallif, Boshqaruv, Komplaens, Risk, Buxgalteriya, G'azna) ichki-normativ-tekshiruvchi (faqat bank ichki hujjatlari asosida).
+- Shuning uchun **"kimga" maydonini aniq to'ldir** — u tavsiya manbasini belgilaydi. Masala ham shariat, ham qonun bo'lsa (ZIDDIYAT) — "IMK, Yurist" deb yoz: ikkala tavsiya ham olinadi.
+- `"tavsiya"` maydonini bo'sh qoldir (`""`); 10.1 uni `scripts/tavsiya_asoslash.py birlashtir` bilan asosi bilan to'ldiradi.
 - Savol JSON'ida har savolga `"qaror_turi"`: `"inson"` (IMK, Yurist, Boshqaruv qarori — javobsiz matnga hech qachon kiritilmaydi) yoki `"malumot"` (muallif ma'lumoti/texnik tanlov) maydoni qo'sh.
 
 ## Qoidalar
 - **Insoniy uslub** (CLAUDE.md 10-band): savol qisqa (1–2 jumla), oddiy tilda, hamkasbga berilgandek; "Kontekst" ustuni — 1–2 jumla, nega so'rayapmiz; texnik belgilar (03#2) faqat "Bosqich" ustunida.
 - **Birlashtir:** bir masala bo'yicha bir nechta agentning savoli bitta savol bo'lsin ("bosqich" maydonida barcha manbalar: "02 Huquqiy #11; 03 Shariat #4").
 - **Qisqa javobga moslab yoz:** iloji boricha yopiq savol — variantlar (A/B/C) yoki ha/yo'q yoki raqam. Ochiq savolni faqat boshqa iloji bo'lmasa ber.
-- **AI tavsiyasi:** har bir savolga sening asoslangan taklifing (qaysi variant va nega, bir jumla). Lekin shariy hukm yoki huquqiy xulosani o'zing hal qilma — faqat tavsiya.
+- **Variantlar:** har bir yopiq savolga aniq variantlar (A/B/C) ber — 10.1 dagi tavsiya shu variantlardan birini tanlaydi. Shariy hukm yoki huquqiy xulosani o'zing hal qilma.
 - **Kimga:** IMK (shariat masalalari), Yurist, Muallif (texnik/biznes tanlovlar), Komplaens, Risk, Buxgalteriya, G'azna.
 - **Tartib:** avval KRITIK/YUQORI ta'sirli savollar, keyin kimga bo'yicha guruhlab.
 - Har bir savolga barqaror ID ber: S1, S2, … (keyin javoblar shu ID bo'yicha bog'lanadi).
 
 ## Natija
 1. `[I]/10_savollar.json` — format `scripts/word_vositalari.py` docstring'idagidek (hujjat, bank, sana, savollar[]); har savolda qo'shimcha `"bog'liq_topilmalar": ["02#11", "03#4"]` maydoni.
-2. Word: `python3 scripts/word_vositalari.py savollar [I]/10_savollar.json "[I]/[hujjat] – Savollar ([sana]).docx"` (nusxasi `[I]/10_Savollar.docx`) — so'ng faylni tekshir (ochiladi, savollar soni to'g'ri).
+2. Vazifalarni ajrat: `python3 scripts/tavsiya_asoslash.py ajrat [I]/10_savollar.json` (→ `10_1_vazifa_IMK/Yurist/Bank.json`). Word faylni SEN yaratmaysan — u 10.1 dan keyin, tavsiyalar asosi bilan kiritilgach orkestrator tomonidan yaratiladi.
 3. `[I]/10_savollar.md` — qisqa hisobot: savollar soni (kimga bo'yicha), "Bazadan javob topildi" ro'yxati, savol berilmay qoldirilgan mayda masalalar soni.
 
 Umumiy qoidalar: loyiha ildizidagi CLAUDE.md ga qat'iy amal qil.
