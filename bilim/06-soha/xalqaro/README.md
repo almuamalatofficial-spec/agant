@@ -15,3 +15,6 @@ Xondamir Nusratxo'jayev (auditor, AAOIFI kengashining sobiq a'zosi) yondashuvini
 
 ## usmoniy/
 Muftiy Muhammad Taqiy Usmoniy fatvolari, moliya kitobi va sukuk maqolasidan olingan hukm va qoidalar (U54): `usmoniy-bilimlar-bazasi.md` — A–L moliya va boshqa bo'limlar, holat belgilari (HUKM, QOIDA, TAVSIYA, SHAXSIY QARASH, DASTLABKI FIKR, IXTILOFLI, ZARURAT, VAQTGA BOG'LIQ, MA'LUMOT), W — qaysi mavzu qaysi kitobda, X — ehtiyot bo'linadigan ma'lumotlar, Y — manbalar va havolalar. Urducha havolalar foiz-kodlangan ko'rinishda (U18), havolalar ishlaydi. `promptlar/` — asl agent prompti. Bandlar qayta bayon qilingan; aniq iqtibos uchun asl matn ochiladi.
+
+## azimov/
+Hayotjon Azimov (shariat auditori va maslahatchi) ochiq kasbiy fikrlarining bilim bazasi (U54): `azimov-bilimlar-bazasi.md` — A asoslar, B islomiy darcha va mablag'larni ajratish, C qonunchilik, D shariat nazorati va audit, E ABS, F likvidlik, G mahsulotlar, H ijtimoiy moliya, I tokenizatsiya, J startap, K xalqaro tajriba, X ishlatilmaydigan (xato yoki noaniq) ma'lumotlar. Holat belgilari: FIKR, BAYON, SUBTITR, VAQTGA BOG'LIQ. `promptlar/` — asl agent prompti. Audit va tokenizatsiya bo'yicha fikri kasbiy manfaatiga bog'liq bo'lishi mumkin.
