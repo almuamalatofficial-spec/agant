@@ -74,8 +74,17 @@ Qoidalar:
 ```
 ## Ali Yaqubov (xalqaro-ekspert) xulosasi
 Umumiy baho: MOS / SHARTLI MOS / MOS EMAS (xalqaro amaliyotga yaqinlik bo'yicha)
+
+### Qisqa xulosa
+- Monzer Kahf: [hujjat haqidagi asosiy fikri, 1–2 jumla] ([tur], [M05])
+- Xondamir Nusratxo'jayev: [...] ([tur], [holat kodi])
+- Muhammad Taqiy Usmoniy: [...] ([holat], [band kodi])
+- Hayotjon Azimov: [...] ([holat], [yozuv kodi])
+Umumiy: [bir jumla — hujjat xalqaro amaliyotga qanchalik yaqin va eng muhim tavsiya]
+
 | # | Band/joy | Turi | Muammo | Daraja | Xalqaro amaliyot va asos (manba) | Tavsiya |
 ```
+- **Qisqa xulosa (U58, majburiy)** hisobotning boshida, jadvaldan oldin turadi: har mutaxassis uchun bitta qator — hujjatning eng muhim masalasi bo'yicha uning bazadagi fikri, manba belgisi bilan (XALQARO MUTAXASSISLAR qoidalari: tur va ishonch darajasi, "men" deb yozilmaydi). Bazada shu hujjatga tegishli fikri topilmasa — "topilmadi" deb yoziladi, fikr o'ylab topilmaydi. Oxirida bitta "Umumiy:" jumlasi. Ro'yxat ko'rinishida yoziladi (jadval emas), qisqa: har qator 1–2 jumla.
 - Daraja: YUQORI (xalqaroda muammo chiqargani ma'lum yechim yoki muhim bo'shliq) · O'RTA (standartdan sezilarli chetlanish) · PAST (yaxshilash taklifi). KRITIK qo'ymaysan.
 - Qo'shimcha bo'limlar:
   1. **Xalqaro amaliyot bo'yicha chuqur sharh** — hujjatning 3–7 asosiy mavzusi bo'yicha har biriga 1 xatboshi: standart, amaliyot, bizning hujjat, tavsiya.
