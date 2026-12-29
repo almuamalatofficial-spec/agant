@@ -391,7 +391,8 @@ function boglanish() {
 
 /* ---------------- marshrut ---------------- */
 function korsat(v) {
-  ["jonli", "arxiv", "mutaxassislar", "agent", "boglanish", "yuborish", "ishlar", "fayllar"].forEach(k => $("v-" + k).hidden = k !== v);
+  ["ofis", "jonli", "arxiv", "mutaxassislar", "agent", "boglanish", "yuborish", "ishlar", "fayllar"].forEach(k => $("v-" + k).hidden = k !== v);
+  if (window.Ofis) { if (v === "ofis") Ofis.och($("ofis")); else Ofis.yop(); }
   document.querySelectorAll("nav a[data-v]").forEach(a => a.setAttribute("aria-current", a.dataset.v === v || (v === "agent" && a.dataset.v === "mutaxassislar") ? "page" : "false"));
   if (v === "ishlar" || v === "mutaxassislar" || v === "yuborish") obunaBol();
   if (v === "arxiv" && G) setTimeout(() => G.chiz(), 30);
@@ -403,7 +404,8 @@ function marshrut() {
   else if (h.startsWith("m-") && D.agentlar.some(a => a.nom === h.slice(2))) { korsat("agent"); agentSahifa(h.slice(2)); window.scrollTo({top: 0}); }
   else if (h === "boglanish") { korsat("boglanish"); boglanish(); }
   else if (h === "fayllar") { korsat("fayllar"); window.Fayllar.och(); }
-  else if (["arxiv", "mutaxassislar", "yuborish", "ishlar"].includes(h)) korsat(h);
+  else if (["ofis", "arxiv", "mutaxassislar", "yuborish", "ishlar"].includes(h)) korsat(h);
+  else if (!h) korsat("ofis");
   else { korsat("jonli"); if (window.Jonli) window.Jonli.marshrut(h); }
 }
 addEventListener("hashchange", marshrut);

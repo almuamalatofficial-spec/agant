@@ -13,7 +13,8 @@ S = Path(__file__).resolve().parent / ("ochiq" if "--ochiq" in sys.argv else "sa
 JH = sorted((S / "jonli_hujjat").glob("*.json")) if (S / "jonli_hujjat").is_dir() else []  # har ish matni
 if "--ochiq" in sys.argv and "--jonli" not in sys.argv:
     yol = [S / n for n in ("index.html", "app.js", "mutaxassis.js", "tahrir.js", "fayllar.js", "style.css", "fayllar.css",
-                         "jonli_hujjat.js", "jonli_hujjat.css", "agentlar.json", "jonli.json", "tahrirlar.json")]
+                         "jonli_hujjat.js", "jonli_hujjat.css", "agentlar.json", "jonli.json", "tahrirlar.json",
+                         "ofis.js", "ofis.css", "vendor/three.min.js")]
     yol += sorted((S / "md").glob("*")) if (S / "md").is_dir() else []
     yol += JH
 elif "--jonli" in sys.argv:

@@ -96,9 +96,10 @@ $("j-ishlar").addEventListener("click", e => { const b = e.target.closest(".j-is
 $("j-konveyer").addEventListener("click", e => { const b = e.target.closest("[data-agent]"); if (b) location.hash = "m-" + b.dataset.agent; });
 
 /* ---------------- marshrut ---------------- */
-const BOLIMLAR = ["qanday", "mutaxassislar", "agent", "boglanish", "jonli", "qoidalar", "tarix", "fayllar"];
+const BOLIMLAR = ["ofis", "qanday", "mutaxassislar", "agent", "boglanish", "jonli", "qoidalar", "tarix", "fayllar"];
 function korsat(v) {
   BOLIMLAR.forEach(k => $("v-" + k).hidden = k !== v);
+  if (window.Ofis) { if (v === "ofis") Ofis.och($("ofis")); else Ofis.yop(); }
   document.querySelectorAll("nav a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v || (v === "agent" && a.dataset.v === "mutaxassislar") ? "page" : "false"));
 }
 function marshrut(jim) {
@@ -106,7 +107,7 @@ function marshrut(jim) {
   const h = location.hash.slice(1);
   document.title = "Islomiy moliya hujjatlarini tekshirish — AI mutaxassislar";
   if (h.startsWith("m-") && agent(h.slice(2))) { korsat("agent"); agentOch(h.slice(2)); if (!jim) window.scrollTo({top: 0}); return; }
-  const v = BOLIMLAR.includes(h) && h !== "agent" && (h !== "tarix" || T.egasimi()) ? h : "qanday";
+  const v = BOLIMLAR.includes(h) && h !== "agent" && (h !== "tarix" || T.egasimi()) ? h : "ofis";
   korsat(v);
   if (v === "boglanish") { if (!G) G = Mutaxassis.graf($("graf"), D, {ochish: n => location.hash = "m-" + n}); else G.chiz(); }
   if (v === "jonli") jonli();

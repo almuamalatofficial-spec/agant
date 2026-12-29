@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="fayllar.css">
 <link rel="stylesheet" href="jonli_hujjat.css">
+<link rel="stylesheet" href="ofis.css">
 </head>
 <body>
 <header class="band bosh">
@@ -19,6 +20,7 @@
       <p data-t="bosh.matn" data-tnom="Bosh sarlavha ostidagi matn">Har bir hujjat tasnifdan yakuniy tahrirgacha ixtisoslashgan mutaxassislar zanjiridan o'tadi. Har biri faqat o'z promptida ko'rsatilgan manbalarga tayanadi.</p>
     </div>
     <nav class="scroll" aria-label="Bo'limlar">
+      <a href="#ofis" data-v="ofis">Ofis (3D)</a>
       <a href="#qanday" data-v="qanday">Qanday ishlaydi</a>
       <a href="#mutaxassislar" data-v="mutaxassislar">Mutaxassislar</a>
       <a href="#boglanish" data-v="boglanish">Manbalar bilan bog'lanish</a>
@@ -35,7 +37,11 @@
 </header>
 
 <main>
-  <section id="v-qanday" class="band">
+  <section id="v-ofis" class="band" hidden>
+    <h2>AI mutaxassislar ofisi</h2>
+    <div class="of" id="ofis"></div>
+  </section>
+  <section id="v-qanday" class="band" hidden>
     <div class="ich">
       <div class="raqamlar" id="raqamlar"></div>
       <h2 data-t="qanday.sarlavha" data-tnom="Qanday ishlaydi: sarlavha">Hujjat yo'li: 9 bosqich, ikki parallel to'lqin</h2>
@@ -186,6 +192,8 @@
   </div>
 </footer>
 
+<script src="vendor/three.min.js"></script>
+<script src="ofis.js"></script>
 <script src="mutaxassis.js"></script>
 <script src="tahrir.js"></script>
 <script src="fayllar.js"></script>
