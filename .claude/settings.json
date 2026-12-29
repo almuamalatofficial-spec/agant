@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Bash(cat *.env*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f*)",
+      "Bash(rm -rf *)",
+      "Bash(git add -f *)",
+      "Bash(git add --force *)",
+      "mcp__Google_Drive__trash_file"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/sintaksis.py\"",
+            "timeout": 30,
+            "statusMessage": "Sintaksis tekshirilmoqda"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/maxfiylik.sh\"",
+            "timeout": 60,
+            "statusMessage": "Ochiq sahifa maxfiyligi tekshirilmoqda"
+          }
+        ]
+      }
+    ]
+  }
+}

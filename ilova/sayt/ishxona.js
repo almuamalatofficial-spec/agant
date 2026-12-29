@@ -22,7 +22,6 @@ const BOSQ = {oqish: "bandni o'qiyapti", manba: "manbani tekshiryapti", yozish: 
 const DAV = {oqish: 1.3, manba: 1.8, yozish: 2.6, tanaffus: 0.6};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const tekis = p => Array.isArray(p) ? p.map(tekis).filter(Boolean).join(" · ") : String(p ?? "");
-const alias = n => String(n || "").replace(/^shariat-/, "islomiy-moliya-");
 const norm = s => String(s).replace(/[‘’ʻʼ`´]/g, "'").replace(/[«»“”„]/g, '"').replace(/\s+/g, " ").trim();
 const kamHarakat = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -36,11 +35,11 @@ function yukla() {
   return tayyor || (tayyor = Promise.all([fetch("agentlar.json").then(r => r.json()), fetch("jonli.json", {cache: "no-store"}).then(r => r.json())])
     .then(([a, j]) => {
       AGL = a.agentlar; KONV = a.konveyer || [];
-      AGL.forEach((x, i) => { x._rang = RANGLAR[i % RANGLAR.length]; AG[x.nom] = x; AG[alias(x.nom)] = x; });
+      AGL.forEach((x, i) => { x._rang = RANGLAR[i % RANGLAR.length]; AG[x.nom] = x; });
       ISH = (j.ishlar || []).filter(i => i.matn !== null);
     }));
 }
-const agentOl = n => AG[n] || AG[alias(n)];
+const agentOl = n => AG[n];
 const bosh = a => (a.ism || a.nom).split(/\s+/).map(s => s[0]).join("").slice(0, 2).toUpperCase();
 const ism1 = a => (a.ism || a.nom).split(/\s+/)[0];
 function javonlar(manba) {
