@@ -19,5 +19,8 @@ Muftiy Muhammad Taqiy Usmoniy fatvolari, moliya kitobi va sukuk maqolasidan olin
 ## azimov/
 Hayotjon Azimov (shariat auditori va maslahatchi) ochiq kasbiy fikrlarining bilim bazasi (U54): `azimov-bilimlar-bazasi.md` — A asoslar, B islomiy darcha va mablag'larni ajratish, C qonunchilik, D shariat nazorati va audit, E ABS, F likvidlik, G mahsulotlar, H ijtimoiy moliya, I tokenizatsiya, J startap, K xalqaro tajriba, X ishlatilmaydigan (xato yoki noaniq) ma'lumotlar. Holat belgilari: FIKR, BAYON, SUBTITR, VAQTGA BOG'LIQ. `promptlar/` — asl agent prompti. Audit va tokenizatsiya bo'yicha fikri kasbiy manfaatiga bog'liq bo'lishi mumkin.
 
+## fatvolar/
+Xalqaro fatvolar va fiqh akademiyalari qarorlari (U55): `fatvolar/README.md`, IIFA moliyaviy qarorlari — `fatvolar/iifa/INDEKS.md`.
+
 ## Drive nusxasi (tiklash uchun)
 `monzer_kahf/`, `nusratxojayev/`, `usmoniy/`, `azimov/` fayllari repoga kirmaydi. Ularning nusxasi Google Drive'da: `Tekshiruv/00_Umumiy/Xalqaro mutaxassislar/` (https://drive.google.com/drive/folders/1JhD0jkEnm3Tf341_o4o20yTWEGiruvIq). U yerda har bir mutaxassisning papkasi bor; `promptlar/` ichidagi fayllar nomi `promptlar - ` bilan boshlanadi. Yangi konteynerda shu papkadan qayta yuklab, nomdagi `promptlar - ` qismini `promptlar/` papkasiga aylantiring (2026-12-29 da yuklangan).
