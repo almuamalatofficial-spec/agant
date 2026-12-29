@@ -75,6 +75,11 @@ QOIDALAR = [
     (re.compile(r"(?<![“\"«'‘„])\bHovuz(?!\w*[”\"»'’])"), "Fond"),
     # 19.11.2026: nomuvofiqlik riski -> nomuvofiqlik tavakkalchiligi; hujjat nomlari tegilmaydi
     (re.compile(r"\b([Nn]omuvofiqlik\s+)risk(\w*)(?!\w*\s+(?:boshqarish\s+)?siyosat)(?!\w*\s*\.docx)"), _risk),
+    # U57 (2026-12-29): «shariat» -> «islomiy moliya» (rasmiy nomlarda ham); texnik nomlar (shariat-auditor, 03-shariat-audit) tegilmaydi
+    (re.compile(r"(?<![\w/-])([Ss])hariatga\s+(mos|muvofiq|zid|nomuvofiq)"), lambda m: ('I' if m.group(1) == 'S' else 'i') + 'slomiy moliya talablariga ' + m.group(2)),
+    (re.compile(r"(?<![\w/-])SHARIAT(?![\w-])"), "ISLOMIY MOLIYA"),
+    (re.compile(r"(?<![\w/-])([Ii])slomiy\s+(kengash)"), r"\1slomiy moliya \2"),
+    (re.compile(r"(?<![\w/-])([Ss])hariat(?![-_])"), lambda m: ('I' if m.group(1) == 'S' else 'i') + 'slomiy moliya'),
 ]
 
 # Bank bo'yicha qoidalar (CLAUDE.md 4: boshqa bank atamasi asos qilinmaydi).
@@ -176,6 +181,12 @@ def tuzat(a, b, hisob=None):
 
 
 SINOV = [  # (kirish, kutilgan, bank yo'li)
+    ("AAOIFI Shariat standartlari", "AAOIFI Islomiy moliya standartlari", ''),
+    ("bu shartnoma shariatga zid", "bu shartnoma islomiy moliya talablariga zid", ''),
+    ("Shariat kengashining qarori", "Islomiy moliya kengashining qarori", ''),
+    ("shariat-auditor xulosasi", "shariat-auditor xulosasi", ''),
+    ("bankning islomiy kengashi xulosasi", "bankning islomiy moliya kengashi xulosasi", ''),
+    ("Islomiy moliya kengashi", "Islomiy moliya kengashi", ''),
     ("Vakola shartnomasi", "Vakala shartnomasi", ''),
     ("vakolatli organ vakolati", "vakolatli organ vakolati", ''),
     ("Wakala asosida", "Vakala asosida", ''),

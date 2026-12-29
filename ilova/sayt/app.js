@@ -1,7 +1,7 @@
 /* Tekshiruv paneli: arxiv, mutaxassislar, hujjat yuborish (db + assets), navbat va ishlar. */
 {
 const $ = id => document.getElementById(id);
-const tx = s => String(s == null ? "" : s).replace(/Shariat/g, "Islomiy").replace(/shariat/g, "islomiy");
+const tx = s => (s == null ? "" : String(s).replace(/(?<![\w\/-])([Ss])hariatga\s+(mos|muvofiq|zid|nomuvofiq)/g, (m, c, w) => (c === "S" ? "I" : "i") + "slomiy moliya talablariga " + w).replace(/(?<![\w\/-])SHARIAT(?![\w-])/g, "ISLOMIY MOLIYA").replace(/(?<![\w\/-])([Ss])hariat(?![-_])/g, (m, c) => (c === "S" ? "I" : "i") + "slomiy moliya").replace(/(?<![\w\/-])([Ii])slomiy\s+kengash/g, (m, c) => c + "slomiy moliya kengash"));  /* U57 */
 const escA = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const esc = s => tx(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const HOLAT = {kutmoqda: "kutmoqda", ishlayapti: "ishlayapti", tugadi: "tugadi", kerak_emas: "kerak emas", xato: "xato"};

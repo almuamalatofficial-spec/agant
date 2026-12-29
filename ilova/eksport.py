@@ -95,13 +95,14 @@ def toza_matn(s):
 
 
 def soz_almashtir(s: str) -> str:
-    """Interfeysda «shariat» o'rniga «islomiy moliya» (texnik nomlar o'zgarmaydi)."""
-    s = re.sub(r"[Ss]hariat kengashi", lambda m: ("I" if m.group()[0] == "S" else "i") + "slomiy moliya kengashi", s)
-    s = re.sub(r"(?<![\w-])Shariat(?![\w-])", "Islomiy moliya", s)
-    s = re.sub(r"(?<![\w-])shariat(?![\w-])", "islomiy moliya", s)
+    """U57: «shariat» o'rniga «islomiy moliya» (qo'shimchali shakllar va rasmiy nomlarda ham; texnik nomlar o'zgarmaydi)."""
+    kat = lambda c: "I" if c == "S" else "i"
+    s = re.sub(r"(?<![\w/-])([Ss])hariat-komplayens", lambda m: kat(m.group(1)) + "slomiy moliya komplayensi", s)
+    s = re.sub(r"(?<![\w/-])([Ss])hariatga\s+(mos|muvofiq|zid|nomuvofiq)", lambda m: kat(m.group(1)) + "slomiy moliya talablariga " + m.group(2), s)
+    s = re.sub(r"(?<![\w/-])SHARIAT(?![\w-])", "ISLOMIY MOLIYA", s)
+    s = re.sub(r"(?<![\w/-])([Ss])hariat(?![-_])", lambda m: kat(m.group(1)) + "slomiy moliya", s)
     s = re.sub(r"(?<![\w-])shariy(?![\w-])", "islomiy moliya", s)
-    s = re.sub(r"(?<![\w-])shariatga mos", "islomiy moliya talablariga mos", s)
-    s = re.sub(r"(?<![\w-])shariat-komplayens", "islomiy moliya komplayensi", s)
+    s = re.sub(r"(?<![\w/-])([Ii])slomiy\s+kengash", lambda m: m.group(1) + "slomiy moliya kengash", s)
     return s
 
 

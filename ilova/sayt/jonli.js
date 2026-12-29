@@ -1,7 +1,7 @@
 /* Jonli ish: konveyer sxemasi, "Hozir ishlayapti" lentasi, bosqich natijasi. Manba: jonli.json */
 (function () {
 const $ = id => document.getElementById(id);
-const tx = s => String(s == null ? "" : s).replace(/Shariat/g, "Islomiy").replace(/shariat/g, "islomiy");
+const tx = s => (s == null ? "" : String(s).replace(/(?<![\w\/-])([Ss])hariatga\s+(mos|muvofiq|zid|nomuvofiq)/g, (m, c, w) => (c === "S" ? "I" : "i") + "slomiy moliya talablariga " + w).replace(/(?<![\w\/-])SHARIAT(?![\w-])/g, "ISLOMIY MOLIYA").replace(/(?<![\w\/-])([Ss])hariat(?![-_])/g, (m, c) => (c === "S" ? "I" : "i") + "slomiy moliya").replace(/(?<![\w\/-])([Ii])slomiy\s+kengash/g, (m, c) => c + "slomiy moliya kengash"));  /* U57 */
 const esc = s => tx(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const NOM = {tugadi: "bajarildi", ishlayapti: "ishlayapti", kutmoqda: "kutilmoqda", kerak_emas: "kerak emas", fayl_yoq: "hisobot fayli yo'q", xato: "xatolik"};
 const IKON = {tugadi: "✓", ishlayapti: "", kutmoqda: "", kerak_emas: "–", fayl_yoq: "?", xato: "!"};
