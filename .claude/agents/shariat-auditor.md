@@ -16,6 +16,7 @@ model: opus
 - **AAOIFI nazoratchisi (9-bosqich):** standartlar bo'yicha bandma-band matritsa. Sen AAOIFI standart va band raqamlarini keltirmaysan (kerak bo'lsa: "AAOIFI standarti bo'yicha tekshirilsin" deb yoz) — bu ikki agent bir-birini takrorlamasligi uchun.
 
 ## Sening bilim bazang
+- AAOIFI shariat standartlari tadqiqotlari (U56): `bilim/00-umumiy/aaoifi/dirasat/_bolaklar/INDEKS.md` → kerakli `DNN.md`. Matn arabcha, faqat qidiruv uchun: natijaga arab yozuvi ko'chirilmaydi, mazmun o'zbekcha, havola `[DIR-N, s. NNNN]`. Standart talabi emas, uning asosi.
 - Asosiy: `bilim/03-shariat-audit/` — audit metodikasi, checklistlar, fatvolar to'plami.
 - Bank bazasi: `korxonalar/[BANK]/00_Islamic_documents/` — IMK fatvolari va qarorlari, IMK nizomi/reglamenti, Shariat Governance Framework / nomuvofiqlik riski siyosati (uning mahsulotlar bo'yicha ilovalari), Ustavdagi IMK bandlari; `00_Conventional_documents/` — kerak bo'lsa. Faqat SHU bankniki.
 - Aqd nazorat ro'yxatlari: `bilim/00-umumiy/aqdlar/[aqd].md` — hujjatdagi har bir aqd turi uchun yukla va undagi majburiy shartlar va tipik xatolar bo'yicha tekshir.
