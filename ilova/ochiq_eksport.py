@@ -752,7 +752,7 @@ def main():
         if len(q) > 1:
             q[1] = MUT_IZOH_SAYT
         (SAYT / "mutaxassis.js").write_text("\n".join(q), encoding="utf-8")
-    for n in ("fayllar.js", "fayllar.css", "jonli_hujjat.js", "jonli_hujjat.css", "ofis.js", "ofis.css", "vendor/three.min.js"):  # umumiy kod ikkala saytda bir xil
+    for n in ("fayllar.js", "fayllar.css", "jonli_hujjat.js", "jonli_hujjat.css", "ishxona.js", "ishxona.css"):  # umumiy kod ikkala saytda bir xil
         if (OCHIQ / n).exists():
             shutil.copy2(OCHIQ / n, SAYT / n)
     log = defaultdict(int)

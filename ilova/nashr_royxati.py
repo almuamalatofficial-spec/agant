@@ -14,7 +14,7 @@ JH = sorted((S / "jonli_hujjat").glob("*.json")) if (S / "jonli_hujjat").is_dir(
 if "--ochiq" in sys.argv and "--jonli" not in sys.argv:
     yol = [S / n for n in ("index.html", "app.js", "mutaxassis.js", "tahrir.js", "fayllar.js", "style.css", "fayllar.css",
                          "jonli_hujjat.js", "jonli_hujjat.css", "agentlar.json", "jonli.json", "tahrirlar.json",
-                         "ofis.js", "ofis.css", "vendor/three.min.js")]
+                         "ishxona.js", "ishxona.css")]
     yol += sorted((S / "md").glob("*")) if (S / "md").is_dir() else []
     yol += JH
 elif "--jonli" in sys.argv:

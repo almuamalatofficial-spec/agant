@@ -99,7 +99,7 @@ $("j-konveyer").addEventListener("click", e => { const b = e.target.closest("[da
 const BOLIMLAR = ["ofis", "qanday", "mutaxassislar", "agent", "boglanish", "jonli", "qoidalar", "tarix", "fayllar"];
 function korsat(v) {
   BOLIMLAR.forEach(k => $("v-" + k).hidden = k !== v);
-  if (window.Ofis) { if (v === "ofis") Ofis.och($("ofis")); else Ofis.yop(); }
+  if (window.Ishxona) { if (v === "ofis") Ishxona.och($("ofis")); else Ishxona.yop(); }
   document.querySelectorAll("nav a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v || (v === "agent" && a.dataset.v === "mutaxassislar") ? "page" : "false"));
 }
 function marshrut(jim) {

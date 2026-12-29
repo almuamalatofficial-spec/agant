@@ -392,7 +392,7 @@ function boglanish() {
 /* ---------------- marshrut ---------------- */
 function korsat(v) {
   ["ofis", "jonli", "arxiv", "mutaxassislar", "agent", "boglanish", "yuborish", "ishlar", "fayllar"].forEach(k => $("v-" + k).hidden = k !== v);
-  if (window.Ofis) { if (v === "ofis") Ofis.och($("ofis")); else Ofis.yop(); }
+  if (window.Ishxona) { if (v === "ofis") Ishxona.och($("ofis")); else Ishxona.yop(); }
   document.querySelectorAll("nav a[data-v]").forEach(a => a.setAttribute("aria-current", a.dataset.v === v || (v === "agent" && a.dataset.v === "mutaxassislar") ? "page" : "false"));
   if (v === "ishlar" || v === "mutaxassislar" || v === "yuborish") obunaBol();
   if (v === "arxiv" && G) setTimeout(() => G.chiz(), 30);
